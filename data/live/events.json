@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T12:19:46.296Z",
+  "updated": "2026-11-28T20:33:37.114Z",
   "events": [
     {
       "id": "2026-11-28-gulf-saudi-arabia-cruise",
@@ -20,6 +20,38 @@
           "intercepted": 1,
           "countFrom": "Saudi military spokesman",
           "quote": "air defense systems intercepted and destroyed a Houthi cruise missile"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-28-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-11-28",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "timesofisrael.com",
+          "url": "https://www.timesofisrael.com/liveblog_entry/saudi-led-coalition-says-it-intercepted-houthi-ballistic-missile-fired-at-coastal-town-home-to-key-sites/",
+          "posted": "2026-11-28T06:26:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a ballistic missile"
+        },
+        {
+          "kind": "news",
+          "name": "middleeasteye.net",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-ballistic-missile-fired-towards",
+          "posted": "2026-11-28T06:30:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "it had intercepted and destroyed a ballistic missile"
         }
       ]
     },
@@ -1652,6 +1684,17 @@
           "intercepted": 1,
           "countFrom": "UAE Defense Ministry",
           "quote": "An Iranian drone was intercepted early Monday over the United Arab Emirates’ territorial waters"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/war-and-conflicts/military-organizations/uae-intercepts-iranian-drone-denies-al-minhad-attack-reports/ar-AA2bhBhM",
+          "posted": "2026-08-31T05:01:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE air force",
+          "quote": "its air force intercepted an Iranian drone over UAE territorial waters"
         }
       ]
     },
@@ -1736,6 +1779,28 @@
           "launched": null,
           "intercepted": 660,
           "quote": "660 Ukrainian drones intercepted and destroyed overnight into June 26, 2026"
+        }
+      ]
+    },
+    {
+      "id": "2026-06-05-gulf-united-states-drone",
+      "date": "2026-06-05",
+      "theater": "gulf",
+      "defender": "United States",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": true,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "thehill.com",
+          "url": "https://thehill.com/policy/defense/5912849-us-military-shoots-down-iranian-drones/",
+          "posted": "2026-06-05T17:01:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 4,
+          "countFrom": "U.S. military",
+          "quote": "The U.S. military shot down four Iranian one-way attack drones Friday"
         }
       ]
     },

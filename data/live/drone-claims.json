@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T12:19:46.293Z",
+  "updated": "2026-11-28T20:33:37.111Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -210,6 +210,27 @@
           "url": "https://www.republicworld.com/world-news/irgc-claims-downing-of-us-mq-9-drone-over-strait-of-hormuz-2026-11-21-141533",
           "posted": "2026-11-21T00:40:00.000Z",
           "quote": "IRGC Claims Downing of US MQ-9 Drone Over Strait of Hormuz"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-11-20-jet",
+      "date": "2026-11-20",
+      "aircraft": "jet",
+      "model": "fighter jet",
+      "claimant": "Iran",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/centcom-dismisses-iran-s-claim-it-shot-down-us-fighter-jet-as-tankers-struck-in-strait-of-hormuz/ar-AA2hWjcX",
+          "posted": "2026-11-21T10:27:52.000Z",
+          "quote": "CENTCOM dismisses Iran’s claim it shot down US fighter jet"
         }
       ]
     },
