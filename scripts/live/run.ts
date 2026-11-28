@@ -141,7 +141,12 @@ async function main() {
             deadline,
             onProgress: (pages, oldest) => console.log(`${ch.handle}: ${pages} pages, back to ${oldest.slice(0, 10)}`),
           })
-        : await fetchChannel(ch.handle, state.lastPost[ch.handle] ?? 0);
+        : await fetchChannel(ch.handle, state.lastPost[ch.handle] ?? 0, {
+            onGap: (oldest) =>
+              lines.push(
+                `- Telegram ${ch.name}: more new posts than one run reads; posts between ${state.lastPost[ch.handle]} and ${oldest} were skipped`,
+              ),
+          });
       if (back) {
         const reached = posts[0]?.posted.slice(0, 10);
         const short = reached !== undefined && reached > since!.slice(0, 10);

@@ -113,6 +113,31 @@ describe("fetchChannel", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("pages back as far as it takes to reach the last post it read", async () => {
+    stub();
+    const posts = (await run(fetchChannel("kpszsu", 5))) as { id: number }[];
+    expect(posts.map((p) => p.id)).toEqual([
+      6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+    ]);
+    expect(calls).toHaveLength(3);
+  });
+
+  it("says so when the page limit stops it short of the last post it read", async () => {
+    stub();
+    const gaps: number[] = [];
+    await run(fetchChannel("kpszsu", 5, { maxPages: 2, onGap: (id) => gaps.push(id) }));
+    expect(gaps).toEqual([11]);
+    gaps.length = 0;
+    await run(fetchChannel("kpszsu", 5, { onGap: (id) => gaps.push(id) }));
+    expect(gaps).toEqual([]);
+  });
+
+  it("reads only three pages for a channel it has never read", async () => {
+    stub();
+    await run(fetchChannel("kpszsu", 0, { maxPages: undefined }));
+    expect(calls).toHaveLength(3);
+  });
+
   it("backfills back to a date, past the usual three pages' worth of reading", async () => {
     stub();
     const posts = (await run(fetchChannel("kpszsu", 0, { since: "2026-11-15" }))) as { id: number }[];
