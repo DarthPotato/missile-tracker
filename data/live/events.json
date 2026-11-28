@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T20:33:37.114Z",
+  "updated": "2026-11-28T23:00:23.084Z",
   "events": [
     {
       "id": "2026-11-28-gulf-saudi-arabia-cruise",
@@ -815,6 +815,17 @@
           "intercepted": 2,
           "countFrom": "US government",
           "quote": "Says Two Drones Were Shot Down"
+        },
+        {
+          "kind": "news",
+          "name": "mercurynews.com",
+          "url": "https://www.mercurynews.com/2026/11/13/us-iran-war-attack-drones-us-radar-strike/",
+          "posted": "2026-11-13T12:53:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "U.S. military",
+          "quote": "US military downs 2 Iranian attack drones"
         }
       ]
     },
