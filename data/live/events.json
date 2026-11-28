@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T23:00:23.084Z",
+  "updated": "2026-11-28T23:14:09.151Z",
   "events": [
     {
       "id": "2026-11-28-gulf-saudi-arabia-cruise",
@@ -20,6 +20,16 @@
           "intercepted": 1,
           "countFrom": "Saudi military spokesman",
           "quote": "air defense systems intercepted and destroyed a Houthi cruise missile"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/world/saudi-arabia-intercepts-missiles-as-houthis-claim-attacks-on-riyadh-airport-energy-sites/ar-AA2irRyp",
+          "posted": "2026-11-28T14:43:32.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "including a cruise missile aimed at Riyadh overnight"
         }
       ]
     },
@@ -56,6 +66,27 @@
       ]
     },
     {
+      "id": "2026-11-28-ukraine-ukraine-drone",
+      "date": "2026-11-28",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/99886",
+          "posted": "2026-11-28T06:06:00+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 141,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 141 ворожий БпЛА типу"
+        }
+      ]
+    },
+    {
       "id": "2026-11-27-gulf-saudi-led-coalition-ballistic",
       "date": "2026-11-27",
       "theater": "gulf",
@@ -74,6 +105,27 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a ballistic missile"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-27-ukraine-ukraine-drone",
+      "date": "2026-11-27",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/99633",
+          "posted": "2026-11-27T06:02:59+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 110,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 110 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -106,6 +158,27 @@
           "intercepted": 5,
           "countFrom": "Ministry of Defense spokesperson",
           "quote": "Five Ballistic Missiles Launched toward Eastern Region Detected and Intercepted"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-26-ukraine-ukraine-drone",
+      "date": "2026-11-26",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/99285",
+          "posted": "2026-11-26T06:10:07+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 87,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 87 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -254,6 +327,16 @@
           "launched": 113,
           "intercepted": 87,
           "quote": "протиповітряною обороною збито/подавлено 87 ворожих БпЛА типу Shahed"
+        },
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/99065",
+          "posted": "2026-11-25T06:01:10+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 88,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 88 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -826,6 +909,17 @@
           "intercepted": 2,
           "countFrom": "U.S. military",
           "quote": "US military downs 2 Iranian attack drones"
+        },
+        {
+          "kind": "news",
+          "name": "pressdemocrat.com",
+          "url": "https://www.pressdemocrat.com/2026/11/13/us-iran-war-attack-drones-us-radar-strike/",
+          "posted": "2026-11-13T12:53:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "U.S. military",
+          "quote": "The U.S. military said it intercepted two Iranian attack drones headed toward Bahrain"
         }
       ]
     },
@@ -1464,6 +1558,28 @@
           "launched": 113,
           "intercepted": 96,
           "quote": "96 ворожих БпЛА типу Shahed (71 із них - реактивний)"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-27-gulf-saudi-arabia-ballistic",
+      "date": "2026-10-27",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "asiaone.com",
+          "url": "https://www.asiaone.com/asia/saudi-arabia-says-air-defences-intercept-houthi-missiles-over-capital-and-other-mideast-news",
+          "posted": "2026-10-30T08:44:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi authorities",
+          "quote": "Saudi authorities said they destroyed two ballistic missiles fired by Iran-backed Houthi rebels"
         }
       ]
     },
