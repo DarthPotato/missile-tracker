@@ -44,16 +44,26 @@ export interface FetchOptions {
   deadline?: number;
   /** Called every 100 pages with the oldest post read so far, to show progress in the run log. */
   onProgress?: (pages: number, oldest: string) => void;
+  /** Called when the page limit stops a normal run before it gets back to `afterId`: posts in between were missed. */
+  onGap?: (oldestRead: number) => void;
 }
 
 /**
+ * How far a normal run pages back to reach the last post it read. Ukraine's Air Force
+ * posts a live alert for nearly every drone, so a busy night is hundreds of posts, and
+ * GitHub can start the scheduled runs many hours apart.
+ */
+export const CATCH_UP_PAGES = 100;
+
+/**
  * Posts newer than `afterId` (and on or after `since`, when given), oldest
- * first. A normal run pages back at most 3 pages, so a first run or a long
- * outage doesn't crawl the whole channel; a backfill pages back to `since`.
+ * first. A normal run pages back until it reaches `afterId` (up to CATCH_UP_PAGES);
+ * a channel's first run, with no bookmark, reads 3 pages so it doesn't crawl the
+ * whole channel; a backfill pages back to `since`.
  */
 export async function fetchChannel(handle: string, afterId: number, opts: FetchOptions = {}): Promise<Post[]> {
-  const { since, deadline, onProgress } = opts;
-  const maxPages = opts.maxPages ?? (since ? 4000 : 3);
+  const { since, deadline, onProgress, onGap } = opts;
+  const maxPages = opts.maxPages ?? (since ? 4000 : afterId > 0 ? CATCH_UP_PAGES : 3);
   const seen = new Map<number, Post>();
   let before: number | undefined;
   for (let page = 0; page < maxPages; page++) {
@@ -65,6 +75,7 @@ export async function fetchChannel(handle: string, afterId: number, opts: FetchO
     for (const p of posts) if (p.id > afterId && (!since || p.posted >= since)) seen.set(p.id, p);
     const oldest = posts[0];
     if (oldest.id <= afterId || (since && oldest.posted < since)) break;
+    if (page === maxPages - 1 && !since && afterId > 0) onGap?.(oldest.id);
     before = oldest.id;
     if ((page + 1) % 100 === 0) onProgress?.(page + 1, oldest.posted);
     if (deadline !== undefined && Date.now() >= deadline) break;
