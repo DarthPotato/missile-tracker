@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28T20:33:37.111Z",
+  "updated": "2026-11-29T09:26:20.841Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -231,6 +231,26 @@
           "url": "https://www.msn.com/en-us/news/other/centcom-dismisses-iran-s-claim-it-shot-down-us-fighter-jet-as-tankers-struck-in-strait-of-hormuz/ar-AA2hWjcX",
           "posted": "2026-11-21T10:27:52.000Z",
           "quote": "CENTCOM dismisses Iran’s claim it shot down US fighter jet"
+        }
+      ]
+    },
+    {
+      "id": "mq1-tally-19",
+      "date": "2026-11-20",
+      "aircraft": "mq1",
+      "claimant": "IRGC",
+      "place": "Qeshm Island",
+      "count": 1,
+      "tally": 19,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "en.mehrnews.com",
+          "url": "https://en.mehrnews.com/news/249575/IRGC-downs-19th-US-MQ-1-drove-in-skies-of-Qeshm-Island",
+          "posted": "2026-11-20T19:20:00.000Z",
+          "quote": "the 19th advanced US MQ-1 drone has been shot down over Qeshm Island"
         }
       ]
     },
@@ -708,6 +728,13 @@
           "url": "https://t.me/tabzlive/109532",
           "posted": "2026-10-29T13:57:20+00:00",
           "quote": "IRGC also announced an MQ-1C was shot down off the coast of Sirik, Iran, early this morning."
+        },
+        {
+          "kind": "news",
+          "name": "albawaba.com",
+          "url": "https://www.albawaba.com/news/iran-downs-us-made-mq-1-drone-east-1640228",
+          "posted": "2026-10-29T04:10:00.000Z",
+          "quote": "its Aerospace Force downed an American-made MQ-1 drone"
         }
       ]
     },

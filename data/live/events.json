@@ -1,6 +1,27 @@
 {
-  "updated": "2026-11-28T23:14:09.151Z",
+  "updated": "2026-11-29T09:26:20.845Z",
   "events": [
+    {
+      "id": "2026-11-29-ukraine-ukraine-drone",
+      "date": "2026-11-29",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/100252",
+          "posted": "2026-11-29T05:45:45+00:00",
+          "official": true,
+          "launched": 140,
+          "intercepted": 101,
+          "quote": "збито/подавлено 101 ворожий БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-11-28-gulf-saudi-arabia-cruise",
       "date": "2026-11-28",
@@ -30,6 +51,26 @@
           "launched": null,
           "intercepted": 1,
           "quote": "including a cruise missile aimed at Riyadh overnight"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/saudi-arabia-intercepts-missiles-as-houthis-claim-attacks-on-riyadh-airport-energy-sites/ar-AA2irRyp",
+          "posted": "2026-11-28T14:43:32.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "including a cruise missile aimed at Riyadh overnight"
+        },
+        {
+          "kind": "news",
+          "name": "nation.com.pk",
+          "url": "https://www.nation.com.pk/29-Nov-2026/saudis-intercept-houthi-ballistic-missile-attacks",
+          "posted": "2026-11-28T16:00:00.000Z",
+          "official": false,
+          "launched": 1,
+          "intercepted": 1,
+          "quote": "Saudi Air Defences intercepted and destroyed a cruise missile launched by the terrorist Houthi militia"
         }
       ]
     },
@@ -794,6 +835,28 @@
           "launched": null,
           "intercepted": 2,
           "quote": "Saudi coalition says intercepted two ballistic missiles fired towards Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-14-gulf-united-states-drone",
+      "date": "2026-11-14",
+      "theater": "gulf",
+      "defender": "United States",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": true,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/iran-claims-us-radar-was-destroyed-in-bahrain-centcom-says-two-drones-were-intercepted-before-reaching-target/ar-AA2hr0bm",
+          "posted": "2026-11-14T10:38:47.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "U.S. Central Command",
+          "quote": "CENTCOM Says Two Drones Were Intercepted"
         }
       ]
     },
