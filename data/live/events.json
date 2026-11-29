@@ -1,6 +1,27 @@
 {
-  "updated": "2026-11-29T09:26:20.845Z",
+  "updated": "2026-11-29T18:17:19.136Z",
   "events": [
+    {
+      "id": "2026-11-29-red-sea-saudi-led-coalition-ballistic",
+      "date": "2026-11-29",
+      "theater": "red-sea",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "israelnationalnews.com",
+          "url": "https://www.israelnationalnews.com/news/437382",
+          "posted": "2026-11-29T09:33:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "quote": "intercepts three ballistic missiles"
+        }
+      ]
+    },
     {
       "id": "2026-11-29-ukraine-ukraine-drone",
       "date": "2026-11-29",
@@ -772,6 +793,27 @@
           "launched": null,
           "intercepted": 211,
           "quote": "ЗБИТО/ПОДАВЛЕНО 211 ВОРОЖИХ ЦІЛЕЙ"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-15-gulf-bahrain-drone",
+      "date": "2026-11-15",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/bahrain-intercepts-iranian-strikes-on-us-airbase/ar-AA2hu1c3",
+          "posted": "2026-11-15T09:57:41.000Z",
+          "official": false,
+          "launched": 6,
+          "intercepted": null,
+          "quote": "carrying out a six-drone attack on a U.S. airbase"
         }
       ]
     },
@@ -1647,6 +1689,27 @@
       ]
     },
     {
+      "id": "2026-10-27-red-sea-saudi-arabia-ballistic",
+      "date": "2026-10-27",
+      "theater": "red-sea",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "kfor.com",
+          "url": "https://kfor.com/news/international/ap-houthis-say-2-dead-at-gas-station-as-fighting-around-taiz-intensifies-and-other-mideast-news/",
+          "posted": "2026-10-27T17:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "destroyed two ballistic missiles"
+        }
+      ]
+    },
+    {
       "id": "2026-10-25-gulf-saudi-arabia-ballistic",
       "date": "2026-10-25",
       "theater": "gulf",
@@ -1686,6 +1749,16 @@
           "launched": null,
           "intercepted": 1,
           "quote": "intercepted a ballistic missile launched towards Riyadh"
+        },
+        {
+          "kind": "news",
+          "name": "cnbc.com",
+          "url": "https://www.cnbc.com/2026/10/24/saudi-led-coalition-says-it-intercepted-houthi-ballistic-missiles-.html",
+          "posted": "2026-10-24T05:56:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "destroyed two ballistic missiles"
         }
       ]
     },
@@ -1874,6 +1947,17 @@
           "intercepted": 1,
           "countFrom": "UAE air force",
           "quote": "its air force intercepted an Iranian drone over UAE territorial waters"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/war-and-conflicts/military/uae-intercepts-incoming-iranian-drone-other-news-from-middle-east/ar-AA2bhzcO",
+          "posted": "2026-08-31T06:46:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE Defence Ministry",
+          "quote": "An Iranian drone was intercepted early Monday"
         }
       ]
     },
