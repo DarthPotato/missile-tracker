@@ -139,11 +139,51 @@ export function eventId(e: Pick<LiveEvent, "date" | "theater" | "defender" | "th
     .replace(/^-|-$/g, "");
 }
 
+const KYIV = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Kyiv",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
+/**
+ * The night an official Ukrainian morning post reports on. Ukraine's Air Force
+ * posts the overnight tally around 08:00 Kyiv time, covering the night that began
+ * the evening before, so a post before noon belongs to the previous day. Left to
+ * the model, the same post sometimes landed on the night's date and sometimes on
+ * the posting date, so one night showed up on two days. Later posts (evening
+ * reports on a daytime wave, a late morning summary) keep the date they were given.
+ */
+export function nightOf(s: LiveSource): string | undefined {
+  if (!s.official || s.kind !== "telegram" || s.posted.length <= 10) return undefined;
+  const t = new Date(s.posted);
+  if (Number.isNaN(t.getTime())) return undefined;
+  const part = Object.fromEntries(KYIV.formatToParts(t).map((p) => [p.type, p.value]));
+  if (Number(part.hour) >= 12) return undefined;
+  const day = new Date(Date.UTC(Number(part.year), Number(part.month) - 1, Number(part.day) - 1));
+  return day.toISOString().slice(0, 10);
+}
+
+/** Ukraine events split so each official morning post sits on the night it reports. */
+function onItsNight(e: LiveEvent): LiveEvent[] {
+  if (e.theater !== "ukraine") return [e];
+  const byDate = new Map<string, LiveSource[]>();
+  for (const s of e.sources) {
+    const date = nightOf(s) ?? e.date;
+    byDate.set(date, [...(byDate.get(date) ?? []), s]);
+  }
+  if (byDate.size === 1 && byDate.has(e.date)) return [e];
+  return [...byDate].map(([date, sources]) => ({ ...e, date, id: eventId({ ...e, date }), sources }));
+}
+
 /** Merge new events into the log: same day, theater, defender and threat = same event, more sources. */
 export function mergeEvents(existing: LiveEvent[], incoming: LiveEvent[]): LiveEvent[] {
   const byKey = new Map<string, LiveEvent>();
-  // Existing entries go through the same merge, so a country logged under an older name joins up.
-  for (const e of [...existing, ...incoming].map(renamed)) {
+  // Existing entries go through the same merge, so a country logged under an older name
+  // joins up and a Ukrainian morning post logged on the wrong day moves to its night.
+  for (const e of [...existing, ...incoming].map(renamed).flatMap(onItsNight)) {
     const k = eventKey(e);
     const cur = byKey.get(k);
     if (!cur) {
