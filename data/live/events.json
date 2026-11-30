@@ -1,6 +1,28 @@
 {
-  "updated": "2026-11-30T06:28:51.792Z",
+  "updated": "2026-11-30T23:41:23.319Z",
   "events": [
+    {
+      "id": "2026-11-30-gulf-united-states-drone",
+      "date": "2026-11-30",
+      "theater": "gulf",
+      "defender": "United States",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": true,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/target-obliterated-the-us-military-just-intercepted-and-destroyed-an-iranian-sea-drone-trying-to-mine-the-strait-of-hormuz/ar-AA2izaoA",
+          "posted": "2026-11-30T09:33:20.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "U.S. Central Command",
+          "quote": "The US military just intercepted and destroyed an Iranian sea drone"
+        }
+      ]
+    },
     {
       "id": "2026-11-29-red-sea-saudi-led-coalition-ballistic",
       "date": "2026-11-29",
