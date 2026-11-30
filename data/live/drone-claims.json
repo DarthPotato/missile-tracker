@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T18:17:19.132Z",
+  "updated": "2026-11-30T00:46:01.330Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -1274,6 +1274,13 @@
           "url": "https://t.me/tabzlive/100959",
           "posted": "2026-08-31T16:30:06+00:00",
           "quote": "Iran's IRGC announced moments ago its air defenses shot down a U.S. Air Force MQ-9A Reaper UCAV in the Gulf of Oman."
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/technology/aviation/iran-shoots-down-us-mq-9-reaper-how-different-are-india-operated-mq-9-drones/ar-AA2bfW78",
+          "posted": "2026-08-31T00:42:00.000Z",
+          "quote": "Iran's Islamic Revolutionary Guards Corp (IRGC) has shot down an American MQ-9 Reaper"
         }
       ]
     },
