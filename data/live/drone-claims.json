@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T00:46:01.330Z",
+  "updated": "2026-11-30T06:28:51.788Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -593,6 +593,13 @@
           "url": "https://t.me/tabzlive/110214",
           "posted": "2026-11-06T15:00:02+00:00",
           "quote": "shooting down a U.S. Army MQ-1C Gray Eagle UCAV equipped with an extended range kit at Qeshm Island, Iran"
+        },
+        {
+          "kind": "news",
+          "name": "en.mehrnews.com",
+          "url": "https://en.mehrnews.com/news/249198/IRGC-says-it-shot-down-US-MQ-1-drone-over-Qeshm-island",
+          "posted": "2026-11-06T01:29:00.000Z",
+          "quote": "IRGC says it shot down US MQ-1 drone over Qeshm island"
         }
       ]
     },

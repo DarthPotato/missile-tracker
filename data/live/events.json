@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T00:46:01.334Z",
+  "updated": "2026-11-30T06:28:51.792Z",
   "events": [
     {
       "id": "2026-11-29-red-sea-saudi-led-coalition-ballistic",
@@ -34,12 +34,12 @@
         {
           "kind": "telegram",
           "name": "Ukrainian Air Force",
-          "url": "https://t.me/kpszsu/100252",
-          "posted": "2026-11-29T05:45:45+00:00",
+          "url": "https://t.me/kpszsu/100659",
+          "posted": "2026-11-30T05:35:49+00:00",
           "official": true,
-          "launched": 140,
-          "intercepted": 101,
-          "quote": "збито/подавлено 101 ворожий БпЛА типу Shahed"
+          "launched": 139,
+          "intercepted": 104,
+          "quote": "За попередніми даними, станом на 07:30 протиповітряною обороною збито/подавлено 104 ворожі БпЛА типу Shahed"
         }
       ]
     },
@@ -139,12 +139,12 @@
         {
           "kind": "telegram",
           "name": "Ukrainian Air Force",
-          "url": "https://t.me/kpszsu/99886",
-          "posted": "2026-11-28T06:06:00+00:00",
+          "url": "https://t.me/kpszsu/100252",
+          "posted": "2026-11-29T05:45:45+00:00",
           "official": true,
-          "launched": null,
-          "intercepted": 141,
-          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 141 ворожий БпЛА типу"
+          "launched": 140,
+          "intercepted": 101,
+          "quote": "збито/подавлено 101 ворожий БпЛА типу Shahed"
         }
       ]
     },
@@ -182,12 +182,12 @@
         {
           "kind": "telegram",
           "name": "Ukrainian Air Force",
-          "url": "https://t.me/kpszsu/99633",
-          "posted": "2026-11-27T06:02:59+00:00",
+          "url": "https://t.me/kpszsu/99886",
+          "posted": "2026-11-28T06:06:00+00:00",
           "official": true,
           "launched": null,
-          "intercepted": 110,
-          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 110 ворожих БпЛА типу Shahed"
+          "intercepted": 141,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 141 ворожий БпЛА типу"
         }
       ]
     },
@@ -235,12 +235,12 @@
         {
           "kind": "telegram",
           "name": "Ukrainian Air Force",
-          "url": "https://t.me/kpszsu/99285",
-          "posted": "2026-11-26T06:10:07+00:00",
+          "url": "https://t.me/kpszsu/99633",
+          "posted": "2026-11-27T06:02:59+00:00",
           "official": true,
           "launched": null,
-          "intercepted": 87,
-          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 87 ворожих БпЛА типу Shahed"
+          "intercepted": 110,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 110 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -386,19 +386,9 @@
           "url": "https://t.me/kpszsu/99285",
           "posted": "2026-11-26T06:10:07+00:00",
           "official": true,
-          "launched": 113,
-          "intercepted": 87,
-          "quote": "протиповітряною обороною збито/подавлено 87 ворожих БпЛА типу Shahed"
-        },
-        {
-          "kind": "telegram",
-          "name": "Ukrainian Air Force",
-          "url": "https://t.me/kpszsu/99065",
-          "posted": "2026-11-25T06:01:10+00:00",
-          "official": true,
           "launched": null,
-          "intercepted": 88,
-          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 88 ворожих БпЛА типу Shahed"
+          "intercepted": 87,
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 87 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -417,9 +407,9 @@
           "url": "https://t.me/kpszsu/99065",
           "posted": "2026-11-25T06:01:10+00:00",
           "official": true,
-          "launched": 112,
+          "launched": null,
           "intercepted": 88,
-          "quote": "протиповітряною обороною збито/подавлено 88 ворожих БпЛА типу Shahed"
+          "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 88 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -1716,6 +1706,17 @@
           "intercepted": 2,
           "countFrom": "Saudi authorities",
           "quote": "Saudi authorities said they destroyed two ballistic missiles fired by Iran-backed Houthi rebels"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/news/saudi-arabia-says-air-defenses-intercept-houthi-missiles-over-capital-and-other-mideast-news/ar-AA2gld3t",
+          "posted": "2026-10-29T05:41:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi authorities",
+          "quote": "destroyed two ballistic missiles fired by Iran-backed Houthi rebels"
         }
       ]
     },
@@ -1989,6 +1990,17 @@
           "intercepted": 1,
           "countFrom": "UAE Defence Ministry",
           "quote": "An Iranian drone was intercepted early Monday"
+        },
+        {
+          "kind": "news",
+          "name": "wsls.com",
+          "url": "https://www.wsls.com/news/world/2026/08/31/uae-intercepts-incoming-iranian-drone-and-other-news-from-the-middle-east/",
+          "posted": "2026-08-31T16:11:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE Defense Ministry",
+          "quote": "An Iranian drone was intercepted early Monday over the United Arab Emirates' territorial waters, the Defense Ministry said."
         }
       ]
     },
@@ -2116,6 +2128,17 @@
           "launched": null,
           "intercepted": 12,
           "quote": "UAE air defence systems engage 12 ballistic missiles , three cruise missiles , four UAVs on Monday"
+        },
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-5/4/uae-intercepts-15-missiles-4-drones-amid-escalation",
+          "posted": "2026-05-04T16:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 12,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "its air defense systems intercepted 12 ballistic missiles, three cruise missiles, and four drones"
         }
       ]
     },
@@ -2137,6 +2160,17 @@
           "launched": null,
           "intercepted": 3,
           "quote": "UAE air defence systems engage 12 ballistic missiles , three cruise missiles , four UAVs on Monday"
+        },
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-5/4/uae-intercepts-15-missiles-4-drones-amid-escalation",
+          "posted": "2026-05-04T16:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "its air defense systems intercepted 12 ballistic missiles, three cruise missiles, and four drones"
         }
       ]
     },
@@ -2168,6 +2202,17 @@
           "launched": null,
           "intercepted": 4,
           "quote": "UAE air defences confront 15 missiles , 4 drones on Monday"
+        },
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-5/4/uae-intercepts-15-missiles-4-drones-amid-escalation",
+          "posted": "2026-05-04T16:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 4,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "its air defense systems intercepted 12 ballistic missiles, three cruise missiles, and four drones"
         }
       ]
     },
@@ -2800,6 +2845,50 @@
           "launched": null,
           "intercepted": 25,
           "quote": "Air Defences intercepts 25 UAVs"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-21-gulf-uae-ballistic",
+      "date": "2026-03-21",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/uae/uae-air-defences-intercept-3-ballistic-missiles-8-drones-from-iran-today-1.500481899",
+          "posted": "2026-03-21T07:49:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "countFrom": "UAE",
+          "quote": "intercepted three ballistic missiles and eight unmanned aerial vehicles"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-21-gulf-uae-drone",
+      "date": "2026-03-21",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/uae/uae-air-defences-intercept-3-ballistic-missiles-8-drones-from-iran-today-1.500481899",
+          "posted": "2026-03-21T07:49:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 8,
+          "countFrom": "UAE",
+          "quote": "intercepted three ballistic missiles and eight unmanned aerial vehicles"
         }
       ]
     },
@@ -3462,6 +3551,80 @@
           "intercepted": 341,
           "countFrom": "UAE Ministry of Defence",
           "quote": "UAE air defences intercepted 341 ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/uae/uae-air-defences-intercept-3-ballistic-missiles-8-drones-from-iran-today-1.500481899",
+          "posted": "2026-03-21T07:49:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 341,
+          "countFrom": "UAE",
+          "quote": "UAE says 341 ballistic missiles and 1,748 drones intercepted since start of attacks"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-21-gulf-uae-drone",
+      "asOf": "2026-03-21",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "since": "start of attacks",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/uae/uae-air-defences-intercept-3-ballistic-missiles-8-drones-from-iran-today-1.500481899",
+          "posted": "2026-03-21T07:49:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1748,
+          "countFrom": "UAE",
+          "quote": "UAE says 341 ballistic missiles and 1,748 drones intercepted since start of attacks"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-02-28-gulf-uae-ballistic",
+      "asOf": "2026-02-28",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "since": "the beginning of the Iranian attack",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/news/news-details?id=uae-intercepts-132-rockets-and-195-drones-since-start-of-iranian-attack&date=1/03/2026",
+          "posted": "2026-02-28T18:43:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 137,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "successfully intercepted and destroyed 137 ballistic missiles and 209 drones"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-02-28-gulf-uae-drone",
+      "asOf": "2026-02-28",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "since": "the beginning of the Iranian attack",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/news/news-details?id=uae-intercepts-132-rockets-and-195-drones-since-start-of-iranian-attack&date=1/03/2026",
+          "posted": "2026-02-28T18:43:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 209,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "successfully intercepted and destroyed 137 ballistic missiles and 209 drones"
         }
       ]
     }
