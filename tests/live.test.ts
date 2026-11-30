@@ -16,6 +16,7 @@ import {
   latestTotals,
   mergeEvents,
   mergeTotals,
+  nightOf,
   totalCount,
   whoseTotal,
   type RunningTotal,
@@ -188,8 +189,60 @@ describe("mergeEvents", () => {
     expect(merged[0].systems).toEqual(["Patriot"]);
   });
   it("keeps different days or threats apart, newest first", () => {
-    const merged = mergeEvents([ev()], [ev({ date: "2026-11-23" }), ev({ threat: "ballistic" })]);
+    const next = src({ url: "https://t.me/kpszsu/2", posted: "2026-11-24T06:02:00+00:00" });
+    const merged = mergeEvents([ev()], [ev({ date: "2026-11-23", sources: [next] }), ev({ threat: "ballistic" })]);
     expect(merged.map((e) => e.date)).toEqual(["2026-11-23", "2026-11-22", "2026-11-22"]);
+  });
+  it("puts an Air Force morning post on the night it reports, so it isn't counted on two days", () => {
+    // The same 08:00 post logged once on the night's date and once on the posting date.
+    const night = ev({
+      date: "2026-11-25",
+      sources: [src({ url: "https://t.me/kpszsu/99285", posted: "2026-11-26T06:10:07+00:00", intercepted: 87 })],
+    });
+    const posting = ev({
+      date: "2026-11-26",
+      sources: [
+        src({ url: "https://t.me/kpszsu/99285", posted: "2026-11-26T06:10:07+00:00", launched: null, intercepted: 87 }),
+      ],
+    });
+    const merged = mergeEvents([night], [posting]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].date).toBe("2026-11-25");
+    expect(merged[0].sources).toHaveLength(1);
+    expect(eventCount(merged[0], "intercepted")).toEqual({ low: 87, high: 87 });
+  });
+  it("splits an event holding two nights' morning posts", () => {
+    const both = ev({
+      date: "2026-11-25",
+      sources: [
+        src({ url: "https://t.me/kpszsu/99065", posted: "2026-11-25T06:01:10+00:00", intercepted: 88 }),
+        src({ url: "https://t.me/kpszsu/99285", posted: "2026-11-26T06:10:07+00:00", intercepted: 87 }),
+      ],
+    });
+    const merged = mergeEvents([both], []);
+    expect(merged.map((e) => [e.date, eventCount(e, "intercepted")?.high])).toEqual([
+      ["2026-11-25", 87],
+      ["2026-11-24", 88],
+    ]);
+  });
+  it("leaves evening posts, other channels and other theaters on the date given", () => {
+    const evening = src({ url: "https://t.me/kpszsu/3", posted: "2026-11-22T17:35:00+00:00" });
+    const osint = src({ name: "OSINTdefender", url: "https://t.me/OSINTdefender/9", official: false });
+    const gulf = ev({ theater: "gulf", defender: "UAE", date: "2026-11-23" });
+    const merged = mergeEvents([ev({ sources: [evening] }), ev({ date: "2026-11-23", sources: [osint] }), gulf], []);
+    expect(merged.map((e) => `${e.date} ${e.theater}`).sort()).toEqual([
+      "2026-11-22 ukraine",
+      "2026-11-23 gulf",
+      "2026-11-23 ukraine",
+    ]);
+  });
+  it("reads Kyiv time, including the summer offset", () => {
+    expect(nightOf(src({ posted: "2026-07-10T08:30:00+00:00" }))).toBe("2026-07-09"); // 11:30 in Kyiv
+    expect(nightOf(src({ posted: "2026-07-10T09:30:00+00:00" }))).toBeUndefined(); // 12:30 in Kyiv
+    expect(nightOf(src({ posted: "2026-11-01T22:30:00+00:00" }))).toBe("2026-11-01"); // 00:30 on Nov 2, same night
+    expect(nightOf(src({ posted: "2026-01-01T06:00:00+00:00" }))).toBe("2025-12-31");
+    expect(nightOf(src({ official: false }))).toBeUndefined();
+    expect(nightOf(src({ posted: "2026-03-01" }))).toBeUndefined();
   });
 });
 

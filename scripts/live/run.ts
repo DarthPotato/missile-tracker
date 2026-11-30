@@ -231,7 +231,8 @@ async function main() {
   let added = 0;
   const dropped: string[] = [];
   const cited = new Set<string>();
-  let events = log.events;
+  // Merging the log with nothing applies the current rules to what is already there.
+  let events = mergeEvents(log.events, []);
   let runningTotals = log.totals;
   for (let i = 0; i < items.length; i += BATCH) {
     const batch = items.slice(i, i + BATCH);
