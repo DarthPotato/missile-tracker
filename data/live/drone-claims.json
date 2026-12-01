@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T23:41:23.316Z",
+  "updated": "2026-12-01T12:15:02.452Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -981,6 +981,13 @@
           "url": "https://t.me/tabzlive/103547",
           "posted": "2026-09-16T10:12:07+00:00",
           "quote": "a U.S. MQ-9 Reaper drone was shot down by Iranian air defences over Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "saudigazette.com.sa",
+          "url": "https://saudigazette.com.sa/article/664620/world/iran-says-it-shot-down-us-mq-9-drone-over-qeshm-island",
+          "posted": "2026-09-16T08:35:00.000Z",
+          "quote": "Iran’s Islamic Revolutionary Guard Corps said on Wednesday that it shot down an American MQ-9 drone over Qeshm Island"
         }
       ]
     },
