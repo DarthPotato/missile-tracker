@@ -1,6 +1,58 @@
 {
-  "updated": "2026-12-01T12:15:02.455Z",
+  "updated": "2026-12-02T11:19:40.224Z",
   "events": [
+    {
+      "id": "2026-12-01-ukraine-ukraine-cruise",
+      "date": "2026-12-01",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/101122",
+          "posted": "2026-12-01T13:07:35+00:00",
+          "official": true,
+          "launched": 36,
+          "intercepted": 23,
+          "quote": "23 крилаті ракети Х-101/Іскандер-К"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-01-ukraine-ukraine-drone",
+      "date": "2026-12-01",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/101122",
+          "posted": "2026-12-01T13:07:35+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 6,
+          "quote": "6 Бандероль/Дань-Т"
+        },
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/101292",
+          "posted": "2026-12-02T06:40:33+00:00",
+          "official": true,
+          "launched": 77,
+          "intercepted": 57,
+          "quote": "збито/подавлено 57 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-11-30-gulf-united-states-drone",
       "date": "2026-11-30",
@@ -2624,6 +2676,50 @@
           "launched": null,
           "intercepted": 35,
           "quote": "UAE intercepts 5 ballistic missiles and 35 drones on Wednesday"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-28-gulf-uae-ballistic",
+      "date": "2026-03-28",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/28/uae-intercepts-20-missiles-37-drones-from-iran",
+          "posted": "2026-03-28T09:27:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 20,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "its air defenses intercepted 20 ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-28-gulf-uae-drone",
+      "date": "2026-03-28",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/28/uae-intercepts-20-missiles-37-drones-from-iran",
+          "posted": "2026-03-28T09:27:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 37,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "intercepted 20 ballistic missiles and 37 drones"
         }
       ]
     },
