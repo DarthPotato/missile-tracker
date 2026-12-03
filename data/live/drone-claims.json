@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T11:19:40.220Z",
+  "updated": "2026-12-03T13:51:51.237Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -240,7 +240,7 @@
       "aircraft": "jet",
       "model": "F-16",
       "claimant": "Iran",
-      "place": "",
+      "place": "Persian Gulf",
       "count": 1,
       "tally": null,
       "video": false,
@@ -252,6 +252,13 @@
           "url": "https://www.msn.com/en-us/news/other/centcom-dismisses-iran-s-claim-it-shot-down-us-fighter-jet-as-tankers-struck-in-strait-of-hormuz/ar-AA2hVMfb",
           "posted": "2026-11-21T10:27:52.000Z",
           "quote": "Iran’s claim it shot down US fighter jet"
+        },
+        {
+          "kind": "news",
+          "name": "indiatvnews.com",
+          "url": "https://www.indiatvnews.com/news/world/iran-claims-it-shot-down-american-f-16-fighter-jet-us-brings-out-a-fact-check-2026-11-21-1060053",
+          "posted": "2026-11-21T10:10:00.000Z",
+          "quote": "Iran claims it shot down American F-16 fighter jet"
         }
       ]
     },
@@ -450,6 +457,20 @@
           "url": "https://t.me/tabzlive/111213",
           "posted": "2026-11-17T16:14:38+00:00",
           "quote": "shot down a U.S. MQ-1 drone south of Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "moneycontrol.com",
+          "url": "https://www.moneycontrol.com/world/iran-says-it-shot-down-us-made-lucas-drone-over-strait-of-hormuz-article-14082782.html",
+          "posted": "2026-11-17T05:45:00.000Z",
+          "quote": "an earlier IRGC claim that it downed an MQ-1 Predator drone near Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/iran-claims-it-shot-down-us-lucas-and-mq-1-predator-drones-over-persian-gulf/ar-AA2hCJWn",
+          "posted": "2026-11-17T06:04:31.000Z",
+          "quote": "Iran claims it shot down US LUCAS and MQ-1 Predator drones over Persian Gulf"
         }
       ]
     },
@@ -526,6 +547,13 @@
           "url": "https://t.me/tabzlive/111110",
           "posted": "2026-11-16T16:18:20+00:00",
           "quote": "announces the interception of a U.S. Army MQ-1C Gray Eagle UCAV above the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "aa.com.tr",
+          "url": "https://www.aa.com.tr/en/americas/iranian-army-says-it-shot-down-mq-1-drone-over-strait-of-hormuz/4127003",
+          "posted": "2026-11-16T12:44:00.000Z",
+          "quote": "Iranian army says it shot down MQ-1 drone over Strait of Hormuz"
         }
       ]
     },
@@ -683,6 +711,13 @@
           "url": "https://en.mehrnews.com/news/249198/IRGC-says-it-shot-down-US-MQ-1-drone-over-Qeshm-island",
           "posted": "2026-11-06T01:29:00.000Z",
           "quote": "IRGC says it shot down US MQ-1 drone over Qeshm island"
+        },
+        {
+          "kind": "news",
+          "name": "aa.com.tr",
+          "url": "https://www.aa.com.tr/en/middle-east/iran-claims-it-shot-down-us-mq-1-drone-over-qeshm-island/4114513",
+          "posted": "2026-11-06T10:23:00.000Z",
+          "quote": "Iran claims it shot down US MQ-1 drone over Qeshm Island"
         }
       ]
     },
@@ -791,12 +826,19 @@
           "url": "https://www.msn.com/en-in/news/other/3-us-drones-shot-down-near-strait-of-hormuz-irans-irgc/ar-AA2gCqjT",
           "posted": "2026-11-02T16:16:00.000Z",
           "quote": "including the 55th MQ-9"
+        },
+        {
+          "kind": "news",
+          "name": "hindustantimes.com",
+          "url": "https://www.hindustantimes.com/world-news/us-news/irans-irgc-claims-it-intercepted-shot-down-three-us-drones-near-the-strait-of-hormuz-101793663497646.html",
+          "posted": "2026-11-02T16:16:00.000Z",
+          "quote": "including the 55th MQ-9"
         }
       ]
     },
     {
       "id": "mq1-2026-10-29",
-      "date": "2026-10-29",
+      "date": "2026-10-28",
       "aircraft": "mq1",
       "claimant": "Iranian air defenses",
       "place": "Strait of Hormuz",
@@ -825,6 +867,13 @@
           "url": "https://www.albawaba.com/news/iran-downs-us-made-mq-1-drone-east-1640228",
           "posted": "2026-10-29T04:10:00.000Z",
           "quote": "its Aerospace Force downed an American-made MQ-1 drone"
+        },
+        {
+          "kind": "news",
+          "name": "jagonews24.com",
+          "url": "https://www.jagonews24.com/en/international/news/97600",
+          "posted": "2026-10-28T20:43:00.000Z",
+          "quote": "destroyed an American MQ-1 drone over the skies of the Strait of Hormuz"
         }
       ]
     },

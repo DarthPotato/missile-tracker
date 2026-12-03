@@ -1,6 +1,113 @@
 {
-  "updated": "2026-12-02T11:19:40.224Z",
+  "updated": "2026-12-03T13:51:51.241Z",
   "events": [
+    {
+      "id": "2026-12-03-gulf-saudi-led-coalition-cruise",
+      "date": "2026-12-03",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/saudi-arabia-intercepts-houthi-cruise-missile-over-riyadh-four-injured-after-missile-debris-hits-office-building-in-olaya-district/ar-AA2iLCan",
+          "posted": "2026-12-03T01:42:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "the country's military coalition intercepted a cruise missile launched by Yemen's Houthi rebels"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-gulf-saudi-arabia-unknown",
+      "date": "2026-12-02",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "samaa.tv",
+          "url": "https://www.samaa.tv/2087361455-4-injured-as-houthi-missile-debris-hits-riyadh-office",
+          "posted": "2026-12-02T19:28:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "Saudi air defences intercept a Houthi missile over Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-gulf-saudi-led-coalition-unknown",
+      "date": "2026-12-02",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "hindustantimes.com",
+          "url": "https://www.hindustantimes.com/world-news/4-injured-by-debris-after-saudi-downs-houthi-missile-over-riyadh-101796274380200.html",
+          "posted": "2026-12-02T21:20:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition X post",
+          "quote": "air defences had intercepted and destroyed a missile"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-other-houthis-drone",
+      "date": "2026-12-02",
+      "theater": "other",
+      "defender": "Houthis",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "theyeshivaworld.com",
+          "url": "https://www.theyeshivaworld.com/news/israel-news/2631357/houthi-claims-terror-group-says-it-downed-israeli-drone-alleges-saudi-jets-destroyed-wreckage.html",
+          "posted": "2026-12-02T08:30:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Houthi claim",
+          "quote": "their air defenses shot down an Israeli-made Orbiter reconnaissance drone"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-02-ukraine-ukraine-drone",
+      "date": "2026-12-02",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/101499",
+          "posted": "2026-12-03T06:05:00+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 76,
+          "quote": "За попередніми даними, станом на 08:00 протиповітряною обороною збито/подавлено 76 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-01-ukraine-ukraine-cruise",
       "date": "2026-12-01",
@@ -675,6 +782,39 @@
           "launched": null,
           "intercepted": 3,
           "quote": "Saudi Arabia's air defences have intercepted and destroyed three ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/arab-coalition-intercepts-more-houthi-missiles-and-drones/ar-AA2hR7KB",
+          "posted": "2026-11-20T04:02:57.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Coalition spokesperson Turki Al-Malki",
+          "quote": "Saudi Arabia intercepted five drones and one ballistic missile"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-gulf-saudi-arabia-drone",
+      "date": "2026-11-20",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/arab-coalition-intercepts-more-houthi-missiles-and-drones/ar-AA2hR7KB",
+          "posted": "2026-11-20T04:02:57.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Coalition spokesperson Turki Al-Malki",
+          "quote": "Saudi Arabia intercepted five drones and one ballistic missile"
         }
       ]
     },
@@ -1741,6 +1881,28 @@
       ]
     },
     {
+      "id": "2026-10-29-gulf-saudi-arabia-ballistic",
+      "date": "2026-10-29",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "english.alarabiya.net",
+          "url": "https://english.alarabiya.net/News/middle-east/2026/10/29/saudi-air-defenses-intercept-two-houthi-ballistic-missiles-targeting-riyadh",
+          "posted": "2026-10-29T15:27:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "Saudi air defenses intercepted and destroyed two ballistic missiles"
+        }
+      ]
+    },
+    {
       "id": "2026-10-29-ukraine-ukraine-cruise",
       "date": "2026-10-29",
       "theater": "ukraine",
@@ -2107,6 +2269,17 @@
           "intercepted": 1,
           "countFrom": "UAE Defense Ministry",
           "quote": "An Iranian drone was intercepted early Monday over the United Arab Emirates’ territorial waters"
+        },
+        {
+          "kind": "news",
+          "name": "kens5.com",
+          "url": "https://www.kens5.com/article/syndication/associatedpress/uae-intercepts-incoming-iranian-drone-and-other-news-from-the-middle-east/616-1c09439d-83b6-4581-9cc8-fa73774b9336",
+          "posted": "2026-08-31T04:22:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE Defence Ministry",
+          "quote": "An Iranian drone was intercepted early Monday"
         }
       ]
     },
