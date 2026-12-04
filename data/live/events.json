@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T08:42:21.755Z",
+  "updated": "2026-12-04T18:21:27.079Z",
   "events": [
     {
       "id": "2026-12-03-gulf-saudi-led-coalition-cruise",
@@ -2313,6 +2313,17 @@
           "intercepted": 1,
           "countFrom": "UAE Defence Ministry",
           "quote": "An Iranian drone was intercepted early Monday"
+        },
+        {
+          "kind": "news",
+          "name": "thehill.com",
+          "url": "https://thehill.com/homenews/ap/ap-international/ap-united-arab-emirates-says-it-has-intercepted-an-iranian-drone-over-its-territorial-waters/",
+          "posted": "2026-08-31T18:10:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE government",
+          "quote": "intercepted an Iranian drone over its waters"
         }
       ]
     },

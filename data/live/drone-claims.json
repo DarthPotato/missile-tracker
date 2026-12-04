@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T08:42:21.751Z",
+  "updated": "2026-12-04T18:21:27.075Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -52,6 +52,27 @@
           "url": "https://t.me/tabzlive/111693",
           "posted": "2026-11-24T20:35:29+00:00",
           "quote": "a U.S. Air Force MQ-9A Reaper UCAV was intercepted above the western Strait of Hormuz"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-11-22-f-15",
+      "date": "2026-11-22",
+      "aircraft": "jet",
+      "model": "F-15E",
+      "claimant": "Iran",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "theasialive.com",
+          "url": "https://theasialive.com/f-35-hit-f-15e-downed-f-16-targeted-iran-claims-us-f-16-damaged-by-missile-over-persian-gulf/",
+          "posted": "2026-11-22T01:47:00.000Z",
+          "quote": "F-15E Downed"
         }
       ]
     },
