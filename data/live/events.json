@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T13:51:51.241Z",
+  "updated": "2026-12-04T08:42:21.755Z",
   "events": [
     {
       "id": "2026-12-03-gulf-saudi-led-coalition-cruise",
@@ -19,6 +19,28 @@
           "launched": null,
           "intercepted": 1,
           "quote": "the country's military coalition intercepted a cruise missile launched by Yemen's Houthi rebels"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-ukraine-ukraine-drone",
+      "date": "2026-12-03",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/101900",
+          "posted": "2026-12-04T05:59:48+00:00",
+          "official": true,
+          "launched": 71,
+          "intercepted": 44,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "збито/подавлено 44 ворожі БпЛА типу Shahed"
         }
       ]
     },
@@ -1281,6 +1303,17 @@
           "intercepted": 2,
           "countFrom": "U.S. military",
           "quote": "The U.S. military said it intercepted two Iranian attack drones headed toward Bahrain"
+        },
+        {
+          "kind": "news",
+          "name": "latintimes.com",
+          "url": "https://www.latintimes.com/iran-us-radar-claim-bahrain-drones-intercepted-601328",
+          "posted": "2026-11-14T10:38:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "CENTCOM",
+          "quote": "Two Drones Were Intercepted"
         }
       ]
     },

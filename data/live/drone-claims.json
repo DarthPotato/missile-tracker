@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T13:51:51.237Z",
+  "updated": "2026-12-04T08:42:21.751Z",
   "claims": [
     {
       "id": "mq1-2026-11-26",
@@ -554,6 +554,13 @@
           "url": "https://www.aa.com.tr/en/americas/iranian-army-says-it-shot-down-mq-1-drone-over-strait-of-hormuz/4127003",
           "posted": "2026-11-16T12:44:00.000Z",
           "quote": "Iranian army says it shot down MQ-1 drone over Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "anews.com.tr",
+          "url": "https://www.anews.com.tr/middle-east/2026/11/16/iranian-army-says-it-shot-down-mq-1-drone-over-strait-of-hormuz",
+          "posted": "2026-11-16T12:54:00.000Z",
+          "quote": "Iranian army says it shot down MQ-1 drone over Strait of Hormuz"
         }
       ]
     },
@@ -833,6 +840,13 @@
           "url": "https://www.hindustantimes.com/world-news/us-news/irans-irgc-claims-it-intercepted-shot-down-three-us-drones-near-the-strait-of-hormuz-101793663497646.html",
           "posted": "2026-11-02T16:16:00.000Z",
           "quote": "including the 55th MQ-9"
+        },
+        {
+          "kind": "news",
+          "name": "en.mehrnews.com",
+          "url": "https://en.mehrnews.com/news/249120/IRGC-downs-55th-US-MQ-9-over-Strait-of-Hormuz",
+          "posted": "2026-11-02T23:16:00.000Z",
+          "quote": "A US MQ-9 drone was intercepted and destroyed over the eastern Strait of Hormuz by IRGC air defenses"
         }
       ]
     },
@@ -874,6 +888,13 @@
           "url": "https://www.jagonews24.com/en/international/news/97600",
           "posted": "2026-10-28T20:43:00.000Z",
           "quote": "destroyed an American MQ-1 drone over the skies of the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/iran-claims-it-shot-down-mq-1-drone-near-strait-of-hormuz/ar-AA2gkFT9",
+          "posted": "2026-10-29T03:10:00.000Z",
+          "quote": "had intercepted and destroyed an MQ-1 drone east of the Strait of Hormuz"
         }
       ]
     },
@@ -1894,7 +1915,7 @@
       "date": "2026-06-10",
       "aircraft": "mq9",
       "claimant": "IRGC",
-      "place": "",
+      "place": "Jask, southern Iran",
       "count": 1,
       "tally": null,
       "video": true,
@@ -1906,6 +1927,13 @@
           "url": "https://t.me/FotrosResistancee/22016",
           "posted": "2026-06-10T07:21:45+00:00",
           "quote": "The IRGC also downed a MQ-9 drone"
+        },
+        {
+          "kind": "news",
+          "name": "theyeshivaworld.com",
+          "url": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2560527/irgc-releases-footage-claiming-u-s-mq-9-reaper-drone-was-shot-down-over-southern-iran-during-latest-strikes.html",
+          "posted": "2026-06-10T01:30:00.000Z",
+          "quote": "air defense shooting down a U.S. MQ-9 Reaper drone over Jask"
         }
       ]
     },
