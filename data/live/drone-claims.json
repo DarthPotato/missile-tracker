@@ -1,6 +1,34 @@
 {
-  "updated": "2026-12-04T18:21:27.075Z",
+  "updated": "2026-12-05T01:21:50.553Z",
   "claims": [
+    {
+      "id": "jet-2026-12-05-f-16",
+      "date": "2026-12-05",
+      "aircraft": "jet",
+      "model": "F-16C",
+      "claimant": "Iranian air defenses",
+      "place": "Strait of Hormuz",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112282",
+          "posted": "2026-12-05T00:01:26+00:00",
+          "quote": "Iranian air defenses have shot down a U.S. Air Force F-16C Fighting Falcon fighter jet."
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112284",
+          "posted": "2026-12-05T00:15:01+00:00",
+          "quote": "Additional footage of the interception of the U.S. Air Force F-16C Fighting Falcon fighter jet by Iranian air defenses at the Strait of Hormuz."
+        }
+      ]
+    },
     {
       "id": "mq1-2026-11-26",
       "date": "2026-11-26",
@@ -142,6 +170,27 @@
           "url": "https://fakti.bg/en/world/1103446-iran-announces-it-has-shot-down-its-20th-us-mq-1-drone",
           "posted": "2026-11-22T07:03:00.000Z",
           "quote": "Iran announces it has shot down its 20th US MQ-1 drone"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-11-21-f-16",
+      "date": "2026-11-21",
+      "aircraft": "jet",
+      "model": "F-16",
+      "claimant": "IRGC",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "gulfbusiness.com",
+          "url": "https://gulfbusiness.com/en/2026/news/us-centcom-denies-irans-claim-of-shooting-down-american-f-16-fighter-jet/",
+          "posted": "2026-11-21T07:38:00.000Z",
+          "quote": "US CENTCOM denies Iran’s claim of shooting down American F-16 fighter jet"
         }
       ]
     },
@@ -689,6 +738,13 @@
           "kind": "news",
           "name": "msn.com",
           "url": "https://www.msn.com/en-in/news/other/iran-claims-another-us-mq-9-reaper-drone-shot-down-near-strait-of-hormuz-releases-video/vi-AA2gXNDs",
+          "posted": "2026-11-07T18:46:00.000Z",
+          "quote": "Iran Claims Another US MQ-9 Reaper Drone Shot Down Near Strait Of Hormuz; Releases Video"
+        },
+        {
+          "kind": "news",
+          "name": "timesofindia.indiatimes.com",
+          "url": "https://timesofindia.indiatimes.com/videos/international/iran-claims-another-us-mq-9-reaper-drone-shot-down-near-strait-of-hormuz-releases-video/videoshow/135646430.cms",
           "posted": "2026-11-07T18:46:00.000Z",
           "quote": "Iran Claims Another US MQ-9 Reaper Drone Shot Down Near Strait Of Hormuz; Releases Video"
         }

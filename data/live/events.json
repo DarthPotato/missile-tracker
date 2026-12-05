@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T18:21:27.079Z",
+  "updated": "2026-12-05T01:21:50.556Z",
   "events": [
     {
       "id": "2026-12-03-gulf-saudi-led-coalition-cruise",
@@ -19,6 +19,27 @@
           "launched": null,
           "intercepted": 1,
           "quote": "the country's military coalition intercepted a cruise missile launched by Yemen's Houthi rebels"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-red-sea-saudi-arabia-unknown",
+      "date": "2026-12-03",
+      "theater": "red-sea",
+      "defender": "Saudi Arabia",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/world/attack-hits-heart-of-saudi-capital-for-first-time-in-houthi-war/ar-AA2iMWME",
+          "posted": "2026-12-03T07:00:48.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "debris from an intercepted missile striking an office building"
         }
       ]
     },
