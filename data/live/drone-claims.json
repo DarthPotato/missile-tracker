@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-05T01:21:50.553Z",
+  "updated": "2026-12-05T09:46:21.988Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
-      "date": "2026-12-05",
+      "date": "2026-12-04",
       "aircraft": "jet",
       "model": "F-16C",
       "claimant": "Iranian air defenses",
@@ -26,6 +26,20 @@
           "url": "https://t.me/tabzlive/112284",
           "posted": "2026-12-05T00:15:01+00:00",
           "quote": "Additional footage of the interception of the U.S. Air Force F-16C Fighting Falcon fighter jet by Iranian air defenses at the Strait of Hormuz."
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112299",
+          "posted": "2026-12-05T06:57:42+00:00",
+          "quote": "the U.S. Air Force F-16C Fighting Falcon fighter jet was intercepted by a Khordad 15 surface-to-air missile system"
+        },
+        {
+          "kind": "news",
+          "name": "hindustantimes.com",
+          "url": "https://www.hindustantimes.com/world-news/iran-claims-us-f-16-fighter-jet-shot-down-by-its-air-defences-101796454965585.html",
+          "posted": "2026-12-04T23:20:00.000Z",
+          "quote": "Iranian army air defences shot down the US F-16 fighter jet that went down near the Strait of Hormuz on Friday"
         }
       ]
     },
@@ -301,6 +315,13 @@
           "url": "https://www.albawaba.com/news/video-iran-shoots-down-mq-9-mq-1-us-1641876",
           "posted": "2026-11-21T23:15:00.000Z",
           "quote": "Video: Iran shoots down MQ-9, MQ-1 US drones"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/irgc-claims-downing-of-us-mq-9-drone-over-strait-of-hormuz/ar-AA2hUdC4",
+          "posted": "2026-11-21T00:40:00.000Z",
+          "quote": "has claimed that its Aerospace Force intercepted and shot down a US military MQ-9 drone over the Strait of Hormuz"
         }
       ]
     },

@@ -1,6 +1,50 @@
 {
-  "updated": "2026-12-05T01:21:50.556Z",
+  "updated": "2026-12-05T09:46:21.991Z",
   "events": [
+    {
+      "id": "2026-12-04-ukraine-ukraine-cruise",
+      "date": "2026-12-04",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/102213",
+          "posted": "2026-12-05T08:15:23+00:00",
+          "official": true,
+          "launched": 25,
+          "intercepted": 25,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "ЗБИТО/ПОДАВЛЕНО 25 КРИЛАТИХ РАКЕТ"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-ukraine-ukraine-drone",
+      "date": "2026-12-04",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/102213",
+          "posted": "2026-12-05T08:15:23+00:00",
+          "official": true,
+          "launched": 123,
+          "intercepted": 92,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "та 92 ворожі БпЛА"
+        }
+      ]
+    },
     {
       "id": "2026-12-03-gulf-saudi-led-coalition-cruise",
       "date": "2026-12-03",
