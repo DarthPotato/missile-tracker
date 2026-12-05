@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-05T09:46:21.991Z",
+  "updated": "2026-12-05T18:57:49.726Z",
   "events": [
+    {
+      "id": "2026-12-05-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-05",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-yemens-houthis-towards-riyadh-region/ar-AA2iUQxt",
+          "posted": "2026-12-05T04:54:46.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a ballistic missile"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ph/news/world/saudi-led-coalition-downs-missile-bound-for-riyadh/ar-AA2iVPy0",
+          "posted": "2026-12-05T08:10:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "it shot down a Houthi ballistic missile"
+        }
+      ]
+    },
     {
       "id": "2026-12-04-ukraine-ukraine-cruise",
       "date": "2026-12-04",
@@ -1157,6 +1190,28 @@
           "launched": 6,
           "intercepted": null,
           "quote": "carrying out a six-drone attack on a U.S. airbase"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-15-gulf-saudi-arabia-ballistic",
+      "date": "2026-11-15",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "moneycontrol.com",
+          "url": "https://www.moneycontrol.com/world/saudi-coalition-says-intercepted-two-ballistic-missiles-fired-at-riyadh-article-14080661.html",
+          "posted": "2026-11-15T09:24:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi coalition",
+          "quote": "intercepted two ballistic missiles launched by Yemen's Houthis towards Riyadh"
         }
       ]
     },

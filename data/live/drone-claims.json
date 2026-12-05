@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T09:46:21.988Z",
+  "updated": "2026-12-05T18:57:49.723Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
@@ -40,6 +40,13 @@
           "url": "https://www.hindustantimes.com/world-news/iran-claims-us-f-16-fighter-jet-shot-down-by-its-air-defences-101796454965585.html",
           "posted": "2026-12-04T23:20:00.000Z",
           "quote": "Iranian army air defences shot down the US F-16 fighter jet that went down near the Strait of Hormuz on Friday"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/news/iran-changes-its-tune-on-downed-us-f-16-now-claims-american-friendly-fire/ar-AA2iVuZG",
+          "posted": "2026-12-05T07:19:58.000Z",
+          "quote": "initially claiming Iranian air defenses struck the fighter jet"
         }
       ]
     },
