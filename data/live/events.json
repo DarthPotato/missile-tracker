@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T01:14:07.701Z",
+  "updated": "2026-12-06T09:27:51.648Z",
   "events": [
     {
       "id": "2026-12-05-gulf-saudi-led-coalition-ballistic",
@@ -73,6 +73,28 @@
           "launched": null,
           "intercepted": 1,
           "quote": "intercepted drone"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-ukraine-ukraine-drone",
+      "date": "2026-12-05",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/102372",
+          "posted": "2026-12-06T05:30:04+00:00",
+          "official": true,
+          "launched": 127,
+          "intercepted": 117,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "збито/подавлено 117 ворожих БпЛА типу Shahed"
         }
       ]
     },
