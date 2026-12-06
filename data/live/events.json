@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T09:27:51.648Z",
+  "updated": "2026-12-06T18:14:32.704Z",
   "events": [
     {
       "id": "2026-12-05-gulf-saudi-led-coalition-ballistic",
@@ -1498,6 +1498,17 @@
           "intercepted": 2,
           "countFrom": "CENTCOM",
           "quote": "Two Drones Were Intercepted"
+        },
+        {
+          "kind": "news",
+          "name": "baltimoresun.com",
+          "url": "https://www.baltimoresun.com/2026/11/13/us-iran-war-attack-drones-us-radar-strike/",
+          "posted": "2026-11-13T12:53:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "U.S. military",
+          "quote": "The U.S. military said it intercepted two Iranian attack drones headed toward Bahrain"
         }
       ]
     },
