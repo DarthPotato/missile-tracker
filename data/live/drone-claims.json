@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T18:57:49.723Z",
+  "updated": "2026-12-06T01:14:07.697Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
@@ -47,6 +47,13 @@
           "url": "https://www.msn.com/en-us/news/news/iran-changes-its-tune-on-downed-us-f-16-now-claims-american-friendly-fire/ar-AA2iVuZG",
           "posted": "2026-12-05T07:19:58.000Z",
           "quote": "initially claiming Iranian air defenses struck the fighter jet"
+        },
+        {
+          "kind": "news",
+          "name": "france24.com",
+          "url": "https://www.france24.com/en/live/20261205-live-us-fighter-jet-downed-over-the-strait-of-hormuz",
+          "posted": "2026-12-05T08:25:00.000Z",
+          "quote": "Iranian air defences had shot down a US F-16 near the Strait of Hormuz on Friday"
         }
       ]
     },
@@ -191,6 +198,13 @@
           "url": "https://fakti.bg/en/world/1103446-iran-announces-it-has-shot-down-its-20th-us-mq-1-drone",
           "posted": "2026-11-22T07:03:00.000Z",
           "quote": "Iran announces it has shot down its 20th US MQ-1 drone"
+        },
+        {
+          "kind": "news",
+          "name": "en.irna.ir",
+          "url": "https://en.irna.ir/news/86329157/IRGC-shoots-down-20th-US-MQ-1-drone-east-of-Strait-of-Hormuz",
+          "posted": "2026-11-22T04:50:00.000Z",
+          "quote": "IRGC shoots down 20th US MQ-1 drone east of Strait of Hormuz"
         }
       ]
     },

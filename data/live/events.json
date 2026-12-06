@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T18:57:49.726Z",
+  "updated": "2026-12-06T01:14:07.701Z",
   "events": [
     {
       "id": "2026-12-05-gulf-saudi-led-coalition-ballistic",
@@ -31,6 +31,48 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "it shot down a Houthi ballistic missile"
+        },
+        {
+          "kind": "news",
+          "name": "manilatimes.net",
+          "url": "https://www.manilatimes.net/2026/12/06/world/americas-emea/saudi-led-coalition-downs-missile-bound-for-riyadh/2484287",
+          "posted": "2026-12-05T16:01:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "shot down a Houthi ballistic missile launched toward the capital Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-05-gulf-saudi-led-coalition-drone",
+      "date": "2026-12-05",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "dailytimes.com.pk",
+          "url": "https://dailytimes.com.pk/1591758/saudi-coalition-intercepts-houthi-drone-after-port-strike/",
+          "posted": "2026-12-05T11:45:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "intercepted a Houthi drone on Saturday"
+        },
+        {
+          "kind": "news",
+          "name": "trtworld.com",
+          "url": "https://www.trtworld.com/article/eb952a59c22d",
+          "posted": "2026-12-05T09:52:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "intercepted drone"
         }
       ]
     },
