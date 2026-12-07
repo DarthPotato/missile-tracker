@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T00:38:50.847Z",
+  "updated": "2026-12-07T08:56:59.484Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
@@ -205,6 +205,13 @@
           "url": "https://en.irna.ir/news/86329157/IRGC-shoots-down-20th-US-MQ-1-drone-east-of-Strait-of-Hormuz",
           "posted": "2026-11-22T04:50:00.000Z",
           "quote": "IRGC shoots down 20th US MQ-1 drone east of Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "aa.com.tr",
+          "url": "https://www.aa.com.tr/en/middle-east/iran-claims-it-downed-us-mq-1-drone-near-hormuz/4133426",
+          "posted": "2026-11-22T04:20:00.000Z",
+          "quote": "Iran claims it downed US MQ-1 drone near Hormuz"
         }
       ]
     },
