@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T18:14:32.704Z",
+  "updated": "2026-12-07T00:38:50.852Z",
   "events": [
     {
       "id": "2026-12-05-gulf-saudi-led-coalition-ballistic",
@@ -817,6 +817,28 @@
           "launched": 96,
           "intercepted": 73,
           "quote": "станом на 08:00 протиповітряною обороною збито/подавлено 73 ворожі БпЛА типу Shahed"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-22-gulf-saudi-arabia-drone",
+      "date": "2026-11-22",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/saudi-arabia-bahrain-report-new-attacks-as-iran-says-it-remains-open-to-a-deal-with-us/ar-AA2hXO8u",
+          "posted": "2026-11-22T05:25:47.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it destroyed a drone launched by Iran-backed Houthis"
         }
       ]
     },

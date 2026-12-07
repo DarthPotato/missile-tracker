@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T18:14:32.702Z",
+  "updated": "2026-12-07T00:38:50.847Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
@@ -226,6 +226,27 @@
           "url": "https://gulfbusiness.com/en/2026/news/us-centcom-denies-irans-claim-of-shooting-down-american-f-16-fighter-jet/",
           "posted": "2026-11-21T07:38:00.000Z",
           "quote": "US CENTCOM denies Iran’s claim of shooting down American F-16 fighter jet"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-11-21-jet",
+      "date": "2026-11-21",
+      "aircraft": "jet",
+      "model": "fighter jet",
+      "claimant": "Iran",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "yahoo.com",
+          "url": "https://www.yahoo.com/news/us/articles/centcom-dismisses-iran-claim-shot-182752598.html",
+          "posted": "2026-11-21T10:27:00.000Z",
+          "quote": "Iran’s Claim it Shot Down US Fighter Jet"
         }
       ]
     },
@@ -966,6 +987,13 @@
           "url": "https://en.mehrnews.com/news/249120/IRGC-downs-55th-US-MQ-9-over-Strait-of-Hormuz",
           "posted": "2026-11-02T23:16:00.000Z",
           "quote": "A US MQ-9 drone was intercepted and destroyed over the eastern Strait of Hormuz by IRGC air defenses"
+        },
+        {
+          "kind": "news",
+          "name": "marketscreener.com",
+          "url": "https://www.marketscreener.com/news/iran-s-irgc-says-it-shoots-down-u-s-mq-9-drone-east-of-hormuz-strait-ce785fdede8cf323",
+          "posted": "2026-11-02T19:16:00.000Z",
+          "quote": "it shot down and destroyed a U.S. MQ-9 drone east of the Strait of Hormuz"
         }
       ]
     },
@@ -1977,6 +2005,26 @@
           "url": "https://t.me/tabzlive/92628",
           "posted": "2026-07-08T19:50:28+00:00",
           "quote": "Iran's IRGC said it shot down an American MQ-9 Reaper drone over Khormuj, Bushehr province, this morning"
+        }
+      ]
+    },
+    {
+      "id": "mq9-2026-07-07",
+      "date": "2026-07-07",
+      "aircraft": "mq9",
+      "claimant": "IRGC",
+      "place": "Khormuj in Bushehr province",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "moneycontrol.com",
+          "url": "https://www.moneycontrol.com/world/iran-claims-to-down-us-mq-9-drone-as-kuwait-intercepts-missile-drone-attacks-article-13968537.html",
+          "posted": "2026-07-07T21:36:00.000Z",
+          "quote": "claimed it shot down a US MQ-9 drone over Khormuj in Bushehr province"
         }
       ]
     },
