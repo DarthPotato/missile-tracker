@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T08:56:59.487Z",
+  "updated": "2026-12-07T23:17:04.878Z",
   "events": [
     {
       "id": "2026-12-06-ukraine-ukraine-drone",
@@ -1307,6 +1307,16 @@
           "launched": 6,
           "intercepted": null,
           "quote": "carrying out a six-drone attack on a U.S. airbase"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/politics/bahrain-intercepts-iranian-strikes-on-us-airbase/ar-AA2hu1c3",
+          "posted": "2026-11-15T09:57:41.000Z",
+          "official": false,
+          "launched": 6,
+          "intercepted": null,
+          "quote": "carrying out a six-drone attack on a U.S. airbase"
         }
       ]
     },
@@ -2572,6 +2582,17 @@
           "intercepted": 1,
           "countFrom": "UAE government",
           "quote": "intercepted an Iranian drone over its waters"
+        },
+        {
+          "kind": "news",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/uae/uae-forces-deal-with-drone-from-iran-over-territorial-waters-1.500657759",
+          "posted": "2026-08-31T03:23:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE Ministry of Defence",
+          "quote": "The UAE Ministry of Defence said the country’s air forces had dealt with a drone over the UAE’s territorial waters"
         }
       ]
     },
@@ -4214,6 +4235,27 @@
     }
   ],
   "totals": [
+    {
+      "id": "total-2026-11-04-ukraine-ukraine-mixed",
+      "asOf": "2026-11-04",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "mixed",
+      "since": "October 1",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-au/news/other/ukraine-intercepts-over-8-000-russian-missiles-and-drones-during-october/ar-AA2gKxnG",
+          "posted": "2026-11-04T08:28:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 8000,
+          "countFrom": "United24 Media",
+          "quote": "Ukrainian air defense forces intercepted more than 8,000 Russian missiles and long-range drones throughout October"
+        }
+      ]
+    },
     {
       "id": "total-2026-03-21-gulf-uae-ballistic",
       "asOf": "2026-03-21",
