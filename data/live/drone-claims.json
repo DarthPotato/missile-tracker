@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T08:34:54.319Z",
+  "updated": "2026-12-08T20:51:14.428Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
@@ -797,6 +797,13 @@
           "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irans-navy-claims-us-mq-i-drone-shot-down-southern-coast",
           "posted": "2026-11-13T17:45:00.000Z",
           "quote": "Iranian navy has said it shot down a US MQ-1 drone"
+        },
+        {
+          "kind": "news",
+          "name": "timesnownews.com",
+          "url": "https://www.timesnownews.com/world/middle-east/iran-says-it-downed-us-mq-1-predator-drone-over-hormuz-destroyed-us-radar-in-bahrain-article-156505086",
+          "posted": "2026-11-13T04:21:00.000Z",
+          "quote": "Iran Says It Downed US MQ-1 Predator Drone Over Hormuz"
         }
       ]
     },

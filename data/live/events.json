@@ -1,6 +1,71 @@
 {
-  "updated": "2026-12-08T08:34:54.322Z",
+  "updated": "2026-12-08T20:51:14.432Z",
   "events": [
+    {
+      "id": "2026-12-08-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-08",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "thedefensepost.com",
+          "url": "https://thedefensepost.com/2026/12/08/saudi-coalition-downed-houthi-missile/",
+          "posted": "2026-12-08T05:40:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Coalition spokesman Turki al-Malki",
+          "quote": "air defenses destroyed a Houthi ballistic missile aimed at Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-red-sea-united-kingdom-drone",
+      "date": "2026-12-08",
+      "theater": "red-sea",
+      "defender": "United Kingdom",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/news/raf-shot-down-drone-approaching-british-aircraft-carrier-in-red-sea/ar-AA2j6zEN",
+          "posted": "2026-12-08T03:07:07.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UK Ministry of Defence",
+          "quote": "intercepted and destroyed a drone approaching HMS Prince of Wales"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-red-sea-united-kingdom-drone",
+      "date": "2026-12-07",
+      "theater": "red-sea",
+      "defender": "United Kingdom",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "yahoo.com",
+          "url": "https://www.yahoo.com/news/world/articles/raf-shot-down-drone-heading-110646895.html",
+          "posted": "2026-12-07T03:06:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "RAF fighter jets shot down a drone heading towards the UK's biggest warship"
+        }
+      ]
+    },
     {
       "id": "2026-12-07-ukraine-ukraine-drone",
       "date": "2026-12-07",
@@ -138,6 +203,28 @@
           "intercepted": 117,
           "countFrom": "Ukrainian Air Force",
           "quote": "збито/подавлено 117 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-04-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-04",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "star-telegram.com",
+          "url": "https://www.star-telegram.com/news/nation-world/world/article318405606.html",
+          "posted": "2026-12-04T09:48:00.000Z",
+          "official": false,
+          "launched": 1,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition statement",
+          "quote": "it intercepted and destroyed a ballistic missile"
         }
       ]
     },
