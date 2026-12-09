@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T20:51:14.432Z",
+  "updated": "2026-12-09T06:08:07.251Z",
   "events": [
     {
       "id": "2026-12-08-gulf-saudi-led-coalition-ballistic",
@@ -24,6 +24,28 @@
       ]
     },
     {
+      "id": "2026-12-08-other-united-kingdom-drone",
+      "date": "2026-12-08",
+      "theater": "other",
+      "defender": "United Kingdom",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/raf-jets-down-red-sea-drone-near-hms-prince-of-wales-mod-says-carrier-was-not-the-target/ar-AA2j6zMZ",
+          "posted": "2026-12-08T02:55:44.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Ministry of Defence (MoD)",
+          "quote": "An RAF fighter jet shot down an unidentified drone"
+        }
+      ]
+    },
+    {
       "id": "2026-12-08-red-sea-united-kingdom-drone",
       "date": "2026-12-08",
       "theater": "red-sea",
@@ -42,6 +64,50 @@
           "intercepted": 1,
           "countFrom": "UK Ministry of Defence",
           "quote": "intercepted and destroyed a drone approaching HMS Prince of Wales"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-ukraine-ukraine-drone",
+      "date": "2026-12-08",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/103235",
+          "posted": "2026-12-09T05:51:25+00:00",
+          "official": true,
+          "launched": 76,
+          "intercepted": 50,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "збито/подавлено 50 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-other-united-kingdom-drone",
+      "date": "2026-12-07",
+      "theater": "other",
+      "defender": "United Kingdom",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "timesnownews.com",
+          "url": "https://www.timesnownews.com/world/jets-shoot-down-drone-approaching-uks-biggest-warship-in-red-sea-amid-houthi-saudi-conflict-article-156631350",
+          "posted": "2026-12-07T10:04:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UK Ministry of Defence",
+          "quote": "RAF fighter jets successfully intercepted and destroyed a drone"
         }
       ]
     },
@@ -2010,6 +2076,28 @@
       ]
     },
     {
+      "id": "2026-11-04-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-11-04",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "theyeshivaworld.com",
+          "url": "https://www.theyeshivaworld.com/news/israel-news/2619732/medina-targeted-saudi-led-coalition-says-it-intercepted-houthi-ballistic-missile.html",
+          "posted": "2026-11-04T15:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "its air defenses intercepted and destroyed a ballistic missile"
+        }
+      ]
+    },
+    {
       "id": "2026-11-04-ukraine-ukraine-drone",
       "date": "2026-11-04",
       "theater": "ukraine",
@@ -3114,6 +3202,28 @@
           "launched": null,
           "intercepted": 19,
           "quote": "19 UAVs from Iran"
+        }
+      ]
+    },
+    {
+      "id": "2026-04-05-gulf-saudi-arabia-cruise",
+      "date": "2026-04-05",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "saudigazette.com.sa",
+          "url": "https://saudigazette.com.sa/article/660265/saudi-arabia/saudi-arabia-intercepts-cruise-missile-799-drones-95-missiles-detected-since-march-3",
+          "posted": "2026-04-05T09:53:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi Ministry of Defense",
+          "quote": "intercepted and destroyed a cruise missile"
         }
       ]
     },
@@ -4362,6 +4472,48 @@
           "intercepted": 8000,
           "countFrom": "United24 Media",
           "quote": "Ukrainian air defense forces intercepted more than 8,000 Russian missiles and long-range drones throughout October"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-04-05-gulf-saudi-arabia-drone",
+      "asOf": "2026-04-05",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "since": "March 3",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "saudigazette.com.sa",
+          "url": "https://saudigazette.com.sa/article/660265/saudi-arabia/saudi-arabia-intercepts-cruise-missile-799-drones-95-missiles-detected-since-march-3",
+          "posted": "2026-04-05T09:53:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 799,
+          "countFrom": "Saudi Ministry of Defense",
+          "quote": "Saudi Arabia intercepts 799 drones, 95 missiles since March 3"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-04-05-gulf-saudi-arabia-unknown",
+      "asOf": "2026-04-05",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "unknown",
+      "since": "March 3",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "saudigazette.com.sa",
+          "url": "https://saudigazette.com.sa/article/660265/saudi-arabia/saudi-arabia-intercepts-cruise-missile-799-drones-95-missiles-detected-since-march-3",
+          "posted": "2026-04-05T09:53:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 95,
+          "countFrom": "Saudi Ministry of Defense",
+          "quote": "Saudi Arabia intercepts 799 drones, 95 missiles since March 3"
         }
       ]
     },
