@@ -26,13 +26,23 @@ export function looksRelevant(text: string): boolean {
   return MUNITION_WORDS.test(text) && STOCK_WORDS.test(text);
 }
 
+/** CSIS titles rarely name a missile ("Munitions Shortages After Epic Fury"), so a looser topic match lets the article decide. */
+const CSIS_TOPIC = /\b(munitions?|missiles?|interceptors?|stockpiles?|inventor(y|ies)|epic fury|iran)\b/i;
+
+/** Whether a feed item is worth fetching. The full text gets the strict check later. */
+export function worthReading(item: FeedItem): boolean {
+  if (item.lead || item.undated) return true;
+  const text = `${item.title} ${item.abstract ?? ""}`;
+  return looksRelevant(text) || (item.outlet === "CSIS" && CSIS_TOPIC.test(text));
+}
+
 const xml = new XMLParser({ ignoreAttributes: true, trimValues: true });
 const day = (d: string | number | Date) => new Date(d).toISOString().slice(0, 10);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const UA = "missile-tracker/0.1 (+https://github.com/DarthPotato/missile-tracker)";
 
 async function get(url: string): Promise<string> {
-  const res = await fetch(url, { headers: { "user-agent": UA } });
+  const res = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(30_000) });
   // redact(): the NYT API key rides in the query string; never print it.
   if (!res.ok) throw new Error(`HTTP ${res.status} ${redact(url)}`);
   return res.text();
@@ -53,7 +63,9 @@ export function parseRss(body: string): { title: string; link: string; pubDate?:
 /**
  * CSIS's site-wide RSS feed is stale, so watch the analysts who publish the
  * stockpile estimates directly. Listing pages carry no dates; the watcher
- * reads "Published <date>" off each article.
+ * reads "Published <date>" off each article. CSIS answers GitHub's servers
+ * with 403, so on GitHub this fails and the Bing site:csis.org searches below
+ * find new CSIS pieces instead.
  */
 const CSIS_PEOPLE = ["mark-f-cancian", "chris-h-park"];
 
@@ -88,7 +100,9 @@ export function bingItem(i: { title: string; link: string; pubDate?: string }): 
     const real = new URL(i.link).searchParams.get("url");
     if (!real) return undefined;
     const published = i.pubDate && !Number.isNaN(Date.parse(i.pubDate)) ? day(i.pubDate) : day(Date.now());
-    return { url: real, title: i.title, outlet: new URL(real).hostname.replace(/^www\./, ""), published, kind: "news" };
+    const host = new URL(real).hostname.replace(/^www\./, "");
+    if (host === "csis.org") return { url: real, title: i.title, outlet: "CSIS", published, kind: "think-tank" };
+    return { url: real, title: i.title, outlet: host, published, kind: "news" };
   } catch {
     return undefined;
   }
@@ -103,6 +117,11 @@ export async function bing(): Promise<FeedItem[]> {
     "SM-6 SM-3 interceptors Navy",
     "JASSM stockpile",
     "munitions stockpile Iran war",
+    // CSIS publishes the main estimates but blocks GitHub's servers; search for its new pieces.
+    "site:csis.org munitions",
+    "site:csis.org interceptors",
+    "site:csis.org missile inventory",
+    "site:csis.org Iran war",
   ];
   const out: FeedItem[] = [];
   for (const q of queries) {

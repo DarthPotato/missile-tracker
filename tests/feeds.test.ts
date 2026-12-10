@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { looksRelevant, parseRss } from "../scripts/pipeline/feeds";
+import { bingItem, looksRelevant, parseRss, worthReading } from "../scripts/pipeline/feeds";
 import { canonical } from "../scripts/pipeline/urls";
 
 describe("looksRelevant", () => {
@@ -15,6 +15,26 @@ const rss = (items: string) =>
   `<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>${items}</channel></rss>`;
 const item = (n: number) =>
   `<item><title>Story ${n}</title><link>https://example.com/${n}</link><pubDate>Tue, 13 Oct 2026 21:00:04 GMT</pubDate><description>About &amp; more</description></item>`;
+
+describe("CSIS through Bing", () => {
+  const link = (url: string) => `http://www.bing.com/news/apiclick.aspx?url=${encodeURIComponent(url)}&c=1`;
+  it("labels csis.org results as CSIS think-tank pieces", () => {
+    const item = bingItem({
+      title: "Munitions Shortages After Epic Fury",
+      link: link("https://www.csis.org/events/munitions-shortages-after-epic-fury"),
+      pubDate: "Mon, 08 Dec 2026 15:00:00 GMT",
+    });
+    expect(item).toMatchObject({ outlet: "CSIS", kind: "think-tank", published: "2026-12-08" });
+    expect(worthReading(item!)).toBe(true);
+  });
+  it("keeps the strict filter for other outlets and off-topic CSIS pieces", () => {
+    const news = bingItem({ title: "Munitions Shortages After Epic Fury", link: link("https://example.com/a") })!;
+    expect(news.outlet).toBe("example.com");
+    expect(worthReading(news)).toBe(false);
+    const repair = bingItem({ title: "Solving the Right to Repair", link: link("https://www.csis.org/analysis/x") })!;
+    expect(worthReading(repair)).toBe(false);
+  });
+});
 
 describe("parseRss", () => {
   it("parses a channel with a single item", () => {

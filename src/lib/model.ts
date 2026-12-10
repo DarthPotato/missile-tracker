@@ -209,8 +209,10 @@ export interface ProjectionResult {
   points: ProjectionPoint[];
   /** First day each track gets back to the prewar level. */
   recovered: { low?: string; high?: string };
-  /** First day each track hits zero during the scenario war. */
+  /** First day each track hits zero, from ongoing firing or the scenario war. */
   depleted: { low?: string; high?: string };
+  /** First day of the scenario war on which each track is empty. */
+  warDepleted: { low?: string; high?: string };
   /** Missiles the scenario wanted to fire but couldn't (low track). */
   shortfall: number;
 }
@@ -262,6 +264,7 @@ export function project(input: ProjectionInput): ProjectionResult {
   let shortfall = 0;
   const recovered: ProjectionResult["recovered"] = {};
   const depleted: ProjectionResult["depleted"] = {};
+  const warDepleted: ProjectionResult["warDepleted"] = {};
   const points: ProjectionPoint[] = [{ date: input.start.date, low, high }];
 
   for (let d = d0 + 1; d <= dEnd; d++) {
@@ -285,6 +288,8 @@ export function project(input: ProjectionInput): ProjectionResult {
       high = Math.max(0, high - want);
       if (low === 0 && !depleted.low) depleted.low = fromDay(d);
       if (high === 0 && !depleted.high) depleted.high = fromDay(d);
+      if (low === 0 && !warDepleted.low) warDepleted.low = fromDay(d);
+      if (high === 0 && !warDepleted.high) warDepleted.high = fromDay(d);
     }
 
     const date = fromDay(d);
@@ -298,7 +303,7 @@ export function project(input: ProjectionInput): ProjectionResult {
     if (isMonthStart || isWarEdge || d === dEnd) points.push({ date, low, high });
   }
 
-  return { points, recovered, depleted, shortfall: Math.round(shortfall) };
+  return { points, recovered, depleted, warDepleted, shortfall: Math.round(shortfall) };
 }
 
 /** Days the current stock would last at a given daily rate, with no new deliveries. */

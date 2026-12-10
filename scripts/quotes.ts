@@ -140,8 +140,10 @@ export async function checkQuotes(
         if (!archived) throw e;
         text = await pages.get(archived)!;
         result.viaArchive.push(t.id);
-      } catch {
-        result.unreachable.push({ id: t.id, url: t.url, error: (e as Error).message, strict: strict(t.id) });
+      } catch (a) {
+        const error =
+          a === e ? (e as Error).message : `${(e as Error).message}; archived copy: ${(a as Error).message}`;
+        result.unreachable.push({ id: t.id, url: t.url, error, strict: strict(t.id) });
         continue;
       }
     }

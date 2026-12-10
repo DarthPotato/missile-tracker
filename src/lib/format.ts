@@ -10,6 +10,13 @@ export function roundEstimate(n: number): number {
 
 export const fmt = (n: number) => nf.format(n);
 
+/** 1 -> "1st", 22 -> "22nd", 51 -> "51st", 112 -> "112th". */
+export function ordinal(n: number): string {
+  const teen = Math.abs(n) % 100;
+  const suffix = teen >= 11 && teen <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10];
+  return `${n}${suffix ?? "th"}`;
+}
+
 /** "an MQ-9", "an F-15E", "a KC-135", "a fighter jet": the article as the name is read aloud. */
 export function withArticle(name: string): string {
   // Letters whose names start with a vowel sound (eff, em, ess) take "an" when spelled out.

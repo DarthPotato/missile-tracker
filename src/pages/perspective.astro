@@ -16,7 +16,7 @@ const amounts = resolveAmounts(p, getDataset());
   ogImage="/og/perspective.png"
 >
   <article class="persp">
-    <p class="label">Perspective</p>
+    <h1 class="label">Perspective</h1>
     <blockquote class="epigraph">
       <p>“{p.epigraph.text}”</p>
       <footer>
@@ -137,6 +137,10 @@ const amounts = resolveAmounts(p, getDataset());
 <style>
   .persp {
     margin-top: 40px;
+  }
+  /* The page's heading for screen readers, styled as the eyebrow label it was. */
+  h1.label {
+    margin: 1em 0;
   }
   .epigraph {
     margin: 12px 0 24px;

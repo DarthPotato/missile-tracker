@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getDataset, getDroneClaims, getDrones } from "../src/lib/data";
-import { withArticle } from "../src/lib/format";
+import { ordinal, withArticle } from "../src/lib/format";
 import {
   acknowledged,
   jetModel,
@@ -302,6 +302,24 @@ describe("claim log tidying", () => {
     ).toHaveLength(2);
     expect(mergeClaims([claim({ place: "" })], [claim({ date: "2026-11-11", place: "" })])).toHaveLength(2);
   });
+  it("writes a claimed tally as an ordinal", () => {
+    expect([1, 2, 3, 4, 11, 12, 13, 21, 22, 51, 101, 111, 112, 123].map(ordinal)).toEqual([
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "11th",
+      "12th",
+      "13th",
+      "21st",
+      "22nd",
+      "51st",
+      "101st",
+      "111th",
+      "112th",
+      "123rd",
+    ]);
+  });
   it("tells claims from U.S. and press reports of a loss", () => {
     for (const c of [
       "IRGC",
@@ -309,6 +327,8 @@ describe("claim log tidying", () => {
       "Houthis",
       "Iranian air defenses (per Tasnim)",
       "Fars News",
+      "Tehran Times",
+      "Revolutionary Guard Corps",
       "unspecified",
     ])
       expect(isAdversaryClaim({ claimant: c }), c).toBe(true);
@@ -319,6 +339,9 @@ describe("claim log tidying", () => {
       "New York Times",
       "60 Minutes",
       "Qatari forces (suspected friendly fire)",
+      "U.S. Coast Guard",
+      "Coast Guard",
+      "Texas National Guard",
     ])
       expect(isAdversaryClaim({ claimant: c }), c).toBe(false);
   });

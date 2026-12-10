@@ -6,6 +6,7 @@
 // data/aircraft-photos.json). Refuses anything not marked public domain.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { AIRCRAFT_IDS, AircraftPhotosFile, MUNITION_IDS, PhotosFile } from "../src/lib/schema.ts";
 import { htmlToText } from "../src/lib/text.ts";
 import { ROOT } from "./load-node.ts";
@@ -116,4 +117,5 @@ async function main() {
   );
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => (console.error(e.message), process.exit(1)));
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]))
+  main().catch((e) => (console.error(e.message), process.exit(1)));

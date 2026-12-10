@@ -16,7 +16,7 @@ import {
 import type { DroneFigure, JetCause } from "../lib/schema";
 import { WAR_START } from "../lib/model";
 import { BUILD_DATE } from "../lib/scenario";
-import { fmt, formatDate, withArticle } from "../lib/format";
+import { fmt, formatDate, ordinal, withArticle } from "../lib/format";
 import { href } from "../lib/site";
 
 const { drones, jets, warDamage } = getDrones();
@@ -290,7 +290,7 @@ const An = (name: string) => withArticle(name).replace(/^a/, "A");
                     {cl.count > 1 ? `${cl.count} ${DRONE_SHORT[cl.aircraft]}s` : An(DRONE_SHORT[cl.aircraft])} claimed
                     shot down
                   </strong>
-                  {cl.tally !== null && <span class="muted small"> · their {cl.tally}th, by their count</span>}
+                  {cl.tally !== null && <span class="muted small"> · their {ordinal(cl.tally)}, by their count</span>}
                   {cl.video && <span class="vid small">Video released</span>}
                 </div>
                 <details>

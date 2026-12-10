@@ -133,6 +133,26 @@ describe("fetchChannel", () => {
     expect(gaps).toEqual([]);
   });
 
+  it("keeps paging past a page of posts with no text", async () => {
+    vi.useFakeTimers();
+    const photo = (id: number) =>
+      `<div class="tgme_widget_message_wrap"><div data-post="kpszsu/${id}"><time datetime="2026-11-${String(id).padStart(2, "0")}T07:00:00+00:00"></time></div></div>`;
+    const photoPages: Record<string, string> = {
+      ...pages,
+      "?before=21": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(photo).join(""),
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        return new Response(photoPages[url.split("kpszsu")[1]] ?? "", { status: 200 });
+      }),
+    );
+    const posts = (await run(fetchChannel("kpszsu", 5))) as { id: number }[];
+    expect(posts.map((p) => p.id)).toEqual([6, 7, 8, 9, 10, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+    expect(calls).toHaveLength(3);
+  });
+
   it("reads only three pages for a channel it has never read", async () => {
     stub();
     await run(fetchChannel("kpszsu", 0, { maxPages: undefined }));
@@ -327,11 +347,14 @@ describe("validate (live extraction)", () => {
     expect(typeof out).toBe("object");
     expect((out as LiveEvent).id).toBe("2026-11-22-ukraine-ukraine-drone");
   });
+  it("allows the attack's local date to be a day after the post's UTC date", () => {
+    expect(typeof validate({ ...raw, date: "2026-11-24" }, items)).toBe("object");
+  });
   it("throws out made-up quotes, missing counts, impossible counts and odd dates", () => {
     expect(validate({ ...raw, quote: "shot down 71 drones" }, items)).toBe("quote not found verbatim");
     expect(validate({ ...raw, launched: null, intercepted: null }, items)).toBe("no count");
     expect(validate({ ...raw, intercepted: 90 }, items)).toBe("more intercepted than launched");
-    expect(validate({ ...raw, date: "2026-11-24" }, items)).toMatch(/doesn't fit/);
+    expect(validate({ ...raw, date: "2026-11-25" }, items)).toMatch(/doesn't fit/);
     expect(validate({ ...raw, date: "2026-11-01" }, items)).toMatch(/doesn't fit/);
     expect(validate({ ...raw, item: 2 }, items)).toBe("no item 2");
   });

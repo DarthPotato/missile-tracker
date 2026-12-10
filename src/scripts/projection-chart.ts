@@ -122,7 +122,8 @@ export function mountProjection(root: HTMLElement) {
     if (input.war) {
       items.push([
         "Runs out during the renewed war",
-        result.depleted.low ? `Day ${Math.round((t(result.depleted.low) - t(input.war.start)) / DAY) + 1}` : "No",
+        // warDepleted, not depleted: ongoing firing can empty the stock long before the war starts.
+        result.warDepleted.low ? `Day ${Math.round((t(result.warDepleted.low) - t(input.war.start)) / DAY) + 1}` : "No",
         result.shortfall > 0
           ? `${nf.format(result.shortfall)} fewer than the war would need (low estimate)`
           : "Stock outlasts the scenario",
