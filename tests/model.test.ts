@@ -180,6 +180,20 @@ describe("project", () => {
     expect(r.recovered.low).toBeUndefined();
   });
 
+  it("dates running out in the war separately from running out before it", () => {
+    const r = project({
+      ...base,
+      deliveriesPerYear: 0,
+      ongoingPerMonth: 365.25 / 12, // 1 a day: empty on 2026-04-11
+      war: { start: "2026-06-01", days: 10, perDay: 5 },
+      end: "2026-07-01",
+    });
+    expect(r.depleted.low).toBe("2026-04-11");
+    expect(r.warDepleted.low).toBe("2026-06-01"); // already empty on the war's first day
+    const quiet = project({ ...base, deliveriesPerYear: 0, ongoingPerMonth: 365.25 / 12, end: "2026-07-01" });
+    expect(quiet.warDepleted.low).toBeUndefined();
+  });
+
   it("nets ongoing firing against deliveries", () => {
     const r = project({ ...base, ongoingPerMonth: 365.25 / 12, end: "2026-03-01" });
     expect(r.points.at(-1)).toEqual({ date: "2026-03-01", low: 100, high: 200 });

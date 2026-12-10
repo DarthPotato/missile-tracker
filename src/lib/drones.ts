@@ -70,9 +70,10 @@ export function jetModel(model: string | undefined): string {
 
 /** Who reports a U.S. loss rather than claiming one: U.S. officials, allies and the U.S. press. */
 const REPORTERS =
-  /(^|[^a-z])(u\.\s?s\.|united states|american|centcom|pentagon|white house|trump|times|news|post|journal|nbc|cbs|cnn|reuters|associated press|60 minutes|qatari|kuwaiti|saudi|emirati|israeli|friendly fire)([^a-z]|$)/i;
-/** Iran, its allies and their media, who do the claiming. */
-const CLAIMANTS = /iran|irgc|guard|houthi|yemen|ansar|resistance|hezbollah|tasnim|fars|irna|press tv|mehr/i;
+  /(^|[^a-z])(u\.\s?s\.|united states|american|centcom|pentagon|white house|trump|times|news|post|journal|nbc|cbs|cnn|reuters|associated press|60 minutes|qatari|kuwaiti|saudi|emirati|israeli|friendly fire|national guard|coast guard)([^a-z]|$)/i;
+/** Iran, its allies and their media, who do the claiming. "Revolutionary guard", not "guard": the U.S. has guards too. */
+const CLAIMANTS =
+  /iran|irgc|revolutionary guard|houthi|yemen|ansar|resistance|hezbollah|tasnim|fars|irna|press tv|mehr|tehran/i;
 
 /**
  * A shoot-down Iran or its allies claim, as opposed to a loss U.S. officials or
