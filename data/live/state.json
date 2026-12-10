@@ -1,15 +1,12 @@
 {
   "lastPost": {
-    "kpszsu": 103530,
-    "OSINTdefender": 20939,
-    "Middle_East_Spectator": 38569,
-    "FotrosResistancee": 24986,
-    "tabzlive": 112665
+    "kpszsu": 103748,
+    "OSINTdefender": 20944,
+    "Middle_East_Spectator": 38572,
+    "FotrosResistancee": 24989,
+    "tabzlive": 112666
   },
   "seenNews": [
-    "https://www.hindustantimes.com/world-news/dubai-abu-dhabi-uae-news-live-updates-us-iran-war-israel-drone-missile-attack-flights-strikes-qatar-oman-kuwait-bahrain-101773362773015.html",
-    "https://english.news.cn/20260313/cd7a69e7257d465e8bd5c453f8020a5e/c.html",
-    "https://www.eurasiareview.com/13032026-strikes-hit-iranian-regime-nuclear-site-while-gulf-states-face-massive-drone-barrage-oped/",
     "https://www.longwarjournal.org/archives/2026/03/iranian-drones-and-missile-barrages-hit-energy-infrastructure-airports-and-residential-buildings-in-the-arab-world-march-11-12-updates.php",
     "https://www.middleeasteye.net/live-blog/live-blog-update/uae-says-it-intercepted-missiles-and-drones-launched-iran",
     "https://nypost.com/2026/03/12/world-news/iranian-strikes-appear-to-slow-down-thanks-to-successful-interception-by-us-defense-systems/",
@@ -506,6 +503,10 @@
     "https://www.hindustantimes.com/world-news/irans-irgc-claims-it-shot-down-us-mq-1-predator-drone-over-qeshm-island-101794659260137.html",
     "https://turnto10.com/news/nation-world/us-strikes-second-iranian-sea-drone-trying-to-lay-mines-in-strait-of-hormuz-centcom-attack-iran-war-conflict-united-states-military-gas-oil-fuel-gasoline-pete-hegseth-pentagon-president-donald-trump-us-central-command",
     "https://www.msn.com/en-ie/news/other/british-typhoon-intercepted-a-drone-in-the-red-sea-during-a-carrier-deployment/ar-AA2jb1OZ",
-    "https://www.spa.gov.sa/en/N2531650"
-  ]
+    "https://www.spa.gov.sa/en/N2531650",
+    "https://www.msn.com/en-us/technology/artificial-intelligence/centcom-field-tested-ai-targeting-system-to-deal-with-iranian-drone-swarms/ar-AA2j8ZTq",
+    "https://www.indiatoday.in/world/story/iran-drone-attack-on-bahrain-targeting-us-radar-intercepted-without-damage-3040837-2026-11-17",
+    "https://www.foxnews.com/world/us-carries-out-self-defense-strike-irgc-missile-launch-site-qeshm-island"
+  ],
+  "retry": []
 }

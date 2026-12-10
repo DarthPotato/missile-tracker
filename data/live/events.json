@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T21:41:35.797Z",
+  "updated": "2026-12-10T07:24:13.935Z",
   "events": [
     {
       "id": "2026-12-09-other-united-kingdom-drone",
@@ -19,6 +19,27 @@
           "launched": null,
           "intercepted": 1,
           "quote": "British Typhoon intercepted a drone in the Red Sea"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-ukraine-ukraine-drone",
+      "date": "2026-12-09",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/103731",
+          "posted": "2026-12-10T06:01:53+00:00",
+          "official": true,
+          "launched": 105,
+          "intercepted": 81,
+          "quote": "збито/подавлено 81 ворожий БпЛА"
         }
       ]
     },
