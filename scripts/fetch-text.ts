@@ -23,13 +23,27 @@ export async function pdfToText(bytes: ArrayBuffer): Promise<string> {
   return text;
 }
 
-export async function fetchText(url: string): Promise<string> {
-  const res = await fetch(url, {
+/** Wait before the one retry of a 429: the server's Retry-After in seconds, kept within 5-60 s. */
+export function retryDelay(retryAfter: string | null): number {
+  const s = retryAfter ? Number(retryAfter) : NaN;
+  return Math.min(60, Math.max(5, Number.isFinite(s) ? s : 20)) * 1000;
+}
+
+const get = (url: string) =>
+  fetch(url, {
     headers: { "user-agent": UA, accept: "text/html,application/pdf,*/*" },
     redirect: "follow",
     // A stalled server shouldn't hang a scheduled run until the job's timeout.
     signal: AbortSignal.timeout(60_000),
   });
+
+export async function fetchText(url: string): Promise<string> {
+  let res = await get(url);
+  // Rate-limited (the Wayback Machine does this to GitHub's servers): wait as asked, then try once more.
+  if (res.status === 429) {
+    await new Promise((r) => setTimeout(r, retryDelay(res.headers.get("retry-after"))));
+    res = await get(url);
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${redact(url)}`);
   const type = res.headers.get("content-type") ?? "";
   if (type.includes("pdf")) return pdfToText(await res.arrayBuffer());
