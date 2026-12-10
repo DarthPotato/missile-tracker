@@ -21,13 +21,15 @@ jobs:
         run: npm run lint
       - name: Validate data
         run: npm run validate
-      # Sources tied to files this PR changes must be reachable; others may be
-      # down without blocking the PR (a run that reaches nothing still fails).
+      # Sources tied to files this PR changes must be reachable (on the perspective
+      # and losses pages, just the figures it adds or changes); others may be down
+      # without blocking the PR (a run that reaches nothing still fails).
       - name: Check every quote against its source page
         if: github.event_name == 'pull_request'
         run: |
-          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- data/ | paste -sd, -)
-          npm run validate -- --quotes --changed "$changed"
+          base=$(git merge-base "origin/${{ github.base_ref }}" HEAD)
+          changed=$(git diff --name-only "$base" HEAD -- data/ | paste -sd, -)
+          npm run validate -- --quotes --changed "$changed" --base "$base"
       - run: npm test
       - run: npm run check
       - run: npm run build

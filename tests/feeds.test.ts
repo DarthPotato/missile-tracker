@@ -24,7 +24,8 @@ describe("CSIS through Bing", () => {
       link: link("https://www.csis.org/events/munitions-shortages-after-epic-fury"),
       pubDate: "Mon, 08 Dec 2026 15:00:00 GMT",
     });
-    expect(item).toMatchObject({ outlet: "CSIS", kind: "think-tank", published: "2026-12-08" });
+    // Bing's date is when it found the page (this event was in August); the watcher reads the real one.
+    expect(item).toMatchObject({ outlet: "CSIS", kind: "think-tank", published: "2026-12-08", dateFromPage: true });
     expect(worthReading(item!)).toBe(true);
   });
   it("keeps the strict filter for other outlets and off-topic CSIS pieces", () => {
