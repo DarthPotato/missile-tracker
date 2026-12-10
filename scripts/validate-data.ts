@@ -6,11 +6,14 @@
 //   --only <id,id,...>         check just these reports ("perspective" or "drones" for those pages)
 //   --changed <path,path,...>  pull-request mode: sources tied to these changed files
 //                              must be reachable; others may be unreachable
+//   --base <git ref>           with --changed: the base branch, so only the figures a PR
+//                              adds or changes on the perspective and losses pages are strict
 //   --allow-unreachable        escape hatch for known-flaky hosts or offline runs:
 //                              unreachable sources warn instead of failing
 //
 // Missing quotes always fail. With no options every source must be reachable,
 // and a run where no source at all can be fetched fails unless --allow-unreachable.
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { DataError } from "../src/lib/dataset.ts";
@@ -18,13 +21,24 @@ import { AircraftPhotosFile, DronesFile, PerspectiveFile, PhotosFile } from "../
 import { existsSync } from "node:fs";
 import { fetchText } from "./fetch-text.ts";
 import { loadDataset, ROOT } from "./load-node.ts";
-import { checkQuotes, quoteTargets, strictIdsFromChanged, summarize } from "./quotes.ts";
+import { checkQuotes, quoteTargets, strictFromChanged, summarize, type QuoteTarget } from "./quotes.ts";
 
 function listArg(name: string): string[] | undefined {
   const i = process.argv.indexOf(`--${name}`);
   if (i === -1) return undefined;
   const v = process.argv[i + 1];
   return v && !v.startsWith("--") ? v.split(/[\s,]+/).filter(Boolean) : [];
+}
+
+/** A data file as it was at a git ref, parsed; undefined if it didn't exist there or doesn't parse. */
+function atRef<T>(ref: string, file: string, schema: { safeParse(v: unknown): { success: boolean; data?: T } }) {
+  try {
+    const text = execFileSync("git", ["show", `${ref}:data/${file}`], { cwd: ROOT, encoding: "utf8", stdio: "pipe" });
+    const parsed = schema.safeParse(JSON.parse(text));
+    return parsed.success ? parsed.data : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 async function main() {
@@ -80,8 +94,20 @@ async function main() {
 
   let targets = quoteTargets(ds, p.data, drones.data);
   if (only) targets = targets.filter((t) => only.includes(t.id));
-  const strictIds = changed ? strictIdsFromChanged(changed, ds) : undefined;
-  const strict = (id: string) => !allowUnreachable && (strictIds ? strictIds.has(id) : true);
+  const base = listArg("base")?.[0];
+  const strictChanged = changed
+    ? strictFromChanged(
+        changed,
+        ds,
+        base
+          ? {
+              perspective: atRef(base, "perspective.json", PerspectiveFile),
+              drones: atRef(base, "drones.json", DronesFile),
+            }
+          : {},
+      )
+    : undefined;
+  const strict = (t: QuoteTarget) => !allowUnreachable && (strictChanged ? strictChanged(t) : true);
 
   const r = await checkQuotes(targets, fetchText, { strict, allowNoneReachable: allowUnreachable });
   for (const id of new Set(r.manual)) console.log(`skip  ${id} (manual quote check)`);

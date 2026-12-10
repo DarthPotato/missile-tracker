@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getDataset, getPerspective } from "../src/lib/data";
+import { getDataset, getDrones, getPerspective } from "../src/lib/data";
 import {
   checkQuotes,
   healthLines,
   PERSPECTIVE,
   quoteTargets,
+  strictFromChanged,
   strictIdsFromChanged,
   summarize,
   type QuoteTarget,
@@ -69,7 +70,7 @@ describe("checkQuotes", () => {
       return "about 700 Patriot interceptors left";
     };
     const r = await checkQuotes([target(), target({ id: "old", url: "https://example.com/b" })], fetcher, {
-      strict: (id) => id !== "old",
+      strict: (t) => t.id !== "old",
     });
     expect(r.ok).toBe(true);
     expect(r.unreachable[0]).toMatchObject({ id: "old", strict: false });
@@ -137,5 +138,34 @@ describe("quoteTargets / strictIdsFromChanged", () => {
     expect([...ids].sort()).toEqual(["2026-07-27-csis-renewed-war", PERSPECTIVE]);
     // munitions.json makes every report it cites strict
     expect(strictIdsFromChanged(["data/munitions.json"], ds).has("2026-05-27-csis-rebuilding")).toBe(true);
+  });
+
+  it("holds only the figures a PR adds or changes to account, given the base copy", () => {
+    const perspective = getPerspective();
+    const drones = getDrones();
+    const changed = ["data/perspective.json", "data/drones.json"];
+    const figures = quoteTargets(ds, perspective, drones).filter((t) => t.id === PERSPECTIVE || t.id === "drones");
+
+    // No base to compare against: every figure on a changed page is strict.
+    expect(figures.every(strictFromChanged(changed, ds))).toBe(true);
+
+    // Same figures as the base (an archiveUrl added, say): none are.
+    const edited = structuredClone(perspective);
+    edited.comparisons[0].source.archiveUrl = "https://web.archive.org/web/20260101000000/https://example.com/";
+    expect(figures.some(strictFromChanged(changed, ds, { perspective: edited, drones }))).toBe(false);
+
+    // One quote changed on the base side: just that figure is strict.
+    const before = structuredClone(perspective);
+    before.comparisons[0].source.quote = "an older wording of the figure";
+    const strict = strictFromChanged(changed, ds, { perspective: before, drones });
+    expect(figures.filter(strict).map((t) => t.quotes[0])).toEqual([perspective.comparisons[0].source.quote]);
+
+    // A page the PR didn't touch stays lenient, and reports keep their own rule.
+    const onlyDrones = strictFromChanged(["data/drones.json"], ds, { drones });
+    expect(figures.filter((t) => t.id === PERSPECTIVE).some(onlyDrones)).toBe(false);
+    const report = quoteTargets(ds).find((t) => t.id === "2026-07-27-csis-renewed-war")!;
+    expect(strictFromChanged(["data/reports/2026-07-27-csis-renewed-war.json"], ds, { perspective })(report)).toBe(
+      true,
+    );
   });
 });

@@ -48,37 +48,29 @@ export function quoteTargets(ds: Dataset, perspective?: PerspectiveFile, drones?
       ]),
     ],
   }));
-  if (perspective) {
-    const figures = [
+  return [...targets, ...figureTargets(perspective, drones)];
+}
+
+/** One target per sourced figure on the perspective and losses pages. */
+export function figureTargets(perspective?: PerspectiveFile, drones?: DronesFile): QuoteTarget[] {
+  const targets: QuoteTarget[] = [];
+  const add = (id: string, f: { url: string; archiveUrl?: string; quote: string; quoteCheck: "auto" | "manual" }) =>
+    targets.push({ id, url: f.url, archiveUrl: f.archiveUrl, quotes: [f.quote], manual: f.quoteCheck === "manual" });
+  if (perspective)
+    for (const f of [
       ...perspective.amounts.flatMap((a) => (a.source ? [a.source] : [])),
       ...perspective.comparisons.map((c) => c.source),
       ...perspective.programs.map((g) => g.source),
-    ];
-    for (const f of figures)
-      targets.push({
-        id: PERSPECTIVE,
-        url: f.url,
-        archiveUrl: f.archiveUrl,
-        quotes: [f.quote],
-        manual: f.quoteCheck === "manual",
-      });
-  }
-  if (drones) {
-    const figures = [
+    ])
+      add(PERSPECTIVE, f);
+  if (drones)
+    for (const { source } of [
       ...drones.warDamage.sources.map((source) => ({ source })),
       ...drones.jets.losses,
       ...drones.jets.tallies,
       ...drones.drones.flatMap((d) => [...(d.fleetBefore ? [d.fleetBefore] : []), ...d.fleetAfter, ...d.losses]),
-    ];
-    for (const { source: f } of figures)
-      targets.push({
-        id: DRONES,
-        url: f.url,
-        archiveUrl: f.archiveUrl,
-        quotes: [f.quote],
-        manual: f.quoteCheck === "manual",
-      });
-  }
+    ])
+      add(DRONES, source);
   return targets;
 }
 
@@ -99,9 +91,28 @@ export function strictIdsFromChanged(paths: string[], ds: Dataset): Set<string> 
   return ids;
 }
 
+/**
+ * strictIdsFromChanged, narrowed for the two pages that pool many sources:
+ * given the base branch's copy of perspective.json or drones.json, only the
+ * figures whose url or quote the pull request added or changed must be
+ * reachable, so touching one figure doesn't hold the PR hostage to every
+ * other source on the page. Without a base copy, every figure stays strict.
+ */
+export function strictFromChanged(
+  paths: string[],
+  ds: Dataset,
+  base: { perspective?: PerspectiveFile; drones?: DronesFile } = {},
+): (t: QuoteTarget) => boolean {
+  const ids = strictIdsFromChanged(paths, ds);
+  const key = (t: QuoteTarget) => [t.id, t.url, ...t.quotes].join("\n");
+  const old = new Set(figureTargets(base.perspective, base.drones).map(key));
+  const compared = new Set([...(base.perspective ? [PERSPECTIVE] : []), ...(base.drones ? [DRONES] : [])]);
+  return (t) => ids.has(t.id) && !(compared.has(t.id) && old.has(key(t)));
+}
+
 export interface CheckOptions {
   /** Targets whose page must be reachable. Default: all of them. */
-  strict?: (id: string) => boolean;
+  strict?: (t: QuoteTarget) => boolean;
   /** Escape hatch: pass even when no source could be fetched at all. */
   allowNoneReachable?: boolean;
 }
@@ -143,7 +154,7 @@ export async function checkQuotes(
       } catch (a) {
         const error =
           a === e ? (e as Error).message : `${(e as Error).message}; archived copy: ${(a as Error).message}`;
-        result.unreachable.push({ id: t.id, url: t.url, error, strict: strict(t.id) });
+        result.unreachable.push({ id: t.id, url: t.url, error, strict: strict(t) });
         continue;
       }
     }
