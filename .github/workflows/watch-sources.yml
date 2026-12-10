@@ -24,10 +24,10 @@ jobs:
     runs-on: ${{ vars.WATCH_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -52,7 +52,7 @@ jobs:
       # URLs already looked at live in the Actions cache, not the repo, so
       # quiet days don't create commits.
       - name: Restore watcher state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: data/pipeline-state.json
           key: watch-state-v2-${{ github.run_id }}
@@ -106,7 +106,7 @@ jobs:
 
       - name: Open pull request
         if: steps.summary.outputs.changes == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: sources/daily
           title: "Source check: new stockpile reporting"
@@ -129,7 +129,7 @@ jobs:
       # URLs looked at are saved only once everything above has worked, so a
       # failed run tries the same articles again tomorrow instead of losing them.
       - name: Save watcher state
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: data/pipeline-state.json
           key: watch-state-v2-${{ github.run_id }}

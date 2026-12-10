@@ -80,7 +80,7 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       # The feed's data always comes from main and goes back to main, even when the
@@ -89,7 +89,7 @@ jobs:
         run: |
           git checkout origin/main -- data/live/
           git rev-parse origin/main > "$RUNNER_TEMP/live-base"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
