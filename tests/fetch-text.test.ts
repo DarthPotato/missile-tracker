@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { pdfToText, redact } from "../scripts/fetch-text";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { fetchText, pdfToText, redact, retryDelay } from "../scripts/fetch-text";
 import { containsQuote } from "../src/lib/text";
 
 /** A one-page PDF with a single line of text, built in memory (no fixtures, no network). */
@@ -39,5 +39,45 @@ describe("redact", () => {
     );
     expect(redact("https://example.com/a")).toBe("https://example.com/a");
     expect(redact("not a url")).toBe("(invalid url)");
+  });
+});
+
+describe("fetchText on a rate limit", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+  const html = () => new Response("<p>Patriot 2,330</p>", { status: 200, headers: { "content-type": "text/html" } });
+
+  it("waits and retries a 429 once", async () => {
+    vi.useFakeTimers();
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("", { status: 429, headers: { "retry-after": "7" } }))
+      .mockResolvedValueOnce(html());
+    vi.stubGlobal("fetch", fetcher);
+    const p = fetchText("https://web.archive.org/web/1id_/https://example.com/");
+    await vi.advanceTimersByTimeAsync(6_999);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await p).toContain("Patriot 2,330");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it("gives up after the one retry", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 429 })),
+    );
+    const p = fetchText("https://example.com/").catch((e: Error) => e.message);
+    await vi.runAllTimersAsync();
+    expect(await p).toMatch(/HTTP 429/);
+  });
+
+  it("keeps the wait within 5 to 60 seconds", () => {
+    expect([retryDelay(null), retryDelay("1"), retryDelay("600"), retryDelay("Wed, 10 Dec 2026 07:00:00 GMT")]).toEqual(
+      [20_000, 5_000, 60_000, 20_000],
+    );
   });
 });
