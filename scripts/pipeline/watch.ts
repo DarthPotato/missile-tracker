@@ -132,14 +132,18 @@ async function main() {
       continue;
     }
 
-    if (item.undated) {
+    if (item.undated || item.dateFromPage) {
       const m = text.match(
         /Published (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})/,
       );
-      if (!m) continue;
+      if (!m) {
+        // CSIS event and video pages carry no "Published" line, and no figures to log.
+        if (item.dateFromPage) skipped.push(`- [${item.title}](${item.url}): no publication date on the page`);
+        continue;
+      }
       item.published = new Date(`${m[1]} ${m[2]}, ${m[3]} UTC`).toISOString().slice(0, 10);
       if (item.published < cutoff) continue;
-      item.title = text.split("\n")[0].trim() || item.title;
+      if (item.undated) item.title = text.split("\n")[0].trim() || item.title;
     }
     if (!looksRelevant(text)) continue;
     processed++;

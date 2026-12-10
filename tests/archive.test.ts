@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { archive, canonicalSnapshot, findSnapshot, rawSnapshot, saveSnapshot } from "../scripts/archive";
+import {
+  archive,
+  canonicalSnapshot,
+  findSnapshot,
+  rawSnapshot,
+  saveSnapshot,
+  setArchiveUrl,
+  unarchived,
+} from "../scripts/archive";
 import { checkQuotes, type QuoteTarget } from "../scripts/quotes";
 import { Report } from "../src/lib/schema";
 
@@ -102,5 +110,32 @@ describe("schema", () => {
     expect(
       Report.safeParse({ ...base, source: { ...base.source, archiveUrl: "https://evil.example/x" } }).success,
     ).toBe(false);
+  });
+});
+
+describe("archiving the pages' own sources", () => {
+  it("finds every sourced figure without an archived copy", () => {
+    const data = {
+      amounts: [
+        { id: "a", source: { outlet: "X", url: "https://x.test/1", published: "2026-10-28", quote: "a quote here" } },
+        { id: "b", computed: "missiles-fired-to-date" },
+      ],
+      drones: [
+        {
+          losses: [
+            { source: { url: "https://x.test/2", archiveUrl: SNAP, published: "2026-09-23", quote: "already saved" } },
+            { source: { url: "https://x.test/3", published: "2026-09-23", quote: "not saved yet" } },
+          ],
+        },
+      ],
+    };
+    expect(unarchived(data).map((f) => f.url)).toEqual(["https://x.test/1", "https://x.test/3"]);
+  });
+
+  it("puts archiveUrl right after url", () => {
+    const f: Record<string, unknown> = { outlet: "X", url: "https://x.test/1", published: "2026-10-28", quote: "q" };
+    setArchiveUrl(f, SNAP);
+    expect(Object.keys(f)).toEqual(["outlet", "url", "archiveUrl", "published", "quote"]);
+    expect(f.archiveUrl).toBe(SNAP);
   });
 });

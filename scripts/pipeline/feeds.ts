@@ -15,6 +15,8 @@ export interface FeedItem {
   lead?: boolean;
   /** The listing had no date; read it from the article. */
   undated?: boolean;
+  /** The listing's date isn't the publication date (Bing dates CSIS pages by when it found them); read it from the article. */
+  dateFromPage?: boolean;
 }
 
 const MUNITION_WORDS =
@@ -101,7 +103,8 @@ export function bingItem(i: { title: string; link: string; pubDate?: string }): 
     if (!real) return undefined;
     const published = i.pubDate && !Number.isNaN(Date.parse(i.pubDate)) ? day(i.pubDate) : day(Date.now());
     const host = new URL(real).hostname.replace(/^www\./, "");
-    if (host === "csis.org") return { url: real, title: i.title, outlet: "CSIS", published, kind: "think-tank" };
+    if (host === "csis.org")
+      return { url: real, title: i.title, outlet: "CSIS", published, kind: "think-tank", dateFromPage: true };
     return { url: real, title: i.title, outlet: host, published, kind: "news" };
   } catch {
     return undefined;

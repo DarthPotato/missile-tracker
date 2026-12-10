@@ -115,6 +115,8 @@ jobs:
           add-paths: |
             data/reports/*.json
             data/munitions.json
+            data/perspective.json
+            data/drones.json
           labels: sources
 
       # New sources the watcher couldn't read (CSIS blocks GitHub's servers) go to
