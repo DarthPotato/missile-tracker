@@ -11,7 +11,8 @@
   },
   "summary": "CSIS reads about a third of the White House's $87.6 billion June supplemental as war costs. Of the $21 billion it asks for munitions, CSIS puts $7.6 billion toward the war; the rest funds other priorities, so some of what was fired isn't replaced by this request.",
   "addedBy": "pipeline",
-  "quoteCheck": "auto",
+  "quoteCheck": "manual",
+  "quoteCheckNote": "csis.org refuses GitHub-hosted runners and the Wayback Machine rate-limits them, so CI can't fetch the page. Both quotes were checked word for word on 2026-12-10 against the live page, fetched from outside GitHub's network.",
   "claims": [
     {
       "munition": "all",
