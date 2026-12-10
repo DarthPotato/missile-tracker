@@ -4,6 +4,7 @@ import { containsQuote, htmlToText, normalizeForMatch } from "../src/lib/text";
 describe("htmlToText", () => {
   it("decodes named, decimal and hex entities", () => {
     expect(htmlToText("<p>Pentagon&rsquo;s &#8217;s &#x2019;s &amp; &quot;x&quot;</p>")).toBe('Pentagon’s ’s ’s & "x"');
+    expect(htmlToText("<p>bad &#x110000; &#99999999;</p>")).toBe("bad &#x110000; &#99999999;");
   });
 
   it("drops scripts, styles and comments", () => {

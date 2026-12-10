@@ -59,6 +59,8 @@ interface Sources {
 interface State {
   lastPost: Record<string, number>;
   seenNews: string[];
+  /** Items whose batch failed last run and are being read again; a second failure gives up on them. */
+  retry?: string[];
 }
 
 const read = <T>(file: string, fallback: T): T =>
@@ -73,7 +75,9 @@ async function news(
   const out: Item[] = [];
   for (const q of queries) {
     try {
-      const res = await fetch(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss`);
+      const res = await fetch(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss`, {
+        signal: AbortSignal.timeout(30_000),
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       for (const raw of parseRss(await res.text())) {
         const item = bingItem(raw);
@@ -230,6 +234,8 @@ async function main() {
 
   let added = 0;
   const dropped: string[] = [];
+  // Items in a batch the model call failed on; they are read again next run.
+  const failed = new Set<string>();
   const cited = new Set<string>();
   // Merging the log with nothing applies the current rules to what is already there.
   let events = mergeEvents(log.events, []);
@@ -249,6 +255,7 @@ async function main() {
       dropped.push(...res.dropped.map((d) => `  - ${d.item}: ${d.reason}`));
     } catch (e) {
       lines.push(`- Batch ${i / BATCH + 1}: extraction failed (${(e as Error).message})`);
+      for (const it of batch) failed.add(it.url);
     }
   }
 
@@ -282,6 +289,7 @@ async function main() {
       dropped.push(...res.dropped.map((d) => `  - ${d.item}: ${d.reason}`));
     } catch (e) {
       lines.push(`- Drone batch ${i / BATCH + 1}: extraction failed (${(e as Error).message})`);
+      for (const it of batch) failed.add(it.url);
     }
   }
   if (droneItems.length || !claimLog.updated || claims.length !== claimLog.claims.length)
@@ -295,8 +303,26 @@ async function main() {
     JSON.stringify(LiveFile.parse({ updated: new Date().toISOString(), events, totals: runningTotals }), null, 2) +
       "\n",
   );
-  for (const it of [...newsItems, ...droneNews, ...archived]) seenNews.add(it.url);
-  writeFileSync(STATE, JSON.stringify({ lastPost: newLast, seenNews: [...seenNews].slice(-500) }, null, 2) + "\n");
+  // Hold each channel's bookmark just before its oldest post in a failed batch, and leave
+  // failed headlines unseen, so the next run sends them again (events already logged merge).
+  // Each item gets one retry, so a post that always breaks its batch can't stall a channel.
+  // A backfill only reports its failures: rewinding would re-read weeks on the next run.
+  const triedBefore = new Set(state.retry ?? []);
+  const retry = [...failed].filter((u) => !triedBefore.has(u));
+  for (const url of retry) {
+    const m = url.match(/^https:\/\/t\.me\/([^/]+)\/(\d+)$/);
+    if (!m || newLast[m[1]] === undefined || backfilling(m[1])) continue;
+    newLast[m[1]] = Math.min(newLast[m[1]], Math.max(state.lastPost[m[1]] ?? 0, Number(m[2]) - 1));
+  }
+  if (failed.size)
+    lines.push(
+      `- Failed batches: ${retry.length} items will be read again next run${failed.size > retry.length ? `, ${failed.size - retry.length} given up on after a second failure` : ""}`,
+    );
+  for (const it of [...newsItems, ...droneNews, ...archived]) if (!retry.includes(it.url)) seenNews.add(it.url);
+  writeFileSync(
+    STATE,
+    JSON.stringify({ lastPost: newLast, seenNews: [...seenNews].slice(-500), retry }, null, 2) + "\n",
+  );
 
   mkdirSync(OUT, { recursive: true });
   const summary = [

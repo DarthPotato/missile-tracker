@@ -120,9 +120,11 @@ export function validate(raw: Raw, items: Item[]): LiveEvent | RunningTotal | st
   if (raw.launched !== null && raw.intercepted !== null && raw.intercepted > raw.launched)
     return "more intercepted than launched";
   const posted = item.posted.slice(0, 10);
-  // The attack can't be after the post, and the log is about recent events.
+  // The attack can't be after the post, and the log is about recent events. One day
+  // of slack the other way: the post's date is UTC and the attack's is local, so a
+  // late-evening post in Kyiv or Tehran carries the day before the attack's date.
   const gap = (Date.parse(posted) - Date.parse(raw.date)) / 86_400_000;
-  if (!(gap >= 0 && gap <= 3)) return `date ${raw.date} doesn't fit a post from ${posted}`;
+  if (!(gap >= -1 && gap <= 3)) return `date ${raw.date} doesn't fit a post from ${posted}`;
   const source: LiveSource = {
     kind: item.kind,
     name: item.name,

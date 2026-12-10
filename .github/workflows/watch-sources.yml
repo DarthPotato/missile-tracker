@@ -10,23 +10,44 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency: watch-sources
 
 jobs:
   watch:
     # CSIS refuses requests from cloud servers (HTTP 403 since Nov 18, 2026).
-    # Register a self-hosted runner on a home machine and set the repository
-    # variable WATCH_RUNNER to its label (e.g. self-hosted) to run from there.
+    # On GitHub, Bing searches still find new CSIS pieces, and the ones it can't
+    # read go to the "Sources to add by hand" issue. To read them automatically,
+    # register a self-hosted runner on a home machine and set the repository
+    # variable WATCH_RUNNER to its label (e.g. self-hosted).
     runs-on: ${{ vars.WATCH_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      # The pull request branch is rebuilt from main on every run, so bring in
+      # drafts from earlier days that are still waiting for review. If they no
+      # longer apply cleanly to main, today's run starts fresh and says so.
+      - name: Carry over unmerged drafts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(npx tsx scripts/pipeline/github.ts open-pr sources/daily)" = "true" ]; then
+            git fetch -q origin sources/daily
+            git diff --binary HEAD...FETCH_HEAD -- data/reports data/munitions.json > "$RUNNER_TEMP/drafts.patch"
+            if [ -s "$RUNNER_TEMP/drafts.patch" ]; then
+              git apply "$RUNNER_TEMP/drafts.patch" && echo "Carried over the open pull request's drafts." ||
+                echo "::warning::The open sources/daily drafts no longer apply to main; today's pull request replaces them."
+            fi
+          fi
 
       # URLs already looked at live in the Actions cache, not the repo, so
       # quiet days don't create commits.
@@ -48,26 +69,25 @@ jobs:
           SCREEN_MODEL: ${{ vars.SCREEN_MODEL || 'claude-haiku-5-5' }}
           EXTRACT_MODEL: ${{ vars.EXTRACT_MODEL || 'claude-opus-5-5' }}
 
-      - name: Save watcher state
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: data/pipeline-state.json
-          key: watch-state-v2-${{ github.run_id }}
-
       # Save a Wayback Machine copy of each new source (and any older one that
       # lacks one). The quote check reads it when the original refuses GitHub.
       - name: Archive sources
         continue-on-error: true
         run: npm run archive-sources
 
-      # Quote-check only today's drafts. Problems with older sources are listed
-      # in the summary instead, so one dead page can't block new data.
       - name: Validate drafts
+        run: npm run validate
+
+      # Re-check today's drafts' quotes against the live pages. The watcher already
+      # matched them when it drafted; a page that fails to load now is flagged in
+      # the pull request rather than losing the drafts.
+      - name: Re-check today's quotes
         run: |
-          npm run validate
           ids=$(paste -sd, pipeline-out/new-reports.txt)
-          if [ -n "$ids" ]; then npm run validate -- --quotes --only "$ids"; fi
+          if [ -n "$ids" ] && ! npm run validate -- --quotes --only "$ids"; then
+            printf '\n> [!WARNING]\n> The quote re-check failed for a draft above. See the run log: %s\n' \
+              "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> pipeline-out/summary.md
+          fi
 
       - name: Read summary
         id: summary
@@ -75,6 +95,14 @@ jobs:
           echo "changes=$(cat pipeline-out/has-changes)" >> "$GITHUB_OUTPUT"
           # Shown on the run's page in the Actions tab, even on days with no PR.
           cat pipeline-out/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      # CI doesn't run on the bot's pull request on its own, so check here that
+      # the site still builds and passes its tests with the drafts in.
+      - name: Test and build with the drafts
+        if: steps.summary.outputs.changes == 'true'
+        run: |
+          npm test
+          npm run build
 
       - name: Open pull request
         if: steps.summary.outputs.changes == 'true'
@@ -88,3 +116,20 @@ jobs:
             data/reports/*.json
             data/munitions.json
           labels: sources
+
+      # New sources the watcher couldn't read (CSIS blocks GitHub's servers) go to
+      # an issue, so they reach a person even on days with no pull request.
+      - name: Flag sources to add by hand
+        if: hashFiles('pipeline-out/unreadable.md') != ''
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npx tsx scripts/pipeline/github.ts flag pipeline-out/unreadable.md
+
+      # URLs looked at are saved only once everything above has worked, so a
+      # failed run tries the same articles again tomorrow instead of losing them.
+      - name: Save watcher state
+        uses: actions/cache/save@v4
+        with:
+          path: data/pipeline-state.json
+          key: watch-state-v2-${{ github.run_id }}

@@ -80,12 +80,12 @@ describe("quote check fallback", () => {
     expect(r.unreachable).toEqual([]);
   });
 
-  it("still reports the original's error when both fail", async () => {
-    const r = await checkQuotes([target], async () => {
-      throw new Error("HTTP 403");
+  it("reports both errors when the original and the archived copy fail", async () => {
+    const r = await checkQuotes([target], async (url) => {
+      throw new Error(url.includes("web.archive.org") ? "HTTP 429" : "HTTP 403");
     });
     expect(r.ok).toBe(false);
-    expect(r.unreachable[0].error).toBe("HTTP 403");
+    expect(r.unreachable[0].error).toBe("HTTP 403; archived copy: HTTP 429");
   });
 });
 

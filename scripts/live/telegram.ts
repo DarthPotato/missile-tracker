@@ -16,23 +16,27 @@ export interface Post {
 
 const UA = "Mozilla/5.0 (compatible; missile-tracker/0.1; +https://github.com/DarthPotato/missile-tracker) live-feed";
 
-/** Parse a t.me/s/<handle> page into posts, oldest first. Posts without text (photos only) are skipped. */
-export function parseChannelPage(html: string, handle: string): Post[] {
+/** Every post on a t.me/s/<handle> page, oldest first, with text "" for posts that have none. */
+function scanChannelPage(html: string, handle: string): Post[] {
   const posts: Post[] = [];
   const chunks = html.split(/(?=<div class="tgme_widget_message_wrap)/);
   for (const chunk of chunks) {
     const post = chunk.match(/data-post="([^"/]+)\/(\d+)"/);
     if (!post || post[1].toLowerCase() !== handle.toLowerCase()) continue;
-    const body = chunk.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
     const time = chunk.match(/<time[^>]*datetime="([^"]+)"/);
-    if (!body || !time) continue;
-    const text = htmlToText(body[1]);
-    if (!text) continue;
+    if (!time) continue;
+    const body = chunk.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+    const text = body ? htmlToText(body[1]) : "";
     const id = Number(post[2]);
     const video = /tgme_widget_message_(video|roundvideo)/.test(chunk);
     posts.push({ handle, id, url: `https://t.me/${handle}/${id}`, posted: time[1], text, video });
   }
   return posts.sort((a, b) => a.id - b.id);
+}
+
+/** Parse a t.me/s/<handle> page into posts, oldest first. Posts without text (photos only) are skipped. */
+export function parseChannelPage(html: string, handle: string): Post[] {
+  return scanChannelPage(html, handle).filter((p) => p.text);
 }
 
 export interface FetchOptions {
@@ -68,11 +72,16 @@ export async function fetchChannel(handle: string, afterId: number, opts: FetchO
   let before: number | undefined;
   for (let page = 0; page < maxPages; page++) {
     const url = `https://t.me/s/${handle}${before ? `?before=${before}` : ""}`;
-    const res = await fetch(url, { headers: { "user-agent": UA, accept: "text/html" } });
+    const res = await fetch(url, {
+      headers: { "user-agent": UA, accept: "text/html" },
+      signal: AbortSignal.timeout(30_000),
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    const posts = parseChannelPage(await res.text(), handle);
+    // Page by every post, not just the ones with text: a run of photo-only posts
+    // must not stop the catch-up short of the bookmark.
+    const posts = scanChannelPage(await res.text(), handle);
     if (!posts.length) break;
-    for (const p of posts) if (p.id > afterId && (!since || p.posted >= since)) seen.set(p.id, p);
+    for (const p of posts) if (p.text && p.id > afterId && (!since || p.posted >= since)) seen.set(p.id, p);
     const oldest = posts[0];
     if (oldest.id <= afterId || (since && oldest.posted < since)) break;
     if (page === maxPages - 1 && !since && afterId > 0) onGap?.(oldest.id);

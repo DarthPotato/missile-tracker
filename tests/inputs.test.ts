@@ -42,4 +42,16 @@ describe("applyInputUpdates", () => {
     );
     expect(r.applied).toHaveLength(2);
   });
+
+  it("accepts the order when the model lists it before its date", () => {
+    const r = applyInputUpdates(
+      munitions,
+      [
+        { munition: "jassm", field: "fy27Request", value: 821, quote },
+        { munition: "jassm", field: "fy27DeliveriesBegin", value: "2030-04", quote },
+      ],
+      "x",
+    );
+    expect(r.applied).toHaveLength(2);
+  });
 });

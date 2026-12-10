@@ -27,6 +27,8 @@ export async function fetchText(url: string): Promise<string> {
   const res = await fetch(url, {
     headers: { "user-agent": UA, accept: "text/html,application/pdf,*/*" },
     redirect: "follow",
+    // A stalled server shouldn't hang a scheduled run until the job's timeout.
+    signal: AbortSignal.timeout(60_000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${redact(url)}`);
   const type = res.headers.get("content-type") ?? "";
