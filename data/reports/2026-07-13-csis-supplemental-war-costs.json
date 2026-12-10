@@ -1,0 +1,34 @@
+{
+  "id": "2026-07-13-csis-supplemental-war-costs",
+  "source": {
+    "outlet": "CSIS",
+    "title": "War Costs Make Up a Third of the $87.6 Billion Supplemental Request",
+    "url": "https://www.csis.org/analysis/war-costs-make-third-876-billion-supplemental-request",
+    "archiveUrl": "https://web.archive.org/web/20260716203412/https://www.csis.org/analysis/war-costs-make-third-876-billion-supplemental-request",
+    "published": "2026-07-13",
+    "authors": ["Mark F. Cancian", "Chris H. Park"],
+    "kind": "think-tank"
+  },
+  "summary": "CSIS reads about a third of the White House's $87.6 billion June supplemental as war costs. Of the $21 billion it asks for munitions, CSIS puts $7.6 billion toward the war; the rest funds other priorities, so some of what was fired isn't replaced by this request.",
+  "addedBy": "pipeline",
+  "quoteCheck": "manual",
+  "quoteCheckNote": "csis.org refuses GitHub-hosted runners and the Wayback Machine rate-limits them, so CI can't fetch the page. Both quotes were checked word for word on 2026-12-10 against the live page, fetched from outside GitHub's network.",
+  "claims": [
+    {
+      "munition": "all",
+      "metric": "statement",
+      "asOf": "2026-06-24",
+      "confidence": "estimate",
+      "quote": "The amount appears to not represent a 1:1 replacement of all expenditures. CSIS estimates $7.6 billion to be for war use.",
+      "note": "Of the $21 billion the June 24 supplemental request asks for munitions."
+    },
+    {
+      "munition": "all",
+      "metric": "statement",
+      "asOf": "2026-06-24",
+      "confidence": "estimate",
+      "quote": "Analysis of the supplemental request puts the Office of Management and Budget estimate of war costs at $32.7 billion for the DOD and other federal agencies.",
+      "note": "CSIS's own June 23 estimate was about $40 billion."
+    }
+  ]
+}
