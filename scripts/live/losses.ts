@@ -124,8 +124,9 @@ export function validateClaim(raw: Raw, items: Item[]): DroneClaim | string {
   if (!(raw.count >= 1 && raw.count <= 10)) return `count ${raw.count} out of range`;
   if (!isAdversaryClaim(raw)) return `reported by ${raw.claimant}, not claimed by Iran or its allies`;
   const posted = item.posted.slice(0, 10);
+  // One day of slack: the post's date is UTC, the claim's is local.
   const gap = (Date.parse(posted) - Date.parse(raw.date)) / 86_400_000;
-  if (!(gap >= 0 && gap <= 3)) return `date ${raw.date} doesn't fit a post from ${posted}`;
+  if (!(gap >= -1 && gap <= 3)) return `date ${raw.date} doesn't fit a post from ${posted}`;
   // A Telegram post with a video attached counts as footage released.
   const video = raw.video || !!item.video;
   const source: ClaimSource = {

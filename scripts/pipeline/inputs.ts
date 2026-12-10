@@ -19,7 +19,9 @@ export function applyInputUpdates(munitions: Munition[], updates: InputUpdate[],
   const applied: AppliedUpdate[] = [];
   const rejected: { update: InputUpdate; reason: string }[] = [];
 
-  for (const u of updates) {
+  // A delivery date goes in before the order that needs it, whichever order the model listed them.
+  const ordered = [...updates].sort((a, b) => Number(a.field === "fy27Request") - Number(b.field === "fy27Request"));
+  for (const u of ordered) {
     const next = structuredClone(current);
     const m = next.find((x) => x.id === u.munition)!;
     const previous = (m[u.field] as { value?: number | string } | undefined)?.value;

@@ -1,9 +1,11 @@
 // Node-side loader for scripts (the site uses src/lib/data.ts via Vite).
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDataset, type Dataset } from "../src/lib/dataset.ts";
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+// fileURLToPath, not .pathname: a checkout path with a space comes through as %20.
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const REPORTS_DIR = path.join(ROOT, "data", "reports");
 
 export function loadDataset(): Dataset {

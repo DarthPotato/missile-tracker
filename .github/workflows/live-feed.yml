@@ -86,7 +86,9 @@ jobs:
       # The feed's data always comes from main and goes back to main, even when the
       # run is started from another branch, so a run only ever changes data/live/.
       - name: Start from main's data
-        run: git checkout origin/main -- data/live/
+        run: |
+          git checkout origin/main -- data/live/
+          git rev-parse origin/main > "$RUNNER_TEMP/live-base"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -116,6 +118,13 @@ jobs:
           # branch must not push that branch's code. Try a few times in case someone merges.
           for i in 1 2 3 4 5; do
             git fetch -q origin main
+            # Someone changed these files on main while this run read (a fix merged by hand):
+            # don't overwrite it. Nothing is lost: the bookmarks in state.json stay where
+            # they were, so the next run reads the same posts again.
+            if ! git diff --quiet "$(cat "$RUNNER_TEMP/live-base")" origin/main -- $files; then
+              echo "::warning::The live data changed on main during this run; not overwriting it. The next run reads these posts again."
+              echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             git checkout -q -f -B live-update origin/main
             cp "$RUNNER_TEMP"/live/*.json data/live/
             git add $files

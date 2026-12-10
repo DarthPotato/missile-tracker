@@ -17,7 +17,7 @@ import { applyToFile } from "./inputs.ts";
 import { canonical } from "./urls.ts";
 import { checkQuotes, healthLines, quoteTargets } from "../quotes.ts";
 import { DronesFile, PerspectiveFile } from "../../src/lib/schema.ts";
-import { bing, csis, gdelt, looksRelevant, nyt, type FeedItem } from "./feeds.ts";
+import { bing, csis, gdelt, looksRelevant, nyt, worthReading, type FeedItem } from "./feeds.ts";
 
 const STATE_FILE = path.join(ROOT, "data", "pipeline-state.json");
 const OUT_DIR = path.join(ROOT, "pipeline-out");
@@ -25,12 +25,19 @@ const MAX_ARTICLES = Number(process.env.MAX_ARTICLES ?? 12);
 const LOOKBACK_DAYS = 7;
 const dryRun = process.argv.includes("--dry-run");
 
-type State = { seen: Record<string, string> };
+type State = {
+  seen: Record<string, string>;
+  /** Unreadable URLs already raised in the GitHub issue, so a daily retry doesn't repeat them. */
+  flagged?: Record<string, string>;
+};
 
 function loadState(): State {
   if (!existsSync(STATE_FILE)) return { seen: {} };
   return JSON.parse(readFileSync(STATE_FILE, "utf8"));
 }
+
+/** Feed titles go into a GitHub issue: keep an @name in one from pinging anyone. */
+const noMentions = (s: string) => s.replace(/@(?=\w)/g, "@\u200b");
 
 async function main() {
   if (!dryRun && !process.env.ANTHROPIC_API_KEY) {
@@ -45,9 +52,13 @@ async function main() {
   const cutoff = new Date(Date.now() - LOOKBACK_DAYS * 86_400_000).toISOString().slice(0, 10);
   const known = new Set(ds.reports.flatMap((r) => [r.source.url, ...(r.source.altUrls ?? [])].map(canonical)));
 
+  const feeds = ["CSIS analysts", "NYT", "GDELT", "Bing News"];
   const settled = await Promise.allSettled([csis(), nyt(process.env.NYT_API_KEY), gdelt(), bing()]);
   const items: FeedItem[] = settled.flatMap((s) => (s.status === "fulfilled" ? s.value : []));
-  for (const s of settled) if (s.status === "rejected") console.warn(`feed failed: ${s.reason}`);
+  const feedFailures = settled.flatMap((s, i) =>
+    s.status === "rejected" ? [`- ${feeds[i]}: ${(s.reason as Error)?.message ?? s.reason}`] : [],
+  );
+  for (const f of feedFailures) console.warn(`feed failed ${f.slice(2)}`);
 
   const fresh = new Map<string, FeedItem>();
   for (const item of items) {
@@ -58,7 +69,7 @@ async function main() {
       continue;
     }
     if (item.published < cutoff || state.seen[url] || known.has(url) || fresh.has(url)) continue;
-    if (!item.lead && !item.undated && !looksRelevant(`${item.title} ${item.abstract ?? ""}`)) continue;
+    if (!worthReading(item)) continue;
     fresh.set(url, { ...item, url });
   }
   const candidates = [...fresh.values()].sort((a, b) => b.published.localeCompare(a.published));
@@ -75,6 +86,8 @@ async function main() {
   const leads: string[] = [];
   const skipped: string[] = [];
   const unreadable: string[] = [];
+  const newlyUnreadable: string[] = [];
+  state.flagged ??= {};
   let processed = 0;
 
   for (const item of candidates) {
@@ -91,7 +104,12 @@ async function main() {
         text = item.abstract;
         partial = true;
       } else {
-        unreadable.push(`- [${item.title}](${item.url}) (${item.outlet}): ${(e as Error).message}`);
+        const line = `- [${item.title}](${item.url}) (${item.outlet}, ${item.published}): ${(e as Error).message}`;
+        unreadable.push(line);
+        if (!state.flagged[item.url]) {
+          newlyUnreadable.push(noMentions(line));
+          state.flagged[item.url] = today;
+        }
         delete state.seen[item.url];
         continue;
       }
@@ -143,6 +161,10 @@ async function main() {
       const result = await extract(article);
       const drops = result.dropped.map((d) => `  - dropped: "${d.quote.slice(0, 120)}" (${d.reason})`).join("\n");
       if (result.report) {
+        // Two articles can slug to the same id (same day, outlet and title start); never overwrite a draft.
+        const base = result.report.id;
+        for (let n = 2; existsSync(path.join(REPORTS_DIR, `${result.report.id}.json`)); n++)
+          result.report.id = `${base}-${n}`;
         const file = path.join(REPORTS_DIR, `${result.report.id}.json`);
         writeFileSync(file, `${JSON.stringify(result.report, null, 2)}\n`);
         newIds.push(result.report.id);
@@ -177,11 +199,12 @@ async function main() {
   // Forget URLs after 60 days so the state file stays small.
   const keepAfter = new Date(Date.now() - 60 * 86_400_000).toISOString().slice(0, 10);
   for (const [u, d] of Object.entries(state.seen)) if (d < keepAfter) delete state.seen[u];
+  for (const [u, d] of Object.entries(state.flagged)) if (d < keepAfter) delete state.flagged[u];
   writeFileSync(STATE_FILE, `${JSON.stringify(state, null, 2)}\n`);
 
   // Re-check the sources already on the site, without blocking: a page that
   // changed or vanished is reported for a human, never a reason to hold back
-  // today's drafts. (CI still checks strictly when a PR touches a report.)
+  // today's drafts. (The workflow quote-checks today's drafts strictly.)
   const perspective = PerspectiveFile.parse(
     JSON.parse(readFileSync(path.join(ROOT, "data", "perspective.json"), "utf8")),
   );
@@ -194,6 +217,14 @@ async function main() {
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(path.join(OUT_DIR, "new-reports.txt"), newIds.join("\n"));
+  // The workflow posts these to a GitHub issue, so a source only a human can read gets seen.
+  if (newlyUnreadable.length)
+    writeFileSync(
+      path.join(OUT_DIR, "unreadable.md"),
+      `The daily source check (${today}) found these but couldn't read them automatically. ` +
+        "If one belongs on the site, save the page's text and add it with `npm run add-source -- <url> --text-file <file>`.\n\n" +
+        `${newlyUnreadable.join("\n")}\n`,
+    );
   const section = (title: string, rows: string[]) => (rows.length ? `## ${title}\n\n${rows.join("\n")}\n\n` : "");
   const summary =
     `Automated source check for ${today}. ${SCREEN_MODEL} screened the articles and ${MODEL} drafted these; every quote below was found verbatim on the source page (except where marked). Review each claim before merging.\n\n` +
@@ -201,7 +232,8 @@ async function main() {
     section("Contract announcements naming tracked missiles", leads) +
     section("Looked at, nothing to add", skipped) +
     section("Couldn't fetch (add by hand with `npm run add-source -- <url> --text-file <file>`)", unreadable) +
-    section("Sources that changed or disappeared", broken);
+    section("Sources that changed or disappeared", broken) +
+    section("Feeds that failed", feedFailures);
   writeFileSync(path.join(OUT_DIR, "summary.md"), summary);
   writeFileSync(path.join(OUT_DIR, "has-changes"), drafted.length || leads.length ? "true" : "false");
   console.log(summary);
