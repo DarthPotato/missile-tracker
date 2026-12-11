@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:24:13.935Z",
+  "updated": "2026-12-11T03:51:17.456Z",
   "events": [
     {
       "id": "2026-12-09-other-united-kingdom-drone",
@@ -1120,6 +1120,16 @@
           "launched": null,
           "intercepted": 1,
           "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it destroyed a drone launched by Iran-backed Houthis"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/money/markets/saudi-arabia-bahrain-report-new-attacks-as-iran-says-it-remains-open-to-a-deal-with-us/ar-AA2hXO8u",
+          "posted": "2026-11-22T05:25:47.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
           "quote": "Saudi Arabia said it destroyed a drone launched by Iran-backed Houthis"
         }
       ]
@@ -2622,6 +2632,28 @@
           "launched": null,
           "intercepted": 2,
           "quote": "destroyed two ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-12-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-10-12",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "english.alarabiya.net",
+          "url": "https://english.alarabiya.net/News/saudi-arabia/2026/10/12/saudiled-coalition-says-intercepted-destroyed-houthi-ballistic-missile",
+          "posted": "2026-10-12T04:24:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "had “intercepted and destroyed” a ballistic missile"
         }
       ]
     },
