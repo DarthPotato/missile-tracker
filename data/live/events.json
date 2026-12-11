@@ -1,6 +1,94 @@
 {
-  "updated": "2026-12-11T03:51:17.456Z",
+  "updated": "2026-12-11T21:24:37.169Z",
   "events": [
+    {
+      "id": "2026-12-10-red-sea-israel-unknown",
+      "date": "2026-12-10",
+      "theater": "red-sea",
+      "defender": "Israel",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "bssnews.net",
+          "url": "https://www.bssnews.net/news/298066",
+          "posted": "2026-12-10T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Israeli military",
+          "quote": "The Israeli military said it intercepted a missile fired from Yemen"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-ukraine-ukraine-ballistic",
+      "date": "2026-12-10",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/104043",
+          "posted": "2026-12-11T10:15:01+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 3,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "3 балістичні ракети Іскандер-М/С-400"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-ukraine-ukraine-cruise",
+      "date": "2026-12-10",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/104043",
+          "posted": "2026-12-11T10:15:01+00:00",
+          "official": true,
+          "launched": 33,
+          "intercepted": 29,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "29 крилатих ракет Х-101"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-ukraine-ukraine-drone",
+      "date": "2026-12-10",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/104043",
+          "posted": "2026-12-11T10:15:01+00:00",
+          "official": true,
+          "launched": 158,
+          "intercepted": 130,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "130 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-09-other-united-kingdom-drone",
       "date": "2026-12-09",

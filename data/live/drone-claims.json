@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T03:51:17.453Z",
+  "updated": "2026-12-11T21:24:37.166Z",
   "claims": [
     {
       "id": "jet-2026-12-05-f-16",
@@ -1678,6 +1678,13 @@
           "url": "https://t.me/tabzlive/98747",
           "posted": "2026-08-14T11:31:59+00:00",
           "quote": "an MQ-9A Reaper drone was detected and shot down over Hormozgan Province"
+        },
+        {
+          "kind": "news",
+          "name": "livemint.com",
+          "url": "https://www.livemint.com/news/us-news/us-iran-war-news-live-latest-updates-donald-trump-strait-of-hormuz-control-abbas-araghchi-tehran-sanctions-ceasefire-11786664332328.html",
+          "posted": "2026-08-14T09:16:00.000Z",
+          "quote": "IRGC's 'new advanced defence system' destroyed MQ-9 drone"
         }
       ]
     },
