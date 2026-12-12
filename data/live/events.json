@@ -1,6 +1,111 @@
 {
-  "updated": "2026-12-11T21:24:37.169Z",
+  "updated": "2026-12-12T11:30:32.496Z",
   "events": [
+    {
+      "id": "2026-12-12-gulf-saudi-arabia-ballistic",
+      "date": "2026-12-12",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/saudi-arabia-intercepts-houthi-missiles-drones-targeting-riyadh/ar-AA2joVff",
+          "posted": "2026-12-12T01:24:30.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "Saudi Arabia intercepted two ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-gulf-saudi-arabia-drone",
+      "date": "2026-12-12",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/saudi-arabia-intercepts-houthi-missiles-drones-targeting-riyadh/ar-AA2joVff",
+          "posted": "2026-12-12T01:24:30.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "intercepted two ballistic missiles and two drones"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-12",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "malaymail.com",
+          "url": "https://www.malaymail.com/news/world/2026/12/12/saudi-led-coalition-shoots-down-two-houthi-missiles-targeting-riyadh/246894",
+          "posted": "2026-12-12T00:55:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "its forces intercepted two ballistic missiles fired by the Iran-backed group at Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-11",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/saudi-led-coalition-intercepts-two-houthi-missiles-fired-at-riyadh/ar-AA2jnsho",
+          "posted": "2026-12-11T04:01:02.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "its forces intercepted two ballistic missiles fired by the Iran-backed group at Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-ukraine-ukraine-drone",
+      "date": "2026-12-11",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/104241",
+          "posted": "2026-12-12T05:30:01+00:00",
+          "official": true,
+          "launched": 151,
+          "intercepted": 134,
+          "quote": "збито/подавлено 134 ворожі БпЛА"
+        }
+      ]
+    },
     {
       "id": "2026-12-10-red-sea-israel-unknown",
       "date": "2026-12-10",
@@ -711,6 +816,48 @@
           "intercepted": 3,
           "countFrom": "Kuwaiti Ministry of Defense",
           "quote": "its forces destroyed three ballistic missiles in southern Kuwait during the past 24 hours"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30-gulf-saudi-led-coalition-cruise",
+      "date": "2026-11-30",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "dunyanews.tv",
+          "url": "https://dunyanews.tv/en/World/985670-three-houthi-missiles-and-a-drone-intercepted-says-saudiled-coalitio",
+          "posted": "2026-11-30T05:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "quote": "intercepted three Houthi cruise missiles and a drone"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-30-gulf-saudi-led-coalition-drone",
+      "date": "2026-11-30",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "dunyanews.tv",
+          "url": "https://dunyanews.tv/en/World/985670-three-houthi-missiles-and-a-drone-intercepted-says-saudiled-coalitio",
+          "posted": "2026-11-30T05:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "intercepted three Houthi cruise missiles and a drone"
         }
       ]
     },
