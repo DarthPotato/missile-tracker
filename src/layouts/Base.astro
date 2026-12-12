@@ -12,6 +12,16 @@ const { title, description = SITE.description, ogImage = "/og/home.png" } = Astr
 const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(href(ogImage), Astro.site);
+const home = new URL(href("/"), Astro.site);
+// Tells search engines who made the site; only the home page needs it.
+const siteData = canonical.href === home.href && {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.name,
+  url: home.href,
+  description: SITE.description,
+  author: { "@type": "Person", name: SITE.author.name, url: SITE.author.url },
+};
 ---
 
 <!doctype html>
@@ -21,6 +31,7 @@ const image = new URL(href(ogImage), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.author.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
@@ -39,6 +50,7 @@ const image = new URL(href(ogImage), Astro.site);
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    {siteData && <script type="application/ld+json" set:html={JSON.stringify(siteData)} />}
     <script is:inline>
       try {
         const t = localStorage.getItem("theme");
@@ -87,8 +99,12 @@ const image = new URL(href(ogImage), Astro.site);
     <footer class="site-footer">
       <div class="wrap">
         <p>
-          An independent, source-linked tracker. Not affiliated with the U.S. government. Real stockpile numbers are
-          classified, so every figure here is an estimate or a report, linked to where it came from.
+          An independent, source-linked tracker by{" "}
+          <a href={SITE.author.url} rel="author">
+            {SITE.author.name}
+          </a>
+          . Not affiliated with the U.S. government. Real stockpile numbers are classified, so every figure here is an
+          estimate or a report, linked to where it came from.
         </p>
         <p>
           <a href={href("/methodology/")}>How the numbers work</a> ·{" "}
