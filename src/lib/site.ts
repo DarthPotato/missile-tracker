@@ -4,6 +4,8 @@ export const SITE = {
   description:
     "Source-linked estimates of the U.S. missile and interceptor stockpile after the 2026 Iran war, and how long it will take to rebuild.",
   repo: "https://github.com/DarthPotato/missile-tracker",
+  /** Credited in the footer and the page metadata, so a search for the name finds the site. */
+  author: { name: "Yilmaz Kasapoglu", url: "https://yilmazk.com/" },
   /** The munition the home page leads with. */
   featured: "patriot",
 } as const;
