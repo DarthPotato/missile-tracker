@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T11:30:32.496Z",
+  "updated": "2026-12-13T03:18:33.583Z",
   "events": [
     {
       "id": "2026-12-12-gulf-saudi-arabia-ballistic",
@@ -61,6 +61,27 @@
           "launched": null,
           "intercepted": 2,
           "quote": "its forces intercepted two ballistic missiles fired by the Iran-backed group at Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-gulf-saudi-led-coalition-unknown",
+      "date": "2026-12-12",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-my/news/other/saudi-led-coalition-intercepts-2-houthi-missiles-fired-at-riyadh/ar-AA2jnU2W",
+          "posted": "2026-12-12T00:39:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "Saudi-led coalition intercepts 2 Houthi missiles fired at Riyadh"
         }
       ]
     },
@@ -3143,6 +3164,17 @@
           "intercepted": 1,
           "countFrom": "UAE Ministry of Defence",
           "quote": "The UAE Ministry of Defence said the country’s air forces had dealt with a drone over the UAE’s territorial waters"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ie/war-and-conflicts/military/uae-intercepts-iranian-drone-over-territorial-waters/ar-AA2bi58M",
+          "posted": "2026-08-31T13:33:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE government",
+          "quote": "it intercepted an Iranian drone over its waters"
         }
       ]
     },

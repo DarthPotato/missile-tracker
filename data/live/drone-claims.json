@@ -1,6 +1,40 @@
 {
-  "updated": "2026-12-12T11:30:32.492Z",
+  "updated": "2026-12-13T03:18:33.579Z",
   "claims": [
+    {
+      "id": "mq9-2026-12-12",
+      "date": "2026-12-12",
+      "aircraft": "mq9",
+      "claimant": "Iran's air defenses",
+      "place": "southern Bushehr",
+      "count": 1,
+      "tally": 59,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38613",
+          "posted": "2026-12-12T17:16:20+00:00",
+          "quote": "Iran’s air defenses have downed an MQ-9 ‘Reaper’ drone"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25010",
+          "posted": "2026-12-12T18:52:08+00:00",
+          "quote": "Iran has shot down a US MQ-9 drone over southern Bushehr"
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112869",
+          "posted": "2026-12-12T16:45:41+00:00",
+          "quote": "announces intercepting a U.S. Air Force MQ-9A Reaper UCAV above southern Bushehr"
+        }
+      ]
+    },
     {
       "id": "jet-2026-12-05-f-16",
       "date": "2026-12-04",
