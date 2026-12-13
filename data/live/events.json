@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-13T03:18:33.583Z",
+  "updated": "2026-12-13T18:26:30.925Z",
   "events": [
+    {
+      "id": "2026-12-13-gulf-saudi-led-coalition-drone",
+      "date": "2026-12-13",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "tribune.com.pk",
+          "url": "https://tribune.com.pk/story/2645332/houthis-claim-attacks-on-saudi-oil-pipeline-riyadh-financial-district-jeddah-port",
+          "posted": "2026-12-13T00:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "Saudi-led coalition says Houthi drone intercepted over Riyadh"
+        }
+      ]
+    },
     {
       "id": "2026-12-12-gulf-saudi-arabia-ballistic",
       "date": "2026-12-12",
@@ -65,6 +87,28 @@
       ]
     },
     {
+      "id": "2026-12-12-gulf-saudi-led-coalition-drone",
+      "date": "2026-12-12",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "clevelandjewishnews.com",
+          "url": "https://www.clevelandjewishnews.com/jns/saudi-led-coalition-intercepts-houthi-drone-launched-toward-riyadh/article_2962b3a5-859b-5abb-9e2b-564383119632.html",
+          "posted": "2026-12-12T23:17:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "Saudi-led coalition intercepts Houthi drone launched toward Riyadh"
+        }
+      ]
+    },
+    {
       "id": "2026-12-12-gulf-saudi-led-coalition-unknown",
       "date": "2026-12-12",
       "theater": "gulf",
@@ -82,6 +126,28 @@
           "launched": null,
           "intercepted": 2,
           "quote": "Saudi-led coalition intercepts 2 Houthi missiles fired at Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-ukraine-ukraine-drone",
+      "date": "2026-12-12",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/104675",
+          "posted": "2026-12-13T05:21:57+00:00",
+          "official": true,
+          "launched": 105,
+          "intercepted": 80,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "протиповітряною обороною збито/подавлено 80 ворожих БпЛА"
         }
       ]
     },
@@ -546,6 +612,17 @@
           "launched": 1,
           "intercepted": 1,
           "countFrom": "Saudi-led coalition statement",
+          "quote": "it intercepted and destroyed a ballistic missile"
+        },
+        {
+          "kind": "news",
+          "name": "miamiherald.com",
+          "url": "https://www.miamiherald.com/news/nation-world/world/article318405606.html",
+          "posted": "2026-12-04T10:48:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
           "quote": "it intercepted and destroyed a ballistic missile"
         }
       ]
