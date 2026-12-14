@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T18:26:30.925Z",
+  "updated": "2026-12-14T08:17:31.751Z",
   "events": [
     {
       "id": "2026-12-13-gulf-saudi-led-coalition-drone",
@@ -20,6 +20,38 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "Saudi-led coalition says Houthi drone intercepted over Riyadh"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/asia/pakistan/saudi-led-coalition-says-houthi-drone-intercepted-over-riyadhpublished-on-december-14-2026-1143-am/ar-AA2juvV0",
+          "posted": "2026-12-13T13:44:00.000Z",
+          "official": false,
+          "launched": 1,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "its air defences intercepted and destroyed a drone launched by the group"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-ukraine-ukraine-drone",
+      "date": "2026-12-13",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/104918",
+          "posted": "2026-12-14T06:38:33+00:00",
+          "official": true,
+          "launched": 123,
+          "intercepted": 93,
+          "quote": "ЗБИТО/ПОДАВЛЕНО 93 ВОРОЖІ БПЛА"
         }
       ]
     },
@@ -1917,6 +1949,16 @@
           "name": "msn.com",
           "url": "https://www.msn.com/en-us/news/politics/bahrain-intercepts-iranian-strikes-on-us-airbase/ar-AA2hu1c3",
           "posted": "2026-11-15T09:57:41.000Z",
+          "official": false,
+          "launched": 6,
+          "intercepted": null,
+          "quote": "carrying out a six-drone attack on a U.S. airbase"
+        },
+        {
+          "kind": "news",
+          "name": "thehill.com",
+          "url": "https://thehill.com/policy/international/6221436-iran-drone-attack-bahrain/",
+          "posted": "2026-11-15T09:57:00.000Z",
           "official": false,
           "launched": 6,
           "intercepted": null,

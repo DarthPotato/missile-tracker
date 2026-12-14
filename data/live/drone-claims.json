@@ -1,6 +1,40 @@
 {
-  "updated": "2026-12-13T18:26:30.921Z",
+  "updated": "2026-12-14T08:17:31.748Z",
   "claims": [
+    {
+      "id": "mq1-2026-12-13",
+      "date": "2026-12-13",
+      "aircraft": "mq1",
+      "claimant": "IRGC",
+      "place": "south of Qeshm Island in the Strait of Hormuz",
+      "count": 1,
+      "tally": 21,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "aa.com.tr",
+          "url": "https://www.aa.com.tr/en/americas/iran-says-it-shot-down-us-military-drone-south-of-qeshm-island/4157689",
+          "posted": "2026-12-13T15:08:00.000Z",
+          "quote": "said Sunday it shot down a US MQ-1 ER drone south of Iran’s Qeshm Island in the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "en.irna.ir",
+          "url": "https://en.irna.ir/news/86348989/IRGC-says-it-shoots-down-21st-US-MQ-1-drone-south-of-Qeshm-Island",
+          "posted": "2026-12-13T02:47:00.000Z",
+          "quote": "IRGC says it shoots down 21st US MQ-1 drone south of Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "iranintl.com",
+          "url": "https://www.iranintl.com/en/202612131289",
+          "posted": "2026-12-13T15:07:00.000Z",
+          "quote": "IRGC claims it shot down 21st US MQ-1 drone"
+        }
+      ]
+    },
     {
       "id": "mq9-2026-12-12",
       "date": "2026-12-12",
@@ -32,6 +66,27 @@
           "url": "https://t.me/tabzlive/112869",
           "posted": "2026-12-12T16:45:41+00:00",
           "quote": "announces intercepting a U.S. Air Force MQ-9A Reaper UCAV above southern Bushehr"
+        },
+        {
+          "kind": "news",
+          "name": "middleeasteye.net",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-claims-us-mq-9-drone-flying-over-bushehr-shot-down",
+          "posted": "2026-12-12T16:16:00.000Z",
+          "quote": "IRGC claims US MQ-9 drone flying over Bushehr shot down"
+        },
+        {
+          "kind": "news",
+          "name": "en.abna24.com",
+          "url": "https://en.abna24.com/news/1901098/Iran-says-new-air-defense-system-downs-59th-US-MQ-9-drone",
+          "posted": "2026-12-12T23:58:00.000Z",
+          "quote": "Iran says new air defense system downs 59th US MQ-9 drone"
+        },
+        {
+          "kind": "news",
+          "name": "timesofindia.indiatimes.com",
+          "url": "https://timesofindia.indiatimes.com/videos/international/iran-strikes-50m-us-mq-9-over-bushehr-irgc-boasts-of-59-drone-shootdowns-since-war-began/videoshow/136692299.cms",
+          "posted": "2026-12-12T22:20:00.000Z",
+          "quote": "Iran claims it has shot down another US MQ-9 Reaper drone"
         }
       ]
     },
@@ -433,6 +488,13 @@
           "url": "https://www.indiatvnews.com/news/world/iran-claims-it-shot-down-american-f-16-fighter-jet-us-brings-out-a-fact-check-2026-11-21-1060053",
           "posted": "2026-11-21T10:10:00.000Z",
           "quote": "Iran claims it shot down American F-16 fighter jet"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/tv/news/centcom-dismisses-iran-s-claim-it-shot-down-us-fighter-jet-as-tankers-struck-in-strait-of-hormuz/ar-AA2hVMfb",
+          "posted": "2026-11-21T10:27:52.000Z",
+          "quote": "Iran’s Claim it Shot Down US Fighter Jet"
         }
       ]
     },
