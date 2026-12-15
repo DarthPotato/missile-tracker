@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-14T08:17:31.751Z",
+  "updated": "2026-12-15T05:40:03.615Z",
   "events": [
+    {
+      "id": "2026-12-14-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-14",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "newsobserver.com",
+          "url": "https://www.newsobserver.com/news/nation-world/world/article318557604.html",
+          "posted": "2026-12-14T13:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led military coalition",
+          "quote": "it had intercepted and destroyed a ballistic missile launched by Yemen's Houthis"
+        },
+        {
+          "kind": "news",
+          "name": "tribune.com.pk",
+          "url": "https://tribune.com.pk/story/2645666/boom-heard-in-riyadh-as-saudi-coalition-says-it-intercepted-houthi-ballistic-missile",
+          "posted": "2026-12-14T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led military coalition",
+          "quote": "the Saudi-led military coalition said it had intercepted and destroyed a ballistic missile launched by Yemen's Houthis"
+        }
+      ]
+    },
     {
       "id": "2026-12-13-gulf-saudi-led-coalition-drone",
       "date": "2026-12-13",

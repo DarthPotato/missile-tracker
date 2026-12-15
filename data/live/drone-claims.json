@@ -1,6 +1,26 @@
 {
-  "updated": "2026-12-14T08:17:31.748Z",
+  "updated": "2026-12-15T05:40:03.612Z",
   "claims": [
+    {
+      "id": "mq9-2026-12-14",
+      "date": "2026-12-14",
+      "aircraft": "mq9",
+      "claimant": "Iran",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "yahoo.com",
+          "url": "https://www.yahoo.com/news/videos/iranian-footage-claims-show-another-122700194.html",
+          "posted": "2026-12-14T04:27:00.000Z",
+          "quote": "Iran has released new footage claiming to show the destruction of another US MQ-9 Reaper drone"
+        }
+      ]
+    },
     {
       "id": "mq1-2026-12-13",
       "date": "2026-12-13",
@@ -32,6 +52,61 @@
           "url": "https://www.iranintl.com/en/202612131289",
           "posted": "2026-12-13T15:07:00.000Z",
           "quote": "IRGC claims it shot down 21st US MQ-1 drone"
+        },
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38627",
+          "posted": "2026-12-13T19:02:36+00:00",
+          "quote": "Iranian air defenses shot down an American MQ-1 ‘Grey Eagle’ drone"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25018",
+          "posted": "2026-12-13T18:54:47+00:00",
+          "quote": "Iran shot down its 21st US MQ-1 in the southern part of Qeshm Island"
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112943",
+          "posted": "2026-12-13T19:58:08+00:00",
+          "quote": "announces intercepting a U.S. Army MQ-1C Gray Eagle UCAV equipped with an extended range kit south of Qeshm Island"
+        }
+      ]
+    },
+    {
+      "id": "mq9-2026-12-13",
+      "date": "2026-12-13",
+      "aircraft": "mq9",
+      "claimant": "Iranian Army",
+      "place": "eastern Strait of Hormuz",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38628",
+          "posted": "2026-12-13T22:29:20+00:00",
+          "quote": "Iran’s Army has shot down an MQ-9 ‘Reaper’ drone"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25018",
+          "posted": "2026-12-13T18:54:47+00:00",
+          "quote": "And this morning, a MQ-9 drone was also shot down."
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112945",
+          "posted": "2026-12-13T21:24:35+00:00",
+          "quote": "announces intercepting a U.S. Air Force MQ-9A Reaper UCAV above the eastern Strait of Hormuz"
         }
       ]
     },
@@ -87,6 +162,13 @@
           "url": "https://timesofindia.indiatimes.com/videos/international/iran-strikes-50m-us-mq-9-over-bushehr-irgc-boasts-of-59-drone-shootdowns-since-war-began/videoshow/136692299.cms",
           "posted": "2026-12-12T22:20:00.000Z",
           "quote": "Iran claims it has shot down another US MQ-9 Reaper drone"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/iran-strikes-50m-us-mq-9-over-bushehr-irgc-boasts-of-59-drone-shootdowns-since-war-began/vi-AA2jqPWX",
+          "posted": "2026-12-12T22:20:01.000Z",
+          "quote": "Iran claims it has shot down another US MQ-9 Reaper drone, this time over Bushehr in southern Iran"
         }
       ]
     },
