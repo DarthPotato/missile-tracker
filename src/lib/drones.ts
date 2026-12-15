@@ -87,6 +87,33 @@ export function isAdversaryClaim(c: Pick<DroneClaim, "claimant">): boolean {
 const DAY_MS = 86_400_000;
 const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
+const FOOTAGE = /\b(footage|videos?|images|photos|clip|shows?|showing)\b/i;
+
+/**
+ * A claim that rests only on footage being released ("new footage claims to show
+ * another MQ-9 destroyed"), with no running total or place. Footage usually comes
+ * out hours after the claim and gets dated by when it was posted, so on its own it
+ * would read as a second shoot-down.
+ */
+export function footageOnly(c: DroneClaim): boolean {
+  return c.video && c.tally === null && !c.place && c.sources.every((s) => FOOTAGE.test(s.quote));
+}
+
+/** Footage reported the same day as a claimed shoot-down of that type, or the day after. */
+function footageOf(footage: DroneClaim, claim: DroneClaim): boolean {
+  if (!footageOnly(footage) || footage.aircraft !== claim.aircraft) return false;
+  if (claim.aircraft === "jet" && jetModel(footage.model) !== jetModel(claim.model)) return false;
+  const gap = Date.parse(footage.date) - Date.parse(claim.date);
+  return gap >= 0 && gap <= DAY_MS;
+}
+
+const claimId = (c: DroneClaim) =>
+  claimKey(c)
+    .replace(/\|/g, "-")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 /**
  * Merge new claims into the log: same aircraft and running total, or same aircraft and day, is one claim.
  * So is the same aircraft at the same named place a day apart, since relays often post a claim the next day.
@@ -108,11 +135,16 @@ export function mergeClaims(existing: DroneClaim[], incoming: DroneClaim[]): Dro
           sameText(x.place, c.place) &&
           Math.abs(Date.parse(x.date) - Date.parse(c.date)) <= DAY_MS &&
           (x.tally === null || c.tally === null || x.tally === c.tally),
-      );
+      ) ??
+      // Footage of a claimed shoot-down joins that claim, whichever came in first.
+      out.find((x) => footageOf(c, x) || footageOf(x, c));
     if (!cur) {
       out.push(structuredClone(c));
       continue;
     }
+    // The claim itself names who did it; footage logged first gives way to it.
+    const footageFirst = footageOnly(cur) && !footageOnly(c);
+    if (footageFirst) cur.claimant = c.claimant;
     if (c.date < cur.date) cur.date = c.date;
     for (const s of c.sources) if (!cur.sources.some((x) => x.url === s.url)) cur.sources.push(s);
     cur.tally ??= c.tally;
@@ -121,6 +153,7 @@ export function mergeClaims(existing: DroneClaim[], incoming: DroneClaim[]): Dro
     cur.usConfirmed ||= c.usConfirmed;
     if (!cur.place && c.place) cur.place = c.place;
     if (!cur.model && c.model) cur.model = c.model;
+    if (footageFirst) cur.id = claimId(cur);
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }

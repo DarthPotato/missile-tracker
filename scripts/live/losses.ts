@@ -57,7 +57,7 @@ Log one claim per (item, aircraft type, day) where a post says a U.S. MQ-9, MQ-1
 
 Fields:
 - item: the number of the item the claim comes from.
-- date: the day it was shot down (YYYY-MM-DD). If unclear, use the posting date.
+- date: the day it was shot down (YYYY-MM-DD). If unclear, use the posting date. An item that only reports footage released of an earlier downing is about that downing: use its date if the item gives it.
 - aircraft: mq9 (MQ-9, Reaper, "إم كيو 9", "ام‌کیو ۹"), mq1 (MQ-1, Predator, Gray Eagle), or jet (a manned U.S. combat jet).
 - model: for a jet, its type as stated ("F-35", "F-15E", "A-10"), or "fighter jet" if the type isn't named. For a drone, "".
 - claimant: who says they shot it down, in English: "IRGC", "Iranian Army", "Houthis", or as named.
