@@ -1,6 +1,27 @@
 {
-  "updated": "2026-12-16T12:53:00.285Z",
+  "updated": "2026-12-16T21:56:05.085Z",
   "events": [
+    {
+      "id": "2026-12-16-gulf-saudi-arabia-cruise",
+      "date": "2026-12-16",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "latintimes.com",
+          "url": "https://www.latintimes.com/saudi-intercepts-houthi-missile-targeting-riyadh-602860",
+          "posted": "2026-12-16T08:26:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "Saudi air defenses intercepted a Houthi cruise missile targeting Riyadh"
+        }
+      ]
+    },
     {
       "id": "2026-12-15-gulf-saudi-arabia-unknown",
       "date": "2026-12-15",
