@@ -1,6 +1,50 @@
 {
-  "updated": "2026-12-15T05:40:03.615Z",
+  "updated": "2026-12-16T01:34:27.250Z",
   "events": [
+    {
+      "id": "2026-12-15-gulf-saudi-arabia-unknown",
+      "date": "2026-12-15",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/middleeast/saudi-arabia-intercepts-houthi-missile-drone-attacks-on-december-15/ar-AA2jCol9",
+          "posted": "2026-12-15T14:45:00.000Z",
+          "official": false,
+          "launched": 6,
+          "intercepted": null,
+          "countFrom": "Yemen's Houthis",
+          "quote": "Yemen's Houthis say launched six attacks on Saudi Arabia"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-15",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "yahoo.com",
+          "url": "https://www.yahoo.com/news/world/articles/boom-heard-riyadh-saudi-coalition-010258377.html",
+          "posted": "2026-12-14T17:35:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a ballistic missile launched by"
+        }
+      ]
+    },
     {
       "id": "2026-12-14-gulf-saudi-led-coalition-ballistic",
       "date": "2026-12-14",
@@ -31,6 +75,27 @@
           "intercepted": 1,
           "countFrom": "Saudi-led military coalition",
           "quote": "the Saudi-led military coalition said it had intercepted and destroyed a ballistic missile launched by Yemen's Houthis"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-ukraine-ukraine-drone",
+      "date": "2026-12-14",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/105080",
+          "posted": "2026-12-15T05:40:06+00:00",
+          "official": true,
+          "launched": 131,
+          "intercepted": 113,
+          "quote": "збито/подавлено 113 ворожих БпЛА"
         }
       ]
     },
@@ -1528,6 +1593,17 @@
           "official": false,
           "launched": null,
           "intercepted": 1,
+          "quote": "Saudi Arabia said it destroyed a drone launched by Iran-backed Houthis"
+        },
+        {
+          "kind": "news",
+          "name": "cnbc.com",
+          "url": "https://www.cnbc.com/2026/11/22/saudi-houthi-bahrain-iran-attacks-araghchi-talks.html",
+          "posted": "2026-11-22T05:25:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi Arabia",
           "quote": "Saudi Arabia said it destroyed a drone launched by Iran-backed Houthis"
         }
       ]
@@ -3394,6 +3470,28 @@
       ]
     },
     {
+      "id": "2026-06-28-gulf-kuwait-ballistic",
+      "date": "2026-06-28",
+      "theater": "gulf",
+      "defender": "Kuwait",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-6/28/kuwaiti-ministry-of-defense-2-ballistic-missiles-intercepted-no-damage-or-injuries",
+          "posted": "2026-06-28T05:08:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Kuwaiti Ministry of Defense",
+          "quote": "announced the interception of two ballistic missiles within Kuwaiti airspace"
+        }
+      ]
+    },
+    {
       "id": "2026-06-26-ukraine-russia-drone",
       "date": "2026-06-26",
       "theater": "ukraine",
@@ -5104,6 +5202,48 @@
           "intercepted": 1748,
           "countFrom": "UAE",
           "quote": "UAE says 341 ballistic missiles and 1,748 drones intercepted since start of attacks"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-06-gulf-bahrain-drone",
+      "asOf": "2026-03-06",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "drone",
+      "since": "the start of Iranian attacks",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/6/bahrain-air-defenses-intercepted-78-missiles-143-drones-since-iranian-attacks-began",
+          "posted": "2026-03-06T05:09:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 143,
+          "countFrom": "Bahrain Defense Force",
+          "quote": "intercepted and destroyed 78 missiles and 143 drones"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-06-gulf-bahrain-unknown",
+      "asOf": "2026-03-06",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "unknown",
+      "since": "the start of Iranian attacks",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/6/bahrain-air-defenses-intercepted-78-missiles-143-drones-since-iranian-attacks-began",
+          "posted": "2026-03-06T05:09:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 78,
+          "countFrom": "Bahrain Defense Force",
+          "quote": "intercepted and destroyed 78 missiles and 143 drones"
         }
       ]
     },
