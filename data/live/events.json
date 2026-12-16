@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T01:34:27.250Z",
+  "updated": "2026-12-16T12:53:00.285Z",
   "events": [
     {
       "id": "2026-12-15-gulf-saudi-arabia-unknown",
@@ -46,6 +46,27 @@
       ]
     },
     {
+      "id": "2026-12-15-ukraine-ukraine-drone",
+      "date": "2026-12-15",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/105463",
+          "posted": "2026-12-16T06:27:05+00:00",
+          "official": true,
+          "launched": 140,
+          "intercepted": 116,
+          "quote": "ЗБИТО/ПОДАВЛЕНО 116 ВОРОЖИХ БпЛА"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14-gulf-saudi-led-coalition-ballistic",
       "date": "2026-12-14",
       "theater": "gulf",
@@ -75,6 +96,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led military coalition",
           "quote": "the Saudi-led military coalition said it had intercepted and destroyed a ballistic missile launched by Yemen's Houthis"
+        },
+        {
+          "kind": "news",
+          "name": "miamiherald.com",
+          "url": "https://www.miamiherald.com/news/nation-world/world/article318557604.html",
+          "posted": "2026-12-14T13:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led military coalition",
+          "quote": "said it had intercepted and destroyed a ballistic missile"
         }
       ]
     },
