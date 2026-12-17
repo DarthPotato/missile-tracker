@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T21:56:05.081Z",
+  "updated": "2026-12-17T10:32:02.382Z",
   "claims": [
     {
       "id": "mq9-2026-12-14",
@@ -73,6 +73,20 @@
           "url": "https://t.me/tabzlive/112943",
           "posted": "2026-12-13T19:58:08+00:00",
           "quote": "announces intercepting a U.S. Army MQ-1C Gray Eagle UCAV equipped with an extended range kit south of Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "en.yenisafak.com",
+          "url": "https://en.yenisafak.com/world/irgc-says-it-shot-down-us-mq-1-er-drone-south-of-qeshm-island-3726688",
+          "posted": "2026-12-14T04:04:00.000Z",
+          "quote": "IRGC says it shot down US MQ-1 ER drone south of Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "operativmm.az",
+          "url": "https://operativmm.az/en/post/iran-says-it-downed-us-drone-south-of-qeshm-island/91989",
+          "posted": "2026-12-13T16:19:00.000Z",
+          "quote": "Iran’s Islamic Revolutionary Guard Corps said it shot down a US MQ-1 ER drone"
         }
       ]
     },
@@ -2156,6 +2170,13 @@
           "url": "https://t.me/tabzlive/93515",
           "posted": "2026-07-13T20:23:31+00:00",
           "quote": "IRGC air defenses have shot down a MQ-1 Predator/MQ-1C Gray Eagle UCAV above the Strait of Hormuz."
+        },
+        {
+          "kind": "news",
+          "name": "news18.com",
+          "url": "https://www.news18.com/world/irans-irgc-claims-it-shot-down-us-mq-1-drone-over-strait-of-hormuz-as-standoff-escalates-ws-l-10209372.html",
+          "posted": "2026-07-13T16:28:00.000Z",
+          "quote": "Iran's IRGC Claims It Shot Down US MQ-1 Drone Over Strait Of Hormuz"
         }
       ]
     },
@@ -2874,6 +2895,27 @@
           "url": "https://t.me/tabzlive/77910",
           "posted": "2026-04-03T20:42:11+00:00",
           "quote": "F-15E fighter jet shot down by Iran"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-04-03-f-35",
+      "date": "2026-04-03",
+      "aircraft": "jet",
+      "model": "F-35",
+      "claimant": "Iran's air defence",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "defencesecurityasia.com",
+          "url": "https://defencesecurityasia.com/en/iran-second-f35-shot-down-claim-actually-f15e-strike-eagle-raf-lakenheath-markazi-province/",
+          "posted": "2026-04-03T03:52:00.000Z",
+          "quote": "Iran’s claim that its air-defence network destroyed a second American F-35 within twelve hours"
         }
       ]
     },
@@ -3696,6 +3738,33 @@
           "url": "https://www.trtworld.com/article/87b99462a2f7",
           "posted": "2025-04-02T16:22:00.000Z",
           "quote": "claimed to have shot down an 'American MQ-9 drone'"
+        }
+      ]
+    },
+    {
+      "id": "mq9-2024-09-30",
+      "date": "2024-09-30",
+      "aircraft": "mq9",
+      "claimant": "Houthis",
+      "place": "Yemen",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": true,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "nsnews.com",
+          "url": "https://www.nsnews.com/world-news/yemens-houthi-rebels-claim-shooting-down-another-us-made-drone-as-us-acknowledges-losing-one-9591841",
+          "posted": "2024-09-30T02:35:00.000Z",
+          "quote": "Yemen's Houthi rebels claimed Monday they shot down another American-made MQ-9 Reaper drone over the country"
+        },
+        {
+          "kind": "news",
+          "name": "winnipegfreepress.com",
+          "url": "https://www.winnipegfreepress.com/world/2024/09/30/yemens-houthi-rebels-claim-shooting-down-another-us-made-drone",
+          "posted": "2024-09-30T02:41:00.000Z",
+          "quote": "Yemen's Houthi rebels claimed Monday they shot down another American-made MQ-9 Reaper drone over the country"
         }
       ]
     }

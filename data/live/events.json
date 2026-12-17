@@ -1,6 +1,72 @@
 {
-  "updated": "2026-12-16T21:56:05.085Z",
+  "updated": "2026-12-17T10:32:02.385Z",
   "events": [
+    {
+      "id": "2026-12-17-gulf-saudi-arabia-ballistic",
+      "date": "2026-12-17",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jLWIi",
+          "posted": "2026-12-17T01:31:21.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia intercepts 2 ballistic missiles fired by Houthi rebels"
+        },
+        {
+          "kind": "news",
+          "name": "tbsnews.net",
+          "url": "https://www.tbsnews.net/worldbiz/middle-east/saudi-arabia-intercepts-two-houthi-ballistic-missiles-tanker-hit-strait-hormuz",
+          "posted": "2026-12-16T17:23:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "its air defence systems had intercepted two ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels/ar-AA2jL45q",
+          "posted": "2026-12-17T00:21:13.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "its air defenses had intercepted two ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-17",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "tribune.com.pk",
+          "url": "https://tribune.com.pk/story/2646003/saudi-led-coalition-air-defences-destroy-two-houthi-ballistic-missiles-launched-towards-east",
+          "posted": "2026-12-16T23:32:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "air defences destroyed two Houthi ballistic missiles"
+        }
+      ]
+    },
     {
       "id": "2026-12-16-gulf-saudi-arabia-cruise",
       "date": "2026-12-16",
@@ -19,6 +85,60 @@
           "launched": null,
           "intercepted": 1,
           "quote": "Saudi air defenses intercepted a Houthi cruise missile targeting Riyadh"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-16",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "iranintl.com",
+          "url": "https://www.iranintl.com/en/202612176039",
+          "posted": "2026-12-16T18:42:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition spokesman",
+          "quote": "air defenses had intercepted and destroyed two ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "english.ahram.org.eg",
+          "url": "https://english.ahram.org.eg/NewsContent/2/8/586107/World/Region/Saudi-coalition-says-shot-down-two-Houthi-missiles.aspx",
+          "posted": "2026-12-16T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi coalition",
+          "quote": "it had shot down two ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-ukraine-ukraine-drone",
+      "date": "2026-12-16",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/105695",
+          "posted": "2026-12-17T06:27:59+00:00",
+          "official": true,
+          "launched": 152,
+          "intercepted": 105,
+          "quote": "збито/подавлено 105 ворожих БпЛА"
         }
       ]
     },
@@ -377,6 +497,28 @@
       ]
     },
     {
+      "id": "2026-12-10-israel-israel-drone",
+      "date": "2026-12-10",
+      "theater": "israel",
+      "defender": "Israel",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "en.webangah.ir",
+          "url": "https://en.webangah.ir/2026-12-10/news=411042/",
+          "posted": "2026-12-10T03:51:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Israeli defense sources",
+          "quote": "Israeli defense sources claim to have intercepted a drone launched from Iran"
+        }
+      ]
+    },
+    {
       "id": "2026-12-10-red-sea-israel-unknown",
       "date": "2026-12-10",
       "theater": "red-sea",
@@ -634,6 +776,16 @@
           "launched": null,
           "intercepted": 1,
           "quote": "RAF fighter jets shot down a drone heading towards the UK's biggest warship"
+        },
+        {
+          "kind": "news",
+          "name": "operativmm.az",
+          "url": "https://operativmm.az/en/post/raf-jets-destroy-drone-heading-toward-uk-aircraft-carrier-in-red-sea/90888",
+          "posted": "2026-12-07T09:17:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "An RAF fighter intercepted and destroyed a drone"
         }
       ]
     },
@@ -1744,6 +1896,17 @@
           "launched": null,
           "intercepted": 3,
           "quote": "The Saudi led military coalition intercepted three ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "gulfnews.com",
+          "url": "https://gulfnews.com/uae/middle-east-war-saudi-arabia-intercepts-two-houthi-ballistic-missiles-as-drones-hit-tankers-off-iraq-1.500786798",
+          "posted": "2026-11-21T15:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "it had shot down two ballistic missiles"
         }
       ]
     },
@@ -5139,6 +5302,50 @@
           "quote": "successfully intercepted nine ballistic missiles, six cruise missiles, and 148 drones"
         }
       ]
+    },
+    {
+      "id": "2026-03-01-gulf-uae-ballistic",
+      "date": "2026-03-01",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "news18.com",
+          "url": "https://www.news18.com/world/uae-shuts-embassy-in-tehran-summons-iranian-envoy-over-missile-strikes-ws-l-9937188.html",
+          "posted": "2026-03-01T17:45:00.000Z",
+          "official": false,
+          "launched": 165,
+          "intercepted": 152,
+          "countFrom": "UAE defence ministry",
+          "quote": "the UAE detected 165 ballistic missiles, intercepting 152"
+        }
+      ]
+    },
+    {
+      "id": "2023-10-09-gulf-saudi-led-coalition-drone",
+      "date": "2023-10-09",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "thenewregion.com",
+          "url": "https://thenewregion.com/posts/7371",
+          "posted": "2023-10-09T16:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "coalition spokesperson",
+          "quote": "Air defenses intercepted and destroyed two drones"
+        }
+      ]
     }
   ],
   "totals": [
@@ -5160,6 +5367,46 @@
           "intercepted": 8000,
           "countFrom": "United24 Media",
           "quote": "Ukrainian air defense forces intercepted more than 8,000 Russian missiles and long-range drones throughout October"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-09-20-other-united-states-ballistic",
+      "asOf": "2026-09-20",
+      "theater": "other",
+      "defender": "United States",
+      "threat": "ballistic",
+      "since": "the war began",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "defence-industry.eu",
+          "url": "https://defence-industry.eu/operation-epic-fury-u-s-and-partners-intercepted-more-than-7500-iranian-attack-drones-and-ballistic-missiles-across-the-middle-east/",
+          "posted": "2026-09-20T12:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1500,
+          "quote": "more than 1,500 ballistic missiles during Operation Epic Fury"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-09-20-other-united-states-drone",
+      "asOf": "2026-09-20",
+      "theater": "other",
+      "defender": "United States",
+      "threat": "drone",
+      "since": "the war began",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "defence-industry.eu",
+          "url": "https://defence-industry.eu/operation-epic-fury-u-s-and-partners-intercepted-more-than-7500-iranian-attack-drones-and-ballistic-missiles-across-the-middle-east/",
+          "posted": "2026-09-20T12:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 6000,
+          "quote": "U.S. and partner air defenses intercepted more than 6,000 Iranian one-way attack drones"
         }
       ]
     },
@@ -5297,6 +5544,26 @@
           "intercepted": 78,
           "countFrom": "Bahrain Defense Force",
           "quote": "intercepted and destroyed 78 missiles and 143 drones"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-06-gulf-uae-drone",
+      "asOf": "2026-03-06",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "since": "start of Iran war",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "ca.news.yahoo.com",
+          "url": "https://ca.news.yahoo.com/uae-intercepts-over-1-000-135924555.html",
+          "posted": "2026-03-06T05:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1000,
+          "quote": "UAE intercepts over 1,000 drones since start of Iran war"
         }
       ]
     },
