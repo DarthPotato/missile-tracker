@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T10:32:02.385Z",
+  "updated": "2026-12-17T16:55:45.705Z",
   "events": [
     {
       "id": "2026-12-17-gulf-saudi-arabia-ballistic",
@@ -42,6 +42,28 @@
           "intercepted": 2,
           "countFrom": "Saudi Arabia",
           "quote": "its air defenses had intercepted two ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/technology/general/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels/ar-AA2jL45q",
+          "posted": "2026-12-17T00:21:13.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said Thursday its air defenses had intercepted two ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ca/news/world/israel-advances-approval-for-more-settler-homes-in-the-west-bank-and-other-mideast-news/ar-AA2jLp6S",
+          "posted": "2026-12-17T08:27:57.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it intercepted two ballistic missiles fired toward the eastern part of the kingdom"
         }
       ]
     },
@@ -68,6 +90,28 @@
       ]
     },
     {
+      "id": "2026-12-16-gulf-saudi-arabia-ballistic",
+      "date": "2026-12-16",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "asiaone.com",
+          "url": "https://www.asiaone.com/asia/saudi-arabia-intercepts-2-ballistic-missiles-fired-houthi-rebels-and-other-middle-east-news",
+          "posted": "2026-12-16T20:12:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it intercepted two ballistic missiles fired toward the eastern part of the kingdom"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16-gulf-saudi-arabia-cruise",
       "date": "2026-12-16",
       "theater": "gulf",
@@ -85,6 +129,17 @@
           "launched": null,
           "intercepted": 1,
           "quote": "Saudi air defenses intercepted a Houthi cruise missile targeting Riyadh"
+        },
+        {
+          "kind": "news",
+          "name": "wjtv.com",
+          "url": "https://www.wjtv.com/news/international/ap-saudi-arabia-intercepts-cruise-missile-fired-by-houthis-and-other-mideast-news/",
+          "posted": "2026-12-16T12:51:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said Wednesday it intercepted a cruise missile fired toward its capital"
         }
       ]
     },
