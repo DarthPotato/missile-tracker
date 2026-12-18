@@ -1,16 +1,12 @@
 {
   "lastPost": {
-    "kpszsu": 106036,
-    "OSINTdefender": 20983,
-    "Middle_East_Spectator": 38655,
-    "FotrosResistancee": 25073,
-    "tabzlive": 113249
+    "kpszsu": 106164,
+    "OSINTdefender": 20992,
+    "Middle_East_Spectator": 38660,
+    "FotrosResistancee": 25088,
+    "tabzlive": 113292
   },
   "seenNews": [
-    "https://www.msn.com/en-us/news/other/houthi-drones-ran-into-the-most-lethal-air-defense-in-the-red-sea/vi-AA2hhS4R",
-    "https://www.al-monitor.com/originals/2026/11/saudi-arabia-intercepts-houthi-missiles-drones-group-denies-targeting-mecca",
-    "https://qna.org.qa/en/news/news-details?id=uae-intercepts-132-rockets-and-195-drones-since-start-of-iranian-attack&date=1/03/2026",
-    "https://qna.org.qa/en/News-Area/News/2026-5/4/uae-intercepts-15-missiles-4-drones-amid-escalation",
     "https://gulfnews.com/uae/uae-air-defences-intercept-3-ballistic-missiles-8-drones-from-iran-today-1.500481899",
     "https://www.vindy.com/news/national-news/2026/09/uae-intercepts-an-iranian-drone/",
     "https://www.bernama.com/en/news.php?id=2579906",
@@ -506,7 +502,11 @@
     "https://www.ksat.com/news/world/2026/10/27/houthis-say-2-dead-at-gas-station-as-fighting-around-taiz-intensifies-and-other-mideast-news/",
     "https://english.ahram.org.eg/NewsContentMulti/548204/Multimedia.aspx",
     "https://www.msn.com/en-xl/news/other/israel-s-air-defense-network-faces-persistent-threats-despite-government-change/ar-AA2jH3uG",
-    "https://www.businessinsider.com/navy-jet-shot-down-iranian-drone-near-us-aircraft-carrier-2026-2"
+    "https://www.businessinsider.com/navy-jet-shot-down-iranian-drone-near-us-aircraft-carrier-2026-2",
+    "https://www.geo.tv/latest/695644-houthis-claim-fresh-saudi-energy-strikes-as-fighting-spreads-along-red-sea-coast",
+    "https://www.geo.tv/latest/682272-houthi-drone-intercepted-near-makkah-as-saudi-coalition-warns-holy-sites-are-red-line",
+    "https://www.trtworld.com/article/121cee8983ac",
+    "https://www.msn.com/en-us/technology/aviation/iran-shoots-down-us-mq-9-reaper-how-different-are-india-operated-mq-9-drones/ar-AA2bfW78"
   ],
   "retry": []
 }
