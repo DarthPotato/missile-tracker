@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:00:12.294Z",
+  "updated": "2026-12-18T07:11:24.262Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -203,6 +203,27 @@
           "url": "https://www.msn.com/en-in/news/other/iran-strikes-50m-us-mq-9-over-bushehr-irgc-boasts-of-59-drone-shootdowns-since-war-began/vi-AA2jqPWX",
           "posted": "2026-12-12T22:20:01.000Z",
           "quote": "Iran claims it has shot down another US MQ-9 Reaper drone, this time over Bushehr in southern Iran"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-12-11-f-35",
+      "date": "2026-12-11",
+      "aircraft": "jet",
+      "model": "F-35",
+      "claimant": "Iran",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/technology/aviation/debris-suggests-f-15e-after-iran-s-claim-of-shot-down-f-35/vi-AA21om09",
+          "posted": "2026-12-11T03:45:27.000Z",
+          "quote": "Iranian state media released footage and debris images claiming a U.S. F-35 was shot down"
         }
       ]
     },
@@ -1105,6 +1126,13 @@
           "url": "https://www.aa.com.tr/en/middle-east/iran-claims-it-shot-down-us-mq-1-drone-over-qeshm-island/4114513",
           "posted": "2026-11-06T10:23:00.000Z",
           "quote": "Iran claims it shot down US MQ-1 drone over Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/news/other/iran-says-it-shot-down-us-mq-1-drone-over-qeshm-islandpublished-on-november-7-2026-4-06-am/ar-AA2gVbZ7",
+          "posted": "2026-11-06T20:36:00.000Z",
+          "quote": "said Friday that it had intercepted and destroyed a US MQ-1 reconnaissance and combat drone"
         }
       ]
     },

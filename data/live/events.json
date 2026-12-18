@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:00:12.299Z",
+  "updated": "2026-12-18T07:11:24.332Z",
   "events": [
     {
       "id": "2026-12-17-gulf-saudi-arabia-ballistic",
@@ -90,6 +90,27 @@
       ]
     },
     {
+      "id": "2026-12-17-ukraine-ukraine-drone",
+      "date": "2026-12-17",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/105874",
+          "posted": "2026-12-18T05:32:09+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 153,
+          "quote": "збито/подавлено 153 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
+    {
       "id": "2026-12-16-gulf-saudi-arabia-ballistic",
       "date": "2026-12-16",
       "theater": "gulf",
@@ -113,6 +134,17 @@
           "kind": "news",
           "name": "msn.com",
           "url": "https://www.msn.com/en-us/news/news/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jKAOE",
+          "posted": "2026-12-16T23:14:16.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it intercepted two ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/israel-advances-approval-for-more-settler-homes-in-the-west-bank-and-other-mideast-news/ar-AA2jKAOE",
           "posted": "2026-12-16T23:14:16.000Z",
           "official": false,
           "launched": null,
