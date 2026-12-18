@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T07:11:24.332Z",
+  "updated": "2026-12-18T14:23:09.191Z",
   "events": [
     {
       "id": "2026-12-17-gulf-saudi-arabia-ballistic",
@@ -281,6 +281,16 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a ballistic missile launched by"
+        },
+        {
+          "kind": "news",
+          "name": "reuters.com",
+          "url": "https://www.reuters.com/world/middle-east/boom-heard-riyadh-saudi-coalition-says-it-intercepted-houthi-ballistic-missile-2026-12-15/",
+          "posted": "2026-12-14T17:03:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "as the Saudi-led military coalition said it had intercepted and destroyed a ballistic missile"
         }
       ]
     },
@@ -5549,6 +5559,48 @@
           "launched": null,
           "intercepted": 6000,
           "quote": "U.S. and partner air defenses intercepted more than 6,000 Iranian one-way attack drones"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-04-06-gulf-bahrain-drone",
+      "asOf": "2026-04-06",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "drone",
+      "since": "the onset of Iranian attacks",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-4/6/bahrain-188-missiles-468-drones-intercepted-destroyed-since-onset-of-iranian-attacks",
+          "posted": "2026-04-06T05:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 468,
+          "countFrom": "General Command of the Bahrain Defense Force",
+          "quote": "The General Command of the Bahrain Defense Force announced on Monday that its air defense systems have intercepted and destroyed 188 missiles and 468 drones"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-04-06-gulf-bahrain-unknown",
+      "asOf": "2026-04-06",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "unknown",
+      "since": "the onset of Iranian attacks",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-4/6/bahrain-188-missiles-468-drones-intercepted-destroyed-since-onset-of-iranian-attacks",
+          "posted": "2026-04-06T05:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 188,
+          "countFrom": "General Command of the Bahrain Defense Force",
+          "quote": "The General Command of the Bahrain Defense Force announced on Monday that its air defense systems have intercepted and destroyed 188 missiles and 468 drones"
         }
       ]
     },
