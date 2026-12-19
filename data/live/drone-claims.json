@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T08:35:52.164Z",
+  "updated": "2026-12-19T14:37:41.324Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -107,6 +107,20 @@
           "url": "https://operativmm.az/en/post/iran-says-it-downed-us-drone-south-of-qeshm-island/91989",
           "posted": "2026-12-13T16:19:00.000Z",
           "quote": "Iran’s Islamic Revolutionary Guard Corps said it shot down a US MQ-1 ER drone"
+        },
+        {
+          "kind": "news",
+          "name": "ua.news",
+          "url": "https://ua.news/en/dovkolo-svitu/iran-zaiaviv-pro-zbittia-amerikanskogo-drona-na-pivden-vid-ostrova-keshm-anadolu",
+          "posted": "2026-12-13T14:10:00.000Z",
+          "quote": "Iran’s IRGC said it shot down a US MQ-1 ER drone south of Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "en.abna24.com",
+          "url": "https://en.abna24.com/news/1901469/IRGC-announces-downing-of-another-US-MQ-1-ER-drone-south-of-Qeshm",
+          "posted": "2026-12-13T23:38:00.000Z",
+          "quote": "IRGC announces downing of another US MQ-1 ER drone south of Qeshm"
         }
       ]
     },
@@ -304,6 +318,33 @@
       ]
     },
     {
+      "id": "mq9-2026-11-25",
+      "date": "2026-11-25",
+      "aircraft": "mq9",
+      "claimant": "Iran",
+      "place": "Strait of Hormuz",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "thehindubusinessline.com",
+          "url": "https://www.thehindubusinessline.com/news/world/iran-claims-downing-of-us-mq-9-lucas-drones-over-strait-of-hormuz/article71741153.ece",
+          "posted": "2026-11-25T02:48:00.000Z",
+          "quote": "Iran claims to have shot down two US drones, including an MQ-9, over the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/iran-claims-downing-of-us-mq-9-lucas-drones-over-strait-of-hormuz/ar-AA2iaLAN",
+          "posted": "2026-11-25T01:23:00.000Z",
+          "quote": "The Iranian Army has claimed that its air defence systems shot down two US unmanned aerial vehicles (UAVs), including an MQ-9"
+        }
+      ]
+    },
+    {
       "id": "mq9-2026-11-24",
       "date": "2026-11-24",
       "aircraft": "mq9",
@@ -438,6 +479,13 @@
           "url": "https://www.aa.com.tr/en/middle-east/iran-claims-it-downed-us-mq-1-drone-near-hormuz/4133426",
           "posted": "2026-11-22T04:20:00.000Z",
           "quote": "Iran claims it downed US MQ-1 drone near Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "trtworld.com",
+          "url": "https://www.trtworld.com/article/3d0c34156d1e",
+          "posted": "2026-11-22T01:37:00.000Z",
+          "quote": "Iran’s Revolutionary Guard Corps (IRGC) claimed on Sunday that its air defences shot down a US MQ-1 type drone east of the Strait of Hormuz"
         }
       ]
     },
