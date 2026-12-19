@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T23:04:23.372Z",
+  "updated": "2026-12-19T08:35:52.168Z",
   "events": [
     {
       "id": "2026-12-18-gulf-saudi-arabia-drone",
@@ -40,6 +40,48 @@
           "launched": null,
           "intercepted": 2,
           "quote": "Saudi air defences intercept two missiles, two drones targeting kingdom."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-ukraine-ukraine-ballistic",
+      "date": "2026-12-18",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/106308",
+          "posted": "2026-12-19T05:33:49+00:00",
+          "official": true,
+          "launched": 3,
+          "intercepted": null,
+          "quote": "атакував трьома балістичними ракетами"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-ukraine-ukraine-drone",
+      "date": "2026-12-18",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/106308",
+          "posted": "2026-12-19T05:33:49+00:00",
+          "official": true,
+          "launched": 155,
+          "intercepted": 126,
+          "quote": "ЗБИТО/ПОДАВЛЕНО 126 ВОРОЖИХ БпЛА"
         }
       ]
     },
@@ -2471,6 +2513,37 @@
           "intercepted": 2,
           "countFrom": "Saudi coalition",
           "quote": "intercepted two ballistic missiles launched by Yemen's Houthis towards Riyadh"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/saudi-air-defenses-intercept-2-ballistic-missiles-drone-targeting-riyadh-and-eastern-regions/ar-AA2hsqDx",
+          "posted": "2026-11-14T22:37:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "intercepted and destroyed two ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-15-gulf-saudi-arabia-drone",
+      "date": "2026-11-15",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/saudi-air-defenses-intercept-2-ballistic-missiles-drone-targeting-riyadh-and-eastern-regions/ar-AA2hsqDx",
+          "posted": "2026-11-14T22:37:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "two ballistic missiles and a drone"
         }
       ]
     },
@@ -3452,6 +3525,17 @@
           "intercepted": 2,
           "countFrom": "Saudi authorities",
           "quote": "Saudi authorities said they destroyed two ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/saudi-arabia-says-air-defenses-intercept-houthi-missiles-over-capital-and-other-mideast-news/ar-AA2g9Bg9",
+          "posted": "2026-10-27T17:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi authorities",
+          "quote": "destroyed two ballistic missiles"
         }
       ]
     },

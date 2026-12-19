@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T23:04:23.369Z",
+  "updated": "2026-12-19T08:35:52.164Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -1044,6 +1044,27 @@
           "url": "https://en.irna.ir/news/86320807/Iranian-Army-shoots-down-US-MQ-1-drone-off-southern-coast",
           "posted": "2026-11-13T03:00:00.000Z",
           "quote": "Iranian Army shoots down US MQ-1 drone off southern coast"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-11-10-f-35",
+      "date": "2026-11-10",
+      "aircraft": "jet",
+      "model": "F-35",
+      "claimant": "Iranian state media",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/iranian-footage-claims-a-us-f-35-was-shot-down-evidence-suggests-an-f-15e/vi-AA21om09",
+          "posted": "2026-11-10T23:39:00.000Z",
+          "quote": "Iranian state media says a U.S. F-35 was shot down and has released footage and debris images"
         }
       ]
     },
