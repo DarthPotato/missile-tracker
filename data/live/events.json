@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T13:46:19.033Z",
+  "updated": "2026-12-20T22:48:20.501Z",
   "events": [
     {
       "id": "2026-12-19-gulf-saudi-led-coalition-cruise",
@@ -42,6 +42,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a cruise missile"
+        },
+        {
+          "kind": "news",
+          "name": "menafn.com",
+          "url": "https://menafn.com/1112143047/Saudi-Coalition-Downs-Houthi-Missile-Drone-Aimed-at-Riyadh",
+          "posted": "2026-12-19T23:41:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "shot down a cruise missile and a drone"
         }
       ]
     },
@@ -86,6 +97,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a cruise missile and a drone"
+        },
+        {
+          "kind": "news",
+          "name": "menafn.com",
+          "url": "https://menafn.com/1112143047/Saudi-Coalition-Downs-Houthi-Missile-Drone-Aimed-at-Riyadh",
+          "posted": "2026-12-19T23:41:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "shot down a cruise missile and a drone"
         }
       ]
     },
@@ -4039,6 +4061,17 @@
           "intercepted": 1,
           "countFrom": "UAE government",
           "quote": "it intercepted an Iranian drone over its waters"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/war-and-conflicts/military/uae-intercepts-iranian-drone-as-us-iran-clashes-reignite-regional-tensions/ar-AA2bhOpU",
+          "posted": "2026-08-31T07:48:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE",
+          "quote": "the United Arab Emirates said it intercepted an Iranian drone"
         }
       ]
     },

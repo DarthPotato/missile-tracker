@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T13:46:19.029Z",
+  "updated": "2026-12-20T22:48:20.498Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -1058,6 +1058,13 @@
           "url": "https://www.msn.com/en-in/news/other/iran-s-irgc-claims-it-shot-down-us-mq-1-predator-drone-over-qeshm-island-in-strait-of-hormuz/ar-AA2hqLDb",
           "posted": "2026-11-14T05:20:00.000Z",
           "quote": "IRGC claimed that it had shot down a US MQ-1 Predator drone over Qeshm Island"
+        },
+        {
+          "kind": "news",
+          "name": "mtv.com.lb",
+          "url": "https://www.mtv.com.lb/en/news/1758298",
+          "posted": "2026-11-14T06:03:00.000Z",
+          "quote": "Iran's IRGC: US MQ-1 drone has been shot down over Qeshm Island in southern Iran"
         }
       ]
     },
