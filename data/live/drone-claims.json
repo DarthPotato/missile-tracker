@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T07:04:48.320Z",
+  "updated": "2026-12-20T13:46:19.029Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -166,7 +166,7 @@
       "place": "southern Bushehr",
       "count": 1,
       "tally": 59,
-      "video": false,
+      "video": true,
       "usConfirmed": false,
       "sources": [
         {
@@ -217,6 +217,13 @@
           "url": "https://www.msn.com/en-in/news/other/iran-strikes-50m-us-mq-9-over-bushehr-irgc-boasts-of-59-drone-shootdowns-since-war-began/vi-AA2jqPWX",
           "posted": "2026-12-12T22:20:01.000Z",
           "quote": "Iran claims it has shot down another US MQ-9 Reaper drone, this time over Bushehr in southern Iran"
+        },
+        {
+          "kind": "news",
+          "name": "dunyanews.tv",
+          "url": "https://dunyanews.tv/en/World/988112-iran-claims-to-shoot-down-another-us-mq9-drone-near-strait-of-hormuz",
+          "posted": "2026-12-12T16:00:00.000Z",
+          "quote": "Iran claims to shoot down another US MQ-9 drone near Strait of Hormuz"
         }
       ]
     },
@@ -1531,11 +1538,11 @@
       "date": "2026-09-17",
       "aircraft": "mq1",
       "claimant": "Iranian forces",
-      "place": "",
+      "place": "Strait of Hormuz",
       "count": 2,
       "tally": null,
       "video": false,
-      "usConfirmed": false,
+      "usConfirmed": true,
       "sources": [
         {
           "kind": "telegram",
@@ -1543,6 +1550,13 @@
           "url": "https://t.me/tabzlive/103763",
           "posted": "2026-09-17T17:19:54+00:00",
           "quote": "Iranian forces have brought down at least two U.S. MQ-1 unmanned aircraft in recent days"
+        },
+        {
+          "kind": "news",
+          "name": "jpost.com",
+          "url": "https://www.jpost.com/middle-east/iran-news/article-908990",
+          "posted": "2026-09-17T14:06:00.000Z",
+          "quote": "Iran shot down an MQ-1 drone over the Strait of Hormuz"
         }
       ]
     },
