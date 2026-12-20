@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T22:32:15.824Z",
+  "updated": "2026-12-20T07:04:48.320Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -294,6 +294,13 @@
           "url": "https://www.france24.com/en/live/20261205-live-us-fighter-jet-downed-over-the-strait-of-hormuz",
           "posted": "2026-12-05T08:25:00.000Z",
           "quote": "Iranian air defences had shot down a US F-16 near the Strait of Hormuz on Friday"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/world/friendly-fire-iran-claims-us-f-16-shot-down-by-another-fighter-jet/ar-AA2iUurN",
+          "posted": "2026-12-04T23:47:00.000Z",
+          "quote": "Iran's Khatam al-Anbiya Central Headquarters has claimed that a US F-16 was shot down"
         }
       ]
     },

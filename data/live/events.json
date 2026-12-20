@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T22:32:15.826Z",
+  "updated": "2026-12-20T07:04:48.326Z",
   "events": [
     {
       "id": "2026-12-19-gulf-saudi-led-coalition-cruise",
@@ -31,6 +31,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a cruise missile and a drone"
+        },
+        {
+          "kind": "news",
+          "name": "tribune.com.pk",
+          "url": "https://tribune.com.pk/story/2646500/saudi-led-coalition-intercepts-houthi-cruise-missile-drone-targeting-riyadh-region",
+          "posted": "2026-12-19T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a cruise missile"
         }
       ]
     },
@@ -64,6 +75,38 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a cruise missile and a drone"
+        },
+        {
+          "kind": "news",
+          "name": "tribune.com.pk",
+          "url": "https://tribune.com.pk/story/2646500/saudi-led-coalition-intercepts-houthi-cruise-missile-drone-targeting-riyadh-region",
+          "posted": "2026-12-19T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a cruise missile and a drone"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-ukraine-ukraine-drone",
+      "date": "2026-12-19",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/106591",
+          "posted": "2026-12-20T05:51:07+00:00",
+          "official": true,
+          "launched": 311,
+          "intercepted": 230,
+          "quote": "протиповітряною обороною збито/подавлено 230 ворожих БпЛА"
         }
       ]
     },
@@ -214,6 +257,17 @@
           "intercepted": 2,
           "countFrom": "Saudi Arabia",
           "quote": "Saudi Arabia said it intercepted two ballistic missiles fired toward the eastern part of the kingdom"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jLclR",
+          "posted": "2026-12-17T01:31:21.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia intercepts 2 ballistic missiles fired by Houthi rebels"
         }
       ]
     },
