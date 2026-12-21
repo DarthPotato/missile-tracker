@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T22:48:20.498Z",
+  "updated": "2026-12-21T09:40:47.312Z",
   "claims": [
     {
       "id": "mq9-2026-12-17",
@@ -818,6 +818,13 @@
           "url": "https://www.newsbytesapp.com/news/world/irgc-claims-downing-of-us-mq-9-over-strait-of-hormuz/tldr",
           "posted": "2026-11-21T06:05:00.000Z",
           "quote": "Iran's Islamic Revolutionary Guard Corps reports intercepting and shooting down a US MQ-9 drone over the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "middleeasteye.net",
+          "url": "https://www.middleeasteye.net/news/iran-says-newly-developed-air-defence-system-intercepted-us-drone-over-hormuz",
+          "posted": "2026-11-21T03:38:00.000Z",
+          "quote": "Iran says new air defence system intercepted US Reaper drone over Hormuz"
         }
       ]
     },

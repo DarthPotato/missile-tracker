@@ -1,6 +1,27 @@
 {
-  "updated": "2026-12-20T22:48:20.501Z",
+  "updated": "2026-12-21T09:40:47.315Z",
   "events": [
+    {
+      "id": "2026-12-20-ukraine-ukraine-drone",
+      "date": "2026-12-20",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/106752",
+          "posted": "2026-12-21T05:30:41+00:00",
+          "official": true,
+          "launched": 126,
+          "intercepted": 101,
+          "quote": "станом на 07:30 протиповітряною обороною збито/подавлено 101 ворожий БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-19-gulf-saudi-led-coalition-cruise",
       "date": "2026-12-19",
@@ -2295,6 +2316,28 @@
           "launched": null,
           "intercepted": 5,
           "quote": "three ballistic missiles and five drones launched by Yemeni Houthi militants"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-21-red-sea-saudi-led-coalition-ballistic",
+      "date": "2026-11-21",
+      "theater": "red-sea",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "timesofisrael.com",
+          "url": "https://www.timesofisrael.com/liveblog_entry/saudi-led-coalition-says-it-intercepted-houthi-ballistic-missile-targeting-western-region/",
+          "posted": "2026-11-21T16:19:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "says it intercepted and destroyed a ballistic missile"
         }
       ]
     },
@@ -5867,6 +5910,27 @@
     }
   ],
   "totals": [
+    {
+      "id": "total-2026-11-21-gulf-iran-drone",
+      "asOf": "2026-11-21",
+      "theater": "gulf",
+      "defender": "Iran",
+      "threat": "drone",
+      "since": "the war began",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "middleeasteye.net",
+          "url": "https://www.middleeasteye.net/news/iran-says-newly-developed-air-defence-system-intercepted-us-drone-over-hormuz",
+          "posted": "2026-11-21T03:38:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 58,
+          "countFrom": "Iran",
+          "quote": "Iran says its forces have now destroyed 58 since the war began"
+        }
+      ]
+    },
     {
       "id": "total-2026-11-04-ukraine-ukraine-mixed",
       "asOf": "2026-11-04",
