@@ -1,6 +1,54 @@
 {
-  "updated": "2026-12-21T09:40:47.312Z",
+  "updated": "2026-12-21T19:29:23.938Z",
   "claims": [
+    {
+      "id": "mq1-2026-12-21",
+      "date": "2026-12-21",
+      "aircraft": "mq1",
+      "claimant": "Iranian Army",
+      "place": "Persian Gulf",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38727",
+          "posted": "2026-12-21T18:52:39+00:00",
+          "quote": "Iran’s Army has shot down a U.S. MQ-1 ‘Grey Eagle’ drone"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25154",
+          "posted": "2026-12-21T18:26:13+00:00",
+          "quote": "Iranian air defenses shot down a US MQ-1 drone over the Persian Gulf"
+        },
+        {
+          "kind": "news",
+          "name": "aa.com.tr",
+          "url": "https://www.aa.com.tr/en/middle-east/iran-says-it-shot-down-2nd-us-drone-near-strait-of-hormuz-on-monday/4166468",
+          "posted": "2026-12-20T23:59:00.000Z",
+          "quote": "Iranian army says MQ-1 drone destroyed east of strategic waterway"
+        },
+        {
+          "kind": "news",
+          "name": "en.mehrnews.com",
+          "url": "https://en.mehrnews.com/news/250279/Iran-Army-shoots-down-second-US-drone-on-Monday",
+          "posted": "2026-12-21T00:34:00.000Z",
+          "quote": "the destruction of an American MQ-1 drone in the skies east of the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "ua.news",
+          "url": "https://ua.news/en/dovkolo-svitu/iran-zaiaviv-shcho-zbiv-drugii-dron-ssha-bilia-ormuzkoyi-protoki-anadolu",
+          "posted": "2026-12-20T23:04:00.000Z",
+          "quote": "Iran said its air defenses shot down a second US military drone, an MQ-1, east of the Strait of Hormuz on Monday, December 21"
+        }
+      ]
+    },
     {
       "id": "mq9-2026-12-17",
       "date": "2026-12-17",
