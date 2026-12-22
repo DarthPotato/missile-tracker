@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T01:52:10.682Z",
+  "updated": "2026-12-22T09:32:14.833Z",
   "claims": [
     {
       "id": "mq1-2026-12-21",
@@ -60,6 +60,34 @@
           "url": "https://report.az/en/region/iran-says-it-shot-down-us-mq-1-drone",
           "posted": "2026-12-21T15:16:00.000Z",
           "quote": "Iran's army said it had shot down and destroyed a US MQ-1 drone"
+        },
+        {
+          "kind": "news",
+          "name": "en.irna.ir",
+          "url": "https://en.irna.ir/news/86356552/Iran-Army-shoots-down-US-MQ-1-drone-over-Strait-of-Hormuz",
+          "posted": "2026-12-21T11:36:00.000Z",
+          "quote": "has shot down a US MQ-1 drone over the eastern Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "azernews.az",
+          "url": "https://www.azernews.az/region/269676.html",
+          "posted": "2026-12-21T13:53:00.000Z",
+          "quote": "Iran's military says it has shot down a US MQ-1 unmanned aerial vehicle (UAV) over the Persian Gulf"
+        },
+        {
+          "kind": "news",
+          "name": "fakti.bg",
+          "url": "https://fakti.bg/en/world/1113712-iran-claims-it-shot-down-two-us-drones",
+          "posted": "2026-12-21T21:05:00.000Z",
+          "quote": "Tehran reports that an MQM-170 and an MQ-1 were destroyed near the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "bastillepost.com",
+          "url": "https://www.bastillepost.com/global/article/6479153-irans-state-media-says-army-shot-down-second-us-drone-in-strait-of-hormuz",
+          "posted": "2026-12-21T12:59:00.000Z",
+          "quote": "Iranian Army shot down a U.S. MQ-1 drone over the eastern Strait of Hormuz"
         }
       ]
     },

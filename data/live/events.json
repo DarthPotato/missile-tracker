@@ -1,6 +1,27 @@
 {
-  "updated": "2026-12-22T01:52:10.689Z",
+  "updated": "2026-12-22T09:32:14.838Z",
   "events": [
+    {
+      "id": "2026-12-21-ukraine-ukraine-drone",
+      "date": "2026-12-21",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/106931",
+          "posted": "2026-12-22T05:59:44+00:00",
+          "official": true,
+          "launched": 154,
+          "intercepted": 114,
+          "quote": "збито/подавлено 114 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-20-ukraine-ukraine-drone",
       "date": "2026-12-20",
