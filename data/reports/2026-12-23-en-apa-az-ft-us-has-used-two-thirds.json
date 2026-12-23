@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-23-en-apa-az-ft-us-has-used-two-thirds",
+  "source": {
+    "outlet": "en.apa.az",
+    "title": "FT: US has used two-thirds of its Patriot missile stockpile in war with Iran",
+    "url": "https://en.apa.az/america/ft-us-has-used-two-thirds-of-its-patriot-missile-stockpile-in-war-with-iran-543937",
+    "published": "2026-12-23",
+    "kind": "news"
+  },
+  "summary": "Relays a Financial Times report citing a CSIS assessment that the U.S. has used about two-thirds of its Patriot interceptor stockpile over nine months of war with Iran, with Ukraine transfers also contributing, and that rebuilding to prewar levels could take until 2030. It also notes Lockheed plans more than 700 PAC-3 MSE in 2026, rising to 2,000 a year by 2030, with about 36 months from congressional funding to delivery.",
+  "claims": [
+    {
+      "munition": "patriot",
+      "metric": "pct_expended",
+      "low": 67,
+      "high": 67,
+      "qualifier": "about",
+      "asOf": "2026-12-23",
+      "confidence": "estimate",
+      "quote": "The United States has depleted approximately two-thirds of its stockpile of interceptors for Patriot air defense systems over nine months of war with Iran",
+      "attribution": "CSIS, via Financial Times",
+      "note": "Original wording: 'approximately two-thirds'. The article says weapons supplies to Ukraine also contributed to the depletion, so the figure may not reflect Iran-war use alone."
+    },
+    {
+      "munition": "patriot",
+      "metric": "statement",
+      "asOf": "2026-12-23",
+      "confidence": "estimate",
+      "quote": "while replenishing its stockpile to pre-war levels could take until 2030",
+      "attribution": "CSIS, via Financial Times",
+      "note": "Rebuilding Patriot interceptor stocks to prewar levels could take until 2030."
+    }
+  ],
+  "addedBy": "pipeline",
+  "quoteCheck": "auto"
+}
