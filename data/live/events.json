@@ -1,6 +1,72 @@
 {
-  "updated": "2026-12-23T10:53:06.485Z",
+  "updated": "2026-12-23T18:12:49.544Z",
   "events": [
+    {
+      "id": "2026-12-23-gulf-saudi-arabia-drone",
+      "date": "2026-12-23",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "yemenonline.info",
+          "url": "https://yemenonline.info/gulf-news/14957",
+          "posted": "2026-12-23T08:13:00.000Z",
+          "official": false,
+          "launched": 1,
+          "intercepted": 1,
+          "countFrom": "Saudi Ministry of Defense",
+          "quote": "intercepted and destroyed a drone launched by the Houthi group"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ukraine-ukraine-cruise",
+      "date": "2026-12-22",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/107400",
+          "posted": "2026-12-23T12:58:00+00:00",
+          "official": true,
+          "launched": 36,
+          "intercepted": 33,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "33 крилаті ракети Х-101"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-ukraine-ukraine-drone",
+      "date": "2026-12-22",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/107400",
+          "posted": "2026-12-23T12:58:00+00:00",
+          "official": true,
+          "launched": 243,
+          "intercepted": 201,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "201 ворожий БпЛА типу Shahed (152 із них – реактивні), «Гербера» та дронів інших типів"
+        }
+      ]
+    },
     {
       "id": "2026-12-21-ukraine-ukraine-drone",
       "date": "2026-12-21",
@@ -4136,6 +4202,17 @@
           "intercepted": 1,
           "countFrom": "UAE",
           "quote": "the United Arab Emirates said it intercepted an Iranian drone"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/uae-intercepts-incoming-iranian-drone/ar-AA2bkdo4",
+          "posted": "2026-08-31T17:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Defence Ministry",
+          "quote": "An Iranian drone was intercepted early on Monday"
         }
       ]
     },

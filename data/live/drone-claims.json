@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T10:53:06.482Z",
+  "updated": "2026-12-23T18:12:49.540Z",
   "claims": [
     {
       "id": "mq1-2026-12-21",
@@ -314,6 +314,13 @@
           "url": "https://dunyanews.tv/en/World/988112-iran-claims-to-shoot-down-another-us-mq9-drone-near-strait-of-hormuz",
           "posted": "2026-12-12T16:00:00.000Z",
           "quote": "Iran claims to shoot down another US MQ-9 drone near Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "ua.news",
+          "url": "https://ua.news/en/dovkolo-svitu/iran-zaiaviv-pro-zbittia-amerikanskogo-bezpilotnika-mq-9-bilia-bushera-anadolu",
+          "posted": "2026-12-12T11:09:00.000Z",
+          "quote": "Iran’s Islamic Revolutionary Guard Corps claimed it shot down a US MQ-9 military drone"
         }
       ]
     },
