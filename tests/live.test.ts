@@ -521,3 +521,47 @@ describe("country names", () => {
     expect(merged[0].sources).toHaveLength(2);
   });
 });
+
+describe("one story counted once", () => {
+  it("keeps a news story re-read later on its first day only", () => {
+    const story = src({
+      kind: "news",
+      name: "spa.gov.sa",
+      url: "https://spa.gov.sa/N1",
+      official: false,
+      launched: null,
+      intercepted: 3,
+    });
+    const kuwait = { theater: "gulf" as const, defender: "Kuwait", threat: "ballistic" as const };
+    const merged = mergeEvents(
+      [ev({ ...kuwait, date: "2026-11-16", sources: [story] })],
+      [ev({ ...kuwait, date: "2026-11-30", sources: [{ ...story, posted: "2026-11-30" }] })],
+    );
+    expect(merged.map((e) => e.date)).toEqual(["2026-11-16"]);
+  });
+  it("drops sea drones and boats, which aren't shot down in the air", () => {
+    const sea = src({
+      kind: "news",
+      name: "msn.com",
+      url: "https://msn.com/x",
+      official: false,
+      launched: null,
+      intercepted: 1,
+      quote: "intercepted and destroyed an uncrewed Iranian vessel",
+    });
+    const air = src({
+      kind: "news",
+      name: "msn.com",
+      url: "https://msn.com/y",
+      official: false,
+      launched: null,
+      intercepted: 4,
+      quote: "shot down four Iranian drones",
+    });
+    const gulf = { theater: "gulf" as const, defender: "United States", date: "2026-11-29" };
+    expect(mergeEvents([ev({ ...gulf, sources: [sea] })], [])).toHaveLength(0);
+    expect(mergeEvents([ev({ ...gulf, sources: [sea, air] })], [])[0].sources.map((s) => s.url)).toEqual([
+      "https://msn.com/y",
+    ]);
+  });
+});

@@ -10,6 +10,8 @@ import {
   lossSeries,
   lossesBy,
   mergeClaims,
+  claimedRange,
+  singleSource,
   isAdversaryClaim,
   type DroneClaim,
 } from "../src/lib/drones";
@@ -414,5 +416,22 @@ describe("withArticle", () => {
       "a KC-135",
       "an HH-60W",
     ]);
+  });
+});
+
+describe("claimedRange", () => {
+  it("leaves claims only one source reports out of the low end", () => {
+    const two = claim({
+      date: "2026-12-13",
+      sources: [
+        { kind: "telegram", name: "A", url: "https://t.me/a/1", posted: "2026-12-13", quote: "quote text" },
+        { kind: "news", name: "B", url: "https://b.com/1", posted: "2026-12-13", quote: "quote text" },
+      ],
+    });
+    const lone = claim({ date: "2026-12-17", count: 5 });
+    const counted = claim({ date: "2026-12-12", tally: 59 });
+    expect(singleSource(lone)).toBe(true);
+    expect(singleSource(counted)).toBe(false);
+    expect(claimedRange(undefined, [counted, two, lone], "mq9")).toEqual({ low: 60, value: 65, asOf: "2026-12-17" });
   });
 });

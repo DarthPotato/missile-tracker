@@ -185,6 +185,36 @@ export function claimedTotal(
   return base || after.length ? { value: total, asOf } : undefined;
 }
 
+/**
+ * A claim only one channel or outlet reports, with no running total from the
+ * claimant to anchor it. It may well be true (sources get missed), so it stays
+ * in the log and the high end of the count, but not the low end.
+ */
+export function singleSource(c: DroneClaim): boolean {
+  return c.tally === null && new Set(c.sources.map((s) => s.name)).size < 2;
+}
+
+export interface TallyRange extends Tally {
+  /** The count from claims that two sources, or the claimant's own running total, back. */
+  low: number;
+}
+
+/** The claimed count as a range: every claim at the high end, single-source claims left out of the low end. */
+export function claimedRange(
+  base: DroneFigure | undefined,
+  claims: DroneClaim[],
+  aircraft: DroneId,
+): TallyRange | undefined {
+  const high = claimedTotal(base, claims, aircraft);
+  if (!high) return undefined;
+  const low = claimedTotal(
+    base,
+    claims.filter((c) => !singleSource(c)),
+    aircraft,
+  );
+  return { ...high, low: Math.min(low?.value ?? 0, high.value) };
+}
+
 /** Loss figures from one side, oldest first. */
 export function lossesBy(d: Drone, side: "us" | "adversary"): (DroneFigure & { kind: string })[] {
   return d.losses

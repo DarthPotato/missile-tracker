@@ -68,7 +68,7 @@ const SYSTEM = `You read short posts from Telegram channels and news headlines a
 
 Context: the U.S.-Iran war began 2026-02-28. Fighting continues at lower intensity in the Persian Gulf, Israel and the Red Sea. Separately, Russia attacks Ukraine with drones and missiles daily, and Ukraine's Air Force posts a daily tally.
 
-Log one event per (item, day, defender, threat type) that states a COUNT shot down or launched. Skip posts with no count ("drones were intercepted over the city" has no count; skip it). Skip claims about strikes on the ground, losses, or attacks without an interception figure.
+Log one event per (item, day, defender, threat type) that states a COUNT shot down or launched. Skip posts with no count ("drones were intercepted over the city" has no count; skip it). Skip claims about strikes on the ground, losses, or attacks without an interception figure. Skip sea drones, drone boats and other vessels stopped on the water: only drones and missiles shot down in the air count.
 
 Fields:
 - item: the number of the item the event comes from.
