@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T18:12:49.540Z",
+  "updated": "2026-12-24T03:41:52.299Z",
   "claims": [
     {
       "id": "mq1-2026-12-21",
@@ -340,6 +340,13 @@
           "kind": "news",
           "name": "msn.com",
           "url": "https://www.msn.com/en-gb/technology/aviation/debris-suggests-f-15e-after-iran-s-claim-of-shot-down-f-35/vi-AA21om09",
+          "posted": "2026-12-11T03:45:27.000Z",
+          "quote": "Iranian state media released footage and debris images claiming a U.S. F-35 was shot down"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/debris-suggests-f-15e-after-irans-claim-of-shot-down-f-35/vi-AA21om09",
           "posted": "2026-12-11T03:45:27.000Z",
           "quote": "Iranian state media released footage and debris images claiming a U.S. F-35 was shot down"
         }

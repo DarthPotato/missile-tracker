@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-23T18:12:49.544Z",
+  "updated": "2026-12-24T03:41:52.305Z",
   "events": [
+    {
+      "id": "2026-12-24-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-24",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/world/saudi-led-coalition-intercepts-houthi-missile-as-group-claims-attacks-on-kingdom/ar-AA2kexho",
+          "posted": "2026-12-23T18:43:18.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a ballistic missile fired towards oil-rich eastern Saudi Arabia"
+        }
+      ]
+    },
     {
       "id": "2026-12-23-gulf-saudi-arabia-drone",
       "date": "2026-12-23",
