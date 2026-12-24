@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:41:52.299Z",
+  "updated": "2026-12-24T07:42:04.400Z",
   "claims": [
     {
       "id": "mq1-2026-12-21",
@@ -108,26 +108,13 @@
           "url": "https://t.me/FotrosResistancee/25059",
           "posted": "2026-12-17T17:44:28+00:00",
           "quote": "Our air defense intercepted 5 MQ-9 drones"
-        }
-      ]
-    },
-    {
-      "id": "mq9-2026-12-14",
-      "date": "2026-12-14",
-      "aircraft": "mq9",
-      "claimant": "Iran",
-      "place": "",
-      "count": 1,
-      "tally": null,
-      "video": true,
-      "usConfirmed": false,
-      "sources": [
+        },
         {
-          "kind": "news",
-          "name": "yahoo.com",
-          "url": "https://www.yahoo.com/news/videos/iranian-footage-claims-show-another-122700194.html",
-          "posted": "2026-12-14T04:27:00.000Z",
-          "quote": "Iran has released new footage claiming to show the destruction of another US MQ-9 Reaper drone"
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25060",
+          "posted": "2026-12-17T17:48:11+00:00",
+          "quote": "Our air defense intercepted 5 MQ-9 drones"
         }
       ]
     },
@@ -226,6 +213,13 @@
       "usConfirmed": false,
       "sources": [
         {
+          "kind": "news",
+          "name": "yahoo.com",
+          "url": "https://www.yahoo.com/news/videos/iranian-footage-claims-show-another-122700194.html",
+          "posted": "2026-12-14T04:27:00.000Z",
+          "quote": "Iran has released new footage claiming to show the destruction of another US MQ-9 Reaper drone"
+        },
+        {
           "kind": "telegram",
           "name": "Middle East Spectator",
           "url": "https://t.me/Middle_East_Spectator/38628",
@@ -245,6 +239,27 @@
           "url": "https://t.me/tabzlive/112945",
           "posted": "2026-12-13T21:24:35+00:00",
           "quote": "announces intercepting a U.S. Air Force MQ-9A Reaper UCAV above the eastern Strait of Hormuz"
+        },
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38625",
+          "posted": "2026-12-13T15:48:06+00:00",
+          "quote": "The IRGC has released footage of its air defenses downing yet another MQ-9 ‘Reaper’ in the Strait of Hormuz."
+        },
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38626",
+          "posted": "2026-12-13T15:50:43+00:00",
+          "quote": "The IRGC has released footage of its air defenses downing yet another MQ-9 ‘Reaper’ in the Strait of Hormuz."
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112899",
+          "posted": "2026-12-13T09:19:54+00:00",
+          "quote": "the U.S. military lost another MQ-9 reconnaissance and combat drone overnight"
         }
       ]
     },
@@ -325,6 +340,40 @@
       ]
     },
     {
+      "id": "mq9-tally-60",
+      "date": "2026-12-12",
+      "aircraft": "mq9",
+      "claimant": "Iran",
+      "place": "Jask",
+      "count": 1,
+      "tally": 60,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25012",
+          "posted": "2026-12-13T09:29:27+00:00",
+          "quote": "another MQ-9 drone was also shot down last night, marking the 60th MQ-9 drone kill"
+        },
+        {
+          "kind": "news",
+          "name": "en.royanews.tv",
+          "url": "https://en.royanews.tv/news/77577/IRGC-says-it-shot-down-60th-US-MQ-9-drone-over-southern-Iran",
+          "posted": "2026-12-23T23:41:00.000Z",
+          "quote": "IRGC says it shot down 60th US MQ-9 drone over southern Iran"
+        },
+        {
+          "kind": "news",
+          "name": "en.apa.az",
+          "url": "https://en.apa.az/asia/irans-irgc-says-it-has-downed-60th-us-mq-9-drone-544136",
+          "posted": "2026-12-23T12:32:00.000Z",
+          "quote": "Iran's IRGC says it has downed 60th US MQ-9 drone"
+        }
+      ]
+    },
+    {
       "id": "jet-2026-12-11-f-35",
       "date": "2026-12-11",
       "aircraft": "jet",
@@ -349,6 +398,34 @@
           "url": "https://www.msn.com/en-gb/news/other/debris-suggests-f-15e-after-irans-claim-of-shot-down-f-35/vi-AA21om09",
           "posted": "2026-12-11T03:45:27.000Z",
           "quote": "Iranian state media released footage and debris images claiming a U.S. F-35 was shot down"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-12-05-f-16",
+      "date": "2026-12-05",
+      "aircraft": "jet",
+      "model": "F-16C",
+      "claimant": "Iranian air defenses",
+      "place": "Strait of Hormuz",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112282",
+          "posted": "2026-12-05T00:01:26+00:00",
+          "quote": "Iranian air defenses have shot down a U.S. Air Force F-16C Fighting Falcon fighter jet."
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/112284",
+          "posted": "2026-12-05T00:15:01+00:00",
+          "quote": "interception of the U.S. Air Force F-16C Fighting Falcon fighter jet by Iranian air defenses"
         }
       ]
     },
