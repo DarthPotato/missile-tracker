@@ -194,7 +194,36 @@ export function mergeEvents(existing: LiveEvent[], incoming: LiveEvent[]): LiveE
     cur.systems = [...new Set([...cur.systems, ...e.systems])];
     cur.usInvolved ||= e.usInvolved;
   }
-  return [...byKey.values()].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  return withoutRepeats([...byKey.values()])
+    .map((e) => ({ ...e, sources: e.sources.filter((s) => !atSea(s)) }))
+    .filter((e) => e.sources.length > 0)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+}
+
+/** Sea drones and boats: stopped on the water, not shot down in the air, so not an intercept. */
+const SEA =
+  /\b(sea|naval|surface|maritime) drones?\b|\bdrone boats?\b|\b(uncrewed|unmanned|explosive)[\w\s-]{0,12}\b(vessels?|boats?|craft)\b|\bUSVs?\b/i;
+export function atSea(s: LiveSource): boolean {
+  return SEA.test(s.quote);
+}
+
+/**
+ * One story counted once. A news story read again weeks later (or dated
+ * differently by two searches) used to land on a second day for the same
+ * country and threat, adding its numbers twice. Keep it on the earliest day.
+ */
+function withoutRepeats(events: LiveEvent[]): LiveEvent[] {
+  const first = new Map<string, string>();
+  for (const e of events)
+    for (const s of e.sources) {
+      const k = [s.url, e.theater, e.defender, e.threat].join("|");
+      const d = first.get(k);
+      if (!d || e.date < d) first.set(k, e.date);
+    }
+  return events.map((e) => ({
+    ...e,
+    sources: e.sources.filter((s) => first.get([s.url, e.theater, e.defender, e.threat].join("|")) === e.date),
+  }));
 }
 
 /** Ties running totals reported by different outlets together. */

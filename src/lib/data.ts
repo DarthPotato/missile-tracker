@@ -7,7 +7,7 @@ import aircraftPhotosJson from "../../data/aircraft-photos.json";
 import liveJson from "../../data/live/events.json";
 import dronesJson from "../../data/drones.json";
 import droneClaimsJson from "../../data/live/drone-claims.json";
-import { LiveFile } from "./live";
+import { LiveFile, mergeEvents } from "./live";
 import { DroneClaimsFile, isAdversaryClaim, mergeClaims } from "./drones";
 import type { ImageMetadata } from "astro";
 import {
@@ -62,7 +62,13 @@ let live: LiveFile | undefined;
 
 /** The unverified live intercept log (data/live/events.json). */
 export function getLive(): LiveFile {
-  return (live ??= LiveFile.parse(liveJson));
+  // Merging the log with nothing applies the current rules (one story counted once,
+  // no boats) to entries logged before those rules existed.
+  if (!live) {
+    const file = LiveFile.parse(liveJson);
+    live = { ...file, events: mergeEvents(file.events, []) };
+  }
+  return live;
 }
 
 let drones: DronesFile | undefined;

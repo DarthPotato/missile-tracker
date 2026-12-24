@@ -6,7 +6,8 @@ import {
   DRONE_SHORT,
   acknowledged,
   aircraftPhotoId,
-  claimedTotal,
+  claimedRange,
+  singleSource,
   fleetEstimate,
   jetSummary,
   lossSeries,
@@ -31,7 +32,7 @@ const KIND_LABEL = { official: "U.S. official", press: "Press, citing officials"
 const sections = drones.map((d) => {
   const est = fleetEstimate(d, claims);
   const ack = acknowledged(d);
-  const claimed = claimedTotal(lossesBy(d, "adversary").at(-1), claims, d.id);
+  const claimed = claimedRange(lossesBy(d, "adversary").at(-1), claims, d.id);
   const figures = [
     ...(d.fleetBefore ? [{ ...d.fleetBefore, kind: "official" as const, what: "Fleet before the war" }] : []),
     ...d.fleetAfter.map((f) => ({ ...f, kind: "official" as const, what: "Fleet" })),
@@ -189,8 +190,13 @@ const An = (name: string) => withArticle(name).replace(/^a/, "A");
           {claimed && (
             <div class="card tile claim">
               <div class="tile-label">Claimed shot down</div>
-              <div class="tile-value">{fmt(claimed.value)}</div>
-              <div class="tile-note">Iranian and Houthi claims, to {formatDate(claimed.asOf)}</div>
+              <div class="tile-value">
+                {claimed.low < claimed.value ? `${fmt(claimed.low)}–${fmt(claimed.value)}` : fmt(claimed.value)}
+              </div>
+              <div class="tile-note">
+                Iranian and Houthi claims, to {formatDate(claimed.asOf)}
+                {claimed.low < claimed.value && ". The higher figure adds claims only one source reports"}
+              </div>
             </div>
           )}
           {est.ifClaimsTrue && (
@@ -292,6 +298,7 @@ const An = (name: string) => withArticle(name).replace(/^a/, "A");
                   </strong>
                   {cl.tally !== null && <span class="muted small"> · their {ordinal(cl.tally)}, by their count</span>}
                   {cl.video && <span class="vid small">Video released</span>}
+                  {singleSource(cl) && <span class="muted small"> · one source so far</span>}
                 </div>
                 <details>
                   <summary class="small">
