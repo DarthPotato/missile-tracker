@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:42:04.400Z",
+  "updated": "2026-12-24T19:14:46.059Z",
   "claims": [
     {
       "id": "mq1-2026-12-21",
@@ -403,34 +403,6 @@
     },
     {
       "id": "jet-2026-12-05-f-16",
-      "date": "2026-12-05",
-      "aircraft": "jet",
-      "model": "F-16C",
-      "claimant": "Iranian air defenses",
-      "place": "Strait of Hormuz",
-      "count": 1,
-      "tally": null,
-      "video": true,
-      "usConfirmed": false,
-      "sources": [
-        {
-          "kind": "telegram",
-          "name": "Tabz Live News",
-          "url": "https://t.me/tabzlive/112282",
-          "posted": "2026-12-05T00:01:26+00:00",
-          "quote": "Iranian air defenses have shot down a U.S. Air Force F-16C Fighting Falcon fighter jet."
-        },
-        {
-          "kind": "telegram",
-          "name": "Tabz Live News",
-          "url": "https://t.me/tabzlive/112284",
-          "posted": "2026-12-05T00:15:01+00:00",
-          "quote": "interception of the U.S. Air Force F-16C Fighting Falcon fighter jet by Iranian air defenses"
-        }
-      ]
-    },
-    {
-      "id": "jet-2026-12-05-f-16",
       "date": "2026-12-04",
       "aircraft": "jet",
       "model": "F-16C",
@@ -453,7 +425,7 @@
           "name": "Tabz Live News",
           "url": "https://t.me/tabzlive/112284",
           "posted": "2026-12-05T00:15:01+00:00",
-          "quote": "Additional footage of the interception of the U.S. Air Force F-16C Fighting Falcon fighter jet by Iranian air defenses at the Strait of Hormuz."
+          "quote": "interception of the U.S. Air Force F-16C Fighting Falcon fighter jet by Iranian air defenses"
         },
         {
           "kind": "telegram",

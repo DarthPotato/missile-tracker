@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:42:04.405Z",
+  "updated": "2026-12-24T19:14:46.063Z",
   "events": [
     {
       "id": "2026-12-24-gulf-saudi-led-coalition-ballistic",
@@ -24,6 +24,72 @@
       ]
     },
     {
+      "id": "2026-12-24-red-sea-saudi-arabia-ballistic",
+      "date": "2026-12-24",
+      "theater": "red-sea",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "daijiworld.com",
+          "url": "https://www.daijiworld.com/news/newsDisplay?newsID=1339804",
+          "posted": "2026-12-24T03:22:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi Arabia",
+          "quote": "intercepted a ballistic missile and four drones"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-red-sea-saudi-arabia-drone",
+      "date": "2026-12-24",
+      "theater": "red-sea",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "daijiworld.com",
+          "url": "https://www.daijiworld.com/news/newsDisplay?newsID=1339804",
+          "posted": "2026-12-24T03:22:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 4,
+          "countFrom": "Saudi Arabia",
+          "quote": "intercepted a ballistic missile and four drones"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-red-sea-saudi-led-coalition-ballistic",
+      "date": "2026-12-24",
+      "theater": "red-sea",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/saudi-led-coalition-intercepts-houthi-missile-as-group-claims-attacks-on-kingdom/ar-AA2kexho",
+          "posted": "2026-12-24T10:27:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a ballistic missile"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-gulf-saudi-arabia-drone",
       "date": "2026-12-23",
       "theater": "gulf",
@@ -42,6 +108,27 @@
           "intercepted": 1,
           "countFrom": "Saudi Ministry of Defense",
           "quote": "intercepted and destroyed a drone launched by the Houthi group"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-ukraine-ukraine-drone",
+      "date": "2026-12-23",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/107439",
+          "posted": "2026-12-24T06:23:31+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 40,
+          "quote": "ЗБИТО/ПОДАВЛЕНО 40 ВОРОЖИХ БПЛА"
         }
       ]
     },
@@ -1438,28 +1525,6 @@
       ]
     },
     {
-      "id": "2026-12-04-gulf-united-states-drone",
-      "date": "2026-12-04",
-      "theater": "gulf",
-      "defender": "United States",
-      "threat": "drone",
-      "systems": [],
-      "usInvolved": true,
-      "sources": [
-        {
-          "kind": "news",
-          "name": "turnto10.com",
-          "url": "https://turnto10.com/news/nation-world/us-strikes-second-iranian-sea-drone-trying-to-lay-mines-in-strait-of-hormuz-centcom-attack-iran-war-conflict-united-states-military-gas-oil-fuel-gasoline-pete-hegseth-pentagon-president-donald-trump-us-central-command",
-          "posted": "2026-12-04T06:03:00.000Z",
-          "official": false,
-          "launched": null,
-          "intercepted": 1,
-          "countFrom": "U.S. Central Command",
-          "quote": "U.S. Central Command (CENTCOM) on Friday said it destroyed an Iranian sea drone as it attempted to lay mines in the Strait of Hormuz"
-        }
-      ]
-    },
-    {
       "id": "2026-12-04-ukraine-ukraine-cruise",
       "date": "2026-12-04",
       "theater": "ukraine",
@@ -1706,28 +1771,6 @@
       ]
     },
     {
-      "id": "2026-11-30-gulf-kuwait-ballistic",
-      "date": "2026-11-30",
-      "theater": "gulf",
-      "defender": "Kuwait",
-      "threat": "ballistic",
-      "systems": [],
-      "usInvolved": false,
-      "sources": [
-        {
-          "kind": "news",
-          "name": "spa.gov.sa",
-          "url": "https://www.spa.gov.sa/en/N2531650",
-          "posted": "2026-11-30T16:00:00.000Z",
-          "official": false,
-          "launched": null,
-          "intercepted": 3,
-          "countFrom": "Kuwaiti Ministry of Defense",
-          "quote": "its forces destroyed three ballistic missiles in southern Kuwait during the past 24 hours"
-        }
-      ]
-    },
-    {
       "id": "2026-11-30-gulf-saudi-led-coalition-cruise",
       "date": "2026-11-30",
       "theater": "gulf",
@@ -1770,28 +1813,6 @@
       ]
     },
     {
-      "id": "2026-11-30-gulf-united-states-drone",
-      "date": "2026-11-30",
-      "theater": "gulf",
-      "defender": "United States",
-      "threat": "drone",
-      "systems": [],
-      "usInvolved": true,
-      "sources": [
-        {
-          "kind": "news",
-          "name": "msn.com",
-          "url": "https://www.msn.com/en-us/news/other/target-obliterated-the-us-military-just-intercepted-and-destroyed-an-iranian-sea-drone-trying-to-mine-the-strait-of-hormuz/ar-AA2izaoA",
-          "posted": "2026-11-30T09:33:20.000Z",
-          "official": false,
-          "launched": null,
-          "intercepted": 1,
-          "countFrom": "U.S. Central Command",
-          "quote": "The US military just intercepted and destroyed an Iranian sea drone"
-        }
-      ]
-    },
-    {
       "id": "2026-11-30-ukraine-ukraine-drone",
       "date": "2026-11-30",
       "theater": "ukraine",
@@ -1809,28 +1830,6 @@
           "launched": 105,
           "intercepted": 76,
           "quote": "збито/подавлено 76 ворожих БпЛА типу Shahed (57 із них — реактивні)"
-        }
-      ]
-    },
-    {
-      "id": "2026-11-29-gulf-united-states-drone",
-      "date": "2026-11-29",
-      "theater": "gulf",
-      "defender": "United States",
-      "threat": "drone",
-      "systems": [],
-      "usInvolved": true,
-      "sources": [
-        {
-          "kind": "news",
-          "name": "msn.com",
-          "url": "https://www.msn.com/en-us/news/other/target-obliterated-the-us-military-just-intercepted-and-destroyed-an-iranian-sea-drone-trying-to-mine-the-strait-of-hormuz/ar-AA2izaoA",
-          "posted": "2026-11-30T09:33:00.000Z",
-          "official": false,
-          "launched": null,
-          "intercepted": 1,
-          "countFrom": "U.S. Central Command",
-          "quote": "U.S. Central Command (CENTCOM) says it intercepted and destroyed an uncrewed Iranian vessel"
         }
       ]
     },
@@ -4235,6 +4234,17 @@
           "intercepted": 1,
           "countFrom": "Defence Ministry",
           "quote": "An Iranian drone was intercepted early on Monday"
+        },
+        {
+          "kind": "news",
+          "name": "therepublic.com",
+          "url": "https://www.therepublic.com/2026/08/31/uae-intercepts-incoming-iranian-drone-and-other-news-from-the-middle-east/",
+          "posted": "2026-08-31T04:22:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UAE Defense Ministry",
+          "quote": "An Iranian drone was intercepted early Monday"
         }
       ]
     },
@@ -5635,6 +5645,50 @@
           "launched": null,
           "intercepted": 1,
           "quote": "Allied air defences intercept a ballistic missile headed toward Gaziantep"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-08-gulf-uae-ballistic",
+      "date": "2026-03-08",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/uae-intercepts-16-ballistic-missiles-113-drones-death-toll-climbs-to-4/ar-AA1XL48u",
+          "posted": "2026-03-08T03:34:55.000Z",
+          "official": false,
+          "launched": 17,
+          "intercepted": 16,
+          "countFrom": "UAE air defences",
+          "quote": "17 ballistic missiles, with 16 ballistic missiles destroyed"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-08-gulf-uae-drone",
+      "date": "2026-03-08",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/uae-intercepts-16-ballistic-missiles-113-drones-death-toll-climbs-to-4/ar-AA1XL48u",
+          "posted": "2026-03-08T03:34:55.000Z",
+          "official": false,
+          "launched": 117,
+          "intercepted": 113,
+          "countFrom": "UAE air defences",
+          "quote": "117 drones were detected, with 113 drones"
         }
       ]
     },
