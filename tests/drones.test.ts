@@ -293,6 +293,62 @@ describe("claim log tidying", () => {
     expect(out[0].date).toBe("2026-03-30");
     expect(out[0].count).toBe(2);
   });
+  it("folds footage released after a claim into that claim, whichever was logged first", () => {
+    const shot = claim({
+      id: "mq9-2026-12-13",
+      date: "2026-12-13",
+      claimant: "Iranian Army",
+      place: "eastern Strait of Hormuz",
+      tally: null,
+      video: true,
+    });
+    const footage = claim({
+      id: "mq9-2026-12-14",
+      date: "2026-12-14",
+      claimant: "Iran",
+      place: "",
+      tally: null,
+      video: true,
+      sources: [
+        {
+          kind: "news",
+          name: "yahoo.com",
+          url: "https://www.yahoo.com/news/videos/x",
+          posted: "2026-12-14T04:27:00Z",
+          quote: "Iran has released new footage claiming to show the destruction of another US MQ-9 Reaper drone",
+        },
+      ],
+    });
+    for (const out of [mergeClaims([], [footage, shot]), mergeClaims([shot], [footage])]) {
+      expect(out).toHaveLength(1);
+      expect(out[0]).toMatchObject({ id: "mq9-2026-12-13", date: "2026-12-13", claimant: "Iranian Army", count: 1 });
+      expect(out[0].sources).toHaveLength(2);
+    }
+  });
+  it("keeps footage apart when it is two days later, another type, or names its own place", () => {
+    const shot = claim({ date: "2026-12-13", place: "", tally: null });
+    const footage = (over: Partial<DroneClaim>) =>
+      claim({
+        date: "2026-12-14",
+        place: "",
+        tally: null,
+        video: true,
+        sources: [
+          {
+            kind: "news",
+            name: "x.com",
+            url: "https://x.com/v",
+            posted: "2026-12-14",
+            quote: "footage shows an MQ-9 downed",
+          },
+        ],
+        ...over,
+      });
+    expect(mergeClaims([shot], [footage({ date: "2026-12-15" })])).toHaveLength(2);
+    expect(mergeClaims([shot], [footage({ aircraft: "mq1" })])).toHaveLength(2);
+    expect(mergeClaims([shot], [footage({ place: "Bushehr" })])).toHaveLength(2);
+    expect(mergeClaims([shot], [footage({ video: false })])).toHaveLength(2);
+  });
   it("keeps claims apart when the place differs, it's two days later, or the running counts differ", () => {
     const a = claim({ date: "2026-11-21", place: "Strait of Hormuz" });
     expect(mergeClaims([a], [claim({ date: "2026-11-22", place: "Qeshm Island" })])).toHaveLength(2);
