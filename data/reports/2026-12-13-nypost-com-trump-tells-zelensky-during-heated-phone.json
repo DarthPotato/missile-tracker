@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-13-nypost-com-trump-tells-zelensky-during-heated-phone",
+  "source": {
+    "outlet": "nypost.com",
+    "title": "Trump tells Zelensky during heated phone call not to expect more Patriot interceptors, despite stockpiles in Europe: report",
+    "url": "https://nypost.com/2026/12/13/world-news/trump-tells-zelensky-not-to-expect-more-us-interceptors-as-missiles-sit-idle-in-europe-report/",
+    "archiveUrl": "https://web.archive.org/web/20261213210800/https://nypost.com/2026/12/13/world-news/trump-tells-zelensky-not-to-expect-more-us-interceptors-as-missiles-sit-idle-in-europe-report/",
+    "published": "2026-12-13",
+    "kind": "news"
+  },
+  "summary": "Citing the FT, the article says Trump told Zelensky no more Patriots would go to Ukraine because the US faces its own shortage. It also relays a combined figure of 3,000 Tomahawk, Patriot and JASSM missiles used in the first months of the Iran war, with no per-type breakdown and no source given. About 60 Europe-purchased Patriots for Ukraine are awaiting Pentagon approval; these are not a U.S. inventory figure.",
+  "claims": [
+    {
+      "munition": "patriot",
+      "metric": "statement",
+      "asOf": "2026-12-13",
+      "confidence": "reported",
+      "quote": "arguing that the US needs the missiles as it faces its own shortage, the Financial Times reported",
+      "attribution": "Financial Times",
+      "note": "Trump reportedly cited a U.S. Patriot interceptor shortage as the reason for halting supplies to Ukraine."
+    }
+  ],
+  "addedBy": "pipeline",
+  "quoteCheck": "auto"
+}
