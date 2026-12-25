@@ -1,6 +1,53 @@
 {
-  "updated": "2026-12-24T19:14:46.059Z",
+  "updated": "2026-12-25T06:57:15.869Z",
   "claims": [
+    {
+      "id": "mq9-2026-12-24",
+      "date": "2026-12-24",
+      "aircraft": "mq9",
+      "claimant": "IRGC",
+      "place": "Persian Gulf",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "en.mehrnews.com",
+          "url": "https://en.mehrnews.com/news/250335/IRGC-brings-down-U-S-MQ-9-Drone-onto-Persian-Gulf",
+          "posted": "2026-12-24T13:10:00.000Z",
+          "quote": "Iran brings down US MQ-9 Drone onto Persian Gulf"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/on-cam-4th-us-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/vi-AA2kh8tr",
+          "posted": "2026-12-24T13:16:01.000Z",
+          "quote": "shot down another American MQ-9 Reaper drone over southern Iran"
+        }
+      ]
+    },
+    {
+      "id": "mq1-2026-12-23",
+      "date": "2026-12-23",
+      "aircraft": "mq1",
+      "claimant": "Iranian Army",
+      "place": "Strait of Hormuz",
+      "count": 1,
+      "tally": null,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "ilkha.com",
+          "url": "https://ilkha.com/english/world/iran-says-it-shoots-down-us-mq-1-drone-over-strait-of-hormuz-584465",
+          "posted": "2026-12-23T16:00:00.000Z",
+          "quote": "have shot down a US MQ-1 drone over the eastern Strait of Hormuz"
+        }
+      ]
+    },
     {
       "id": "mq1-2026-12-21",
       "date": "2026-12-21",
@@ -370,6 +417,13 @@
           "url": "https://en.apa.az/asia/irans-irgc-says-it-has-downed-60th-us-mq-9-drone-544136",
           "posted": "2026-12-23T12:32:00.000Z",
           "quote": "Iran's IRGC says it has downed 60th US MQ-9 drone"
+        },
+        {
+          "kind": "news",
+          "name": "en.irna.ir",
+          "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask",
+          "posted": "2026-12-24T03:39:00.000Z",
+          "quote": "IRGC downs 60th US MQ-9 drone near Jask"
         }
       ]
     },
