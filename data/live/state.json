@@ -1,23 +1,12 @@
 {
   "lastPost": {
-    "kpszsu": 107443,
+    "kpszsu": 107445,
     "OSINTdefender": 21008,
     "Middle_East_Spectator": 38766,
-    "FotrosResistancee": 25209,
-    "tabzlive": 113445
+    "FotrosResistancee": 25212,
+    "tabzlive": 113468
   },
   "seenNews": [
-    "https://www.dailymail.com/news/article-16347033/F-16-fighter-jet-downed-Strait-Hormuz-US.html",
-    "https://www.crossroadstoday.com/news/politics/national-politics/iran-claims-us-f-16-that-crashed-near-strait-of-hormuz-likely-downed-by-friendly/article_415b6257-cd8d-5434-bacc-fc337b42298b.html",
-    "https://biz.heraldcorp.com/article/10960131",
-    "https://www.timesofisrael.com/liveblog_entry/iranian-military-claims-us-fighter-jet-that-crashed-near-hormuz-was-downed-by-friendly-fire/",
-    "https://economictimes.indiatimes.com/world/us/f-15-f-35-and-now-an-f-16-what-are-the-81-us-aircraft-reportedly-lost-or-damaged-in-the-iran-war/articleshow/136468705.cms",
-    "https://www.msn.com/en-us/news/other/f-16-goes-down-near-iran-pilot-rescued-by-drone-boat-wsj-reports/ar-AA2iTa2A",
-    "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night",
-    "https://www.msn.com/en-us/news/other/saudi-led-coalition-launches-decisive-response-against-iran-backed-houthis-following-terrorist-acts/ar-AA2iVlG2",
-    "https://www.msn.com/en-us/news/other/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-yemens-houthis-towards-riyadh-region/ar-AA2iUQxt",
-    "https://www.samaa.tv/2087361586-houthis-attack-saudi-arabia-s-farasan-port-with-ballistic-missile",
-    "https://www.moneycontrol.com/world/saudi-coalition-says-intercepted-two-ballistic-missiles-fired-at-riyadh-article-14080661.html",
     "https://www.msn.com/en-ph/news/world/saudi-led-coalition-downs-missile-bound-for-riyadh/ar-AA2iVPy0",
     "https://www.moneycontrol.com/world/saudi-led-coalition-says-houthis-strike-farasan-port-with-ballistic-missile-article-14096775.html",
     "https://www.msn.com/en-us/technology/general/dismal-thaad-patriot-intercept-rates-are-army-s-worst-kept-secret/ar-AA2iJkn6",
@@ -506,14 +495,18 @@
     "https://ilkha.com/english/world/iran-says-it-shoots-down-us-mq-1-drone-over-strait-of-hormuz-584465",
     "https://www.yahoo.com/news/world/articles/f-16-goes-down-near-231144282.html",
     "https://www.msn.com/en-us/news/other/pilot-rescued-after-us-fighter-jet-went-down-near-strait-of-hormuz-sources-say/ar-AA2iSPWA",
-    "https://abc7ny.com/post/us-fighter-jet-shoots-down-iranian-drone-approaching-aircraft-carrier/18535229/?userab=kfsn_content_recs-582*variant_b_trending_kfsn-2513%2Ckabc_content_recs-577*variant_c_trending-2482%2Cwls_content_recs-584*variant_b_trending_wls-2517%2Cwtvd_content_recs-585*variant_a_control_wtvd-2518%2Cktrk_content_recs-587*variant_b_trending_ktrk-2523%2Cwpvi_content_recs-586*variant_a_control_wpvi-2520%2Cabcn_article_nfy_v2-691*v2_model_enabled-3729%2Cotv_web_content_rec-539*variant_c_trending-2268%2Cotv_web_topic-580*variant_b_topic_redesign-2509%2Cfollow_abcnews_otv_on_google-654*variant_b_share_drop_down-3495%2Cotv_search_page_design_unification-546*variant_b_search_redesign-2300%2Cotv_web_live-581*variant_a_live-2510%2Cfollow_otv_on_google-683*variant_a_control-3659%2Cabcn_popular_reads_exp_followup-648*variant_c_autotagswpopularity-3458%2Cotv_mobile_web_content_recs-639*variant_a_control-3429%2Ckgo_content_recs-583*variant_a_control_kgo-2514%2Cabcn_verts_midterms-671*variant_a_control-3586%2Cotvlink_abcnnav-576*variant_c_localnews-3316"
-  ],
-  "retry": [
-    "https://t.me/tabzlive/113446",
-    "https://www.msn.com/en-in/news/news/us-israel-iran-war-latest-news-iran-claims-it-shot-down-us-mq-9-over-strait-of-hormuz-us-says-larak-strikes-targeted-mine-threat/ar-AA2bfEHB",
-    "https://economictimes.indiatimes.com/news/international/world-news/on-cam-4th-u-s-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/videoshow/137021050.cms",
-    "https://timesofindia.indiatimes.com/videos/international/iran-claims-60th-mq-9-drone-shot-down-in-stunning-new-strike/videoshow/137026707.cms",
+    "https://abc7ny.com/post/us-fighter-jet-shoots-down-iranian-drone-approaching-aircraft-carrier/18535229/?userab=kfsn_content_recs-582*variant_b_trending_kfsn-2513%2Ckabc_content_recs-577*variant_c_trending-2482%2Cwls_content_recs-584*variant_b_trending_wls-2517%2Cwtvd_content_recs-585*variant_a_control_wtvd-2518%2Cktrk_content_recs-587*variant_b_trending_ktrk-2523%2Cwpvi_content_recs-586*variant_a_control_wpvi-2520%2Cabcn_article_nfy_v2-691*v2_model_enabled-3729%2Cotv_web_content_rec-539*variant_c_trending-2268%2Cotv_web_topic-580*variant_b_topic_redesign-2509%2Cfollow_abcnews_otv_on_google-654*variant_b_share_drop_down-3495%2Cotv_search_page_design_unification-546*variant_b_search_redesign-2300%2Cotv_web_live-581*variant_a_live-2510%2Cfollow_otv_on_google-683*variant_a_control-3659%2Cabcn_popular_reads_exp_followup-648*variant_c_autotagswpopularity-3458%2Cotv_mobile_web_content_recs-639*variant_a_control-3429%2Ckgo_content_recs-583*variant_a_control_kgo-2514%2Cabcn_verts_midterms-671*variant_a_control-3586%2Cotvlink_abcnnav-576*variant_c_localnews-3316",
+    "https://www.msn.com/en-in/news/other/iran-destroys-trump-s-prized-patriot-radar-in-bahrain-cheap-drone-delivers-massive-blow/vi-AA2iKrIP",
+    "https://www.msn.com/en-gb/news/other/israel-s-air-defense-against-iran-s-ballistic-missiles/vi-AA2gWEdo",
+    "https://www.cnbc.com/2026/12/05/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-houthis.html",
+    "https://www.thedailystar.net/news/world/us-israel-war-iran/news/iran-launches-missiles-israel-first-time-mideast-truce-4193246",
+    "https://www.msn.com/en-in/news/other/us-israel-iran-war-latest-news-iran-claims-it-shot-down-us-mq-9-over-strait-of-hormuz-us-says-larak-strikes-targeted-mine-threat/ar-AA2bfEHB",
     "https://timesofislamabad.com/25-12-2026/iran-aerospace-forces-reportedly-down-us-mq-9-drone-near-port-city-jask/",
-    "https://www.aa.com.tr/en/middle-east/iran-says-electronic-warfare-operation-brought-down-us-drone-over-gulf/4170458"
-  ]
+    "https://timesofindia.indiatimes.com/videos/international/iran-claims-60th-mq-9-drone-shot-down-in-stunning-new-strike/videoshow/137026707.cms",
+    "https://www.aa.com.tr/en/middle-east/iran-says-electronic-warfare-operation-brought-down-us-drone-over-gulf/4170458",
+    "https://en.mehrnews.com/news/250339/IRGC-spokesman-mocks-US-over-loss-of-61st-MQ-9-drone",
+    "https://pragativadi.com/trump-claims-hold-over-hormuz-strait-oil-as-irgc-says-it-downed-us-mq-9-drone-garc-vessel/",
+    "https://www.hindustantimes.com/world-news/iran-claims-us-f-16-fighter-jet-shot-down-by-its-air-defences-101796454965585.html"
+  ],
+  "retry": []
 }
