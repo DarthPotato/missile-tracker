@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T15:10:46.519Z",
+  "updated": "2026-12-25T20:51:22.339Z",
   "events": [
     {
       "id": "2026-12-24-gulf-saudi-led-coalition-ballistic",
@@ -4405,6 +4405,28 @@
           "intercepted": 4,
           "countFrom": "U.S. military",
           "quote": "The U.S. military shot down four Iranian one-way attack drones Friday"
+        }
+      ]
+    },
+    {
+      "id": "2026-05-17-gulf-uae-drone",
+      "date": "2026-05-17",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/uae-intercepts-two-drones-third-strikes-near-barakah-nuclear-plant-site/ar-AA2kkUWz",
+          "posted": "2026-05-17T07:38:17.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "UAE Ministry of Defence",
+          "quote": "UAE intercepts two drones"
         }
       ]
     },
