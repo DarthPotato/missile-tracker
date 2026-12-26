@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-26T09:03:04.128Z",
+  "updated": "2026-12-26T15:53:29.044Z",
   "events": [
+    {
+      "id": "2026-12-26-gulf-saudi-arabia-cruise",
+      "date": "2026-12-26",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/saudi-arabia-shoot-down-houthi-cruise-missile-bound-for-riyadh/ar-AA2kn12U",
+          "posted": "2026-12-26T05:33:11.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led Coalition",
+          "quote": "Saudi Arabia’s air defence intercepted and destroyed a cruise missile"
+        }
+      ]
+    },
     {
       "id": "2026-12-25-ukraine-ukraine-drone",
       "date": "2026-12-25",
@@ -2881,6 +2903,28 @@
           "launched": null,
           "intercepted": 1,
           "quote": "two ballistic missiles and a drone"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-15-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-11-15",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "moneycontrol.com",
+          "url": "https://www.moneycontrol.com/world/saudi-coalition-says-intercepted-two-ballistic-missiles-fired-at-riyadh-article-14080661.html",
+          "posted": "2026-11-15T09:24:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it intercepted two Houthi ballistic missiles targeting Riyadh"
         }
       ]
     },
