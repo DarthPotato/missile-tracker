@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:51:22.334Z",
+  "updated": "2026-12-26T09:03:04.124Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -9,7 +9,7 @@
       "place": "Persian Gulf",
       "count": 1,
       "tally": null,
-      "video": false,
+      "video": true,
       "usConfirmed": false,
       "sources": [
         {
@@ -46,6 +46,13 @@
           "url": "https://pragativadi.com/trump-claims-hold-over-hormuz-strait-oil-as-irgc-says-it-downed-us-mq-9-drone-garc-vessel/",
           "posted": "2026-12-24T21:47:00.000Z",
           "quote": "IRGC Says It Downed US MQ-9 Drone"
+        },
+        {
+          "kind": "news",
+          "name": "economictimes.indiatimes.com",
+          "url": "https://economictimes.indiatimes.com/news/international/world-news/on-cam-4th-u-s-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/videoshow/137021050.cms",
+          "posted": "2026-12-24T07:46:00.000Z",
+          "quote": "shot down another American MQ-9 Reaper drone over southern Iran"
         }
       ]
     },

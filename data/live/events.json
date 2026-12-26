@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-25T20:51:22.339Z",
+  "updated": "2026-12-26T09:03:04.128Z",
   "events": [
+    {
+      "id": "2026-12-25-ukraine-ukraine-drone",
+      "date": "2026-12-25",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/107587",
+          "posted": "2026-12-26T06:41:28+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 56,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "ЗБИТО/ПОДАВЛЕНО 56 ВОРОЖИХ БпЛА"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-gulf-saudi-led-coalition-ballistic",
       "date": "2026-12-24",
