@@ -18,7 +18,11 @@ const monthName = (m: string) =>
 ---
 
 <Base
-  title="Full intercept log"
+  title="Every missile and drone intercept logged, by month"
+  crumbs={[
+    { name: "Live intercept log", path: "/live/" },
+    { name: "Full log", path: "/live/log/" },
+  ]}
   description="Every drone and missile interception the live feed has logged, by month. Unverified."
 >
   <header class="lhead">

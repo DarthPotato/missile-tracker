@@ -4,13 +4,22 @@ import ConfidenceTag from "../components/ConfidenceTag.astro";
 import { SITE, href } from "../lib/site";
 import { getAllAircraftPhotos, getAllPhotos, getDataset } from "../lib/data";
 import { AIRCRAFT_NAMES } from "../lib/schema";
+import { datasetLd } from "../lib/seo";
 
-const names = getDataset().munitionById;
+const ds = getDataset();
+const names = ds.munitionById;
+const asOf = ds.reports.flatMap((r) => r.claims.map((c) => c.asOf)).sort();
+const dataset = datasetLd(
+  { from: asOf[0], to: asOf.at(-1)!, modified: ds.reports[0].source.published },
+  (path) => new URL(href(path), Astro.site).href,
+);
 ---
 
 <Base
-  title="Methodology"
-  description="Where the numbers come from, how the headline is chosen, and what the rebuild model assumes."
+  title="How U.S. missile stockpiles are estimated"
+  description="U.S. missile counts are classified. Where these stockpile estimates come from, how the headline figure is chosen, what the rebuild model assumes, and the data to download."
+  crumbs={[{ name: "Methodology", path: "/methodology/" }]}
+  ld={[dataset]}
 >
   <article class="prose">
     <p class="label">Methodology</p>
