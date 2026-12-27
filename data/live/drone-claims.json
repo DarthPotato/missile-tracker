@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T00:00:48.778Z",
+  "updated": "2026-12-27T06:31:36.723Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -411,6 +411,13 @@
           "url": "https://ua.news/en/dovkolo-svitu/iran-zaiaviv-pro-zbittia-amerikanskogo-bezpilotnika-mq-9-bilia-bushera-anadolu",
           "posted": "2026-12-12T11:09:00.000Z",
           "quote": "Iran’s Islamic Revolutionary Guard Corps claimed it shot down a US MQ-9 military drone"
+        },
+        {
+          "kind": "news",
+          "name": "dawn.com",
+          "url": "https://www.dawn.com/news/2050789/iranian-air-defence-shoots-down-us-mq-9-drone",
+          "posted": "2026-12-12T10:16:00.000Z",
+          "quote": "Iranian air defence shoots down US MQ-9 drone"
         }
       ]
     },
@@ -2237,6 +2244,13 @@
           "url": "https://www.msn.com/en-in/news/other/us-israel-iran-war-latest-news-iran-claims-it-shot-down-us-mq-9-over-strait-of-hormuz-us-says-larak-strikes-targeted-mine-threat/ar-AA2bfEHB",
           "posted": "2026-08-31T03:57:00.000Z",
           "quote": "Iran claims it shot down US MQ-9 over Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/iran-shoots-down-us-mq-9-reaper-how-different-are-india-operated-mq-9-drones/ar-AA2bfW78",
+          "posted": "2026-08-31T00:42:00.000Z",
+          "quote": "has shot down an American MQ-9 Reaper"
         }
       ]
     },

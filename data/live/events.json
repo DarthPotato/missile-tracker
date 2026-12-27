@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T00:00:48.783Z",
+  "updated": "2026-12-27T06:31:36.728Z",
   "events": [
     {
       "id": "2026-12-26-gulf-saudi-arabia-cruise",
@@ -42,6 +42,16 @@
           "intercepted": 146,
           "countFrom": "Ukrainian Air Force",
           "quote": "Станом на 18:30 протиповітряною обороною збито/подавлено 146 ворожих БпЛА типу Shahed"
+        },
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/107852",
+          "posted": "2026-12-27T06:02:24+00:00",
+          "official": true,
+          "launched": 229,
+          "intercepted": 192,
+          "quote": "збито/подавлено 192 ворожих БпЛА"
         }
       ]
     },
