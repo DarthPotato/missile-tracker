@@ -1,16 +1,12 @@
 {
   "lastPost": {
-    "kpszsu": 108019,
+    "kpszsu": 108156,
     "OSINTdefender": 21012,
-    "Middle_East_Spectator": 38807,
-    "FotrosResistancee": 25240,
-    "tabzlive": 113538
+    "Middle_East_Spectator": 38821,
+    "FotrosResistancee": 25243,
+    "tabzlive": 113556
   },
   "seenNews": [
-    "https://www.outlookindia.com/international/iran-denies-shooting-down-us-f16-friendly-fire-claim-hormuz",
-    "https://www.geo.tv/latest/693965-us-f-16-shot-down-by-friendly-fire-near-hormuz-claims-iran-military",
-    "https://theshillongtimes.com/2026/12/06/us-jet-crashes-near-hormuz-in-possible-iranian-shoot-down/",
-    "https://www.baltimoresun.com/2026/11/13/us-iran-war-attack-drones-us-radar-strike/",
     "https://www.msn.com/en-ae/news/world/office-tower-in-riyadh-is-struck-by-drone-in-new-houthi-attack/ar-AA2iYYz2",
     "https://www.theyeshivaworld.com/news/israel-news/2626889/iran-threat-tehran-claims-missile-range-has-doubled-to-4500-km-putting-much-of-europe-within-reach.html",
     "https://www.msn.com/en-us/news/other/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire/ar-AA2iY99s",
@@ -506,7 +502,11 @@
     "https://www.geo.tv/latest/693908-saudi-arabia-intercepts-houthi-missile-as-us-strikes-iranian-mine-laying-drone-in-hormuz",
     "https://www.msn.com/en-us/news/other/two-women-killed-by-intercepted-houthi-missile-debris-in-riyadh-officials-say/ar-AA2kpQDo",
     "https://www.devdiscourse.com/article/international/4012247-saudi-led-coalition-says-it-intercepts-houthi-drone-near-jeddah-islamic-port",
-    "https://www.france24.com/en/live/20261205-live-us-fighter-jet-downed-over-the-strait-of-hormuz"
+    "https://www.france24.com/en/live/20261205-live-us-fighter-jet-downed-over-the-strait-of-hormuz",
+    "https://www.msn.com/en-us/news/news/two-women-killed-by-intercepted-houthi-missile-debris-in-riyadh-officials-say/ar-AA2kpQDo",
+    "https://www.msn.com/en-us/news/other/us-and-iran-in-war-of-words-over-who-shot-down-f-16-fighter-jet-over-the-strait-of-hormuz/ar-AA2iVM5c",
+    "https://www.msn.com/en-us/news/other/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war/ar-AA2iWeeh",
+    "https://www.abc.net.au/news/2026-12-06/iran-says-friendly-fire-responsible-for-us-jet-downed/107466188"
   ],
   "retry": []
 }

@@ -1,6 +1,27 @@
 {
-  "updated": "2026-12-27T13:57:35.526Z",
+  "updated": "2026-12-27T23:15:11.979Z",
   "events": [
+    {
+      "id": "2026-12-27-ukraine-ukraine-drone",
+      "date": "2026-12-27",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/108071",
+          "posted": "2026-12-27T17:11:37+00:00",
+          "official": true,
+          "launched": 161,
+          "intercepted": 127,
+          "quote": "Станом на 18:30 протиповітряною обороною збито/подавлено 127 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-26-gulf-saudi-arabia-cruise",
       "date": "2026-12-26",
