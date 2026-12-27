@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T06:31:36.728Z",
+  "updated": "2026-12-27T13:57:35.526Z",
   "events": [
     {
       "id": "2026-12-26-gulf-saudi-arabia-cruise",
@@ -835,6 +835,28 @@
       ]
     },
     {
+      "id": "2026-12-14-gulf-kuwait-drone",
+      "date": "2026-12-14",
+      "theater": "gulf",
+      "defender": "Kuwait",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "ua.news",
+          "url": "https://ua.news/en/dovkolo-svitu/premier-iraku-pribuv-do-kuveitu-pislia-povidomlennia-pro-perekhoplennia-drona-the-national",
+          "posted": "2026-12-14T06:10:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "The National",
+          "quote": "Kuwait reported intercepting a drone flying from Iran"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14-gulf-saudi-led-coalition-ballistic",
       "date": "2026-12-14",
       "theater": "gulf",
@@ -1568,6 +1590,27 @@
       ]
     },
     {
+      "id": "2026-12-04-gulf-saudi-arabia-unknown",
+      "date": "2026-12-04",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "geo.tv",
+          "url": "https://www.geo.tv/latest/693908-saudi-arabia-intercepts-houthi-missile-as-us-strikes-iranian-mine-laying-drone-in-hormuz",
+          "posted": "2026-12-04T18:31:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "Saudi Arabia intercepts Houthi missile"
+        }
+      ]
+    },
+    {
       "id": "2026-12-04-gulf-saudi-led-coalition-ballistic",
       "date": "2026-12-04",
       "theater": "gulf",
@@ -2276,6 +2319,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition in Yemen",
           "quote": "the Saudi-led coalition in Yemen reported an intercepted drone near one port"
+        },
+        {
+          "kind": "news",
+          "name": "devdiscourse.com",
+          "url": "https://www.devdiscourse.com/article/international/4012247-saudi-led-coalition-says-it-intercepts-houthi-drone-near-jeddah-islamic-port",
+          "posted": "2026-11-25T11:45:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition statement",
+          "quote": "a drone launched by Yemen's Iran-aligned Houthis"
         }
       ]
     },

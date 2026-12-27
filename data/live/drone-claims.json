@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T06:31:36.723Z",
+  "updated": "2026-12-27T13:57:35.520Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -507,7 +507,7 @@
       "count": 1,
       "tally": null,
       "video": true,
-      "usConfirmed": false,
+      "usConfirmed": true,
       "sources": [
         {
           "kind": "telegram",
