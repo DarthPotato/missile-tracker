@@ -1,16 +1,12 @@
 {
   "lastPost": {
-    "kpszsu": 107708,
+    "kpszsu": 107799,
     "OSINTdefender": 21011,
-    "Middle_East_Spectator": 38782,
-    "FotrosResistancee": 25227,
-    "tabzlive": 113509
+    "Middle_East_Spectator": 38804,
+    "FotrosResistancee": 25238,
+    "tabzlive": 113526
   },
   "seenNews": [
-    "https://www.devdiscourse.com/article/international/4012247-saudi-led-coalition-says-it-intercepts-houthi-drone-near-jeddah-islamic-port",
-    "https://en.irna.ir/news/86329157/IRGC-shoots-down-20th-US-MQ-1-drone-east-of-Strait-of-Hormuz",
-    "https://militarywatchmagazine.com/article/iranian-air-defences-shoot-down-us-f16-hormuz",
-    "https://www.abc.net.au/news/2026-12-06/iran-says-friendly-fire-responsible-for-us-jet-downed/107466188",
     "https://www.france24.com/en/live/20261205-live-us-fighter-jet-downed-over-the-strait-of-hormuz",
     "https://dailypost.ng/2026/12/05/friendly-fire-iran-explains-how-us-f-16-jet-was-downed/",
     "https://www.cnbc.com/2026/11/15/bahrain-iran-drone-attacks-tehran-us-base.html",
@@ -506,7 +502,11 @@
     "https://www.moneycontrol.com/world/saudi-coalition-says-intercepted-two-ballistic-missiles-fired-at-riyadh-article-14080661.html",
     "https://qna.org.qa/en/News-Area/News/2026-4/3/uae-air-defenses-intercept-missiles-and-drones-amid-ongoing-attacks",
     "https://qna.org.qa/en/News-Area/News/2026-3/18/uae-says-air-defenses-intercept-iranian-missile-and-drone-attacks",
-    "https://www.yahoo.com/news/world/articles/pilot-rescued-us-fighter-jet-234455726.html"
+    "https://www.yahoo.com/news/world/articles/pilot-rescued-us-fighter-jet-234455726.html",
+    "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+    "https://www.timesofisrael.com/alleged-houthi-attacks-kill-2-in-riyadh-7-in-yemeni-city-held-by-iran-backed-groups-rivals/",
+    "https://www.msn.com/en-us/news/other/houthi-missile-debris-kills-two-women-and-injures-24-in-saudi-arabia/ar-AA2knNeE",
+    "https://sundayguardianlive.com/world/fact-check-did-iran-shot-down-us-f18-fighter-jet-heres-what-centcom-fact-checks-of-viral-irgc-claims-watch-179233/"
   ],
   "retry": []
 }

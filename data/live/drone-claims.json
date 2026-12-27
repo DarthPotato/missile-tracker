@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T15:53:29.040Z",
+  "updated": "2026-12-27T00:00:48.778Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -3529,6 +3529,27 @@
           "url": "https://t.me/tabzlive/76351",
           "posted": "2026-03-26T03:08:05+00:00",
           "quote": "the U.S. Navy F/A-18 Super Hornet fighter jet was shot down near Chabahar in southeastern Iran"
+        }
+      ]
+    },
+    {
+      "id": "jet-2026-03-25-f-18",
+      "date": "2026-03-25",
+      "aircraft": "jet",
+      "model": "F-18",
+      "claimant": "IRGC",
+      "place": "",
+      "count": 1,
+      "tally": null,
+      "video": true,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "sundayguardianlive.com",
+          "url": "https://sundayguardianlive.com/world/fact-check-did-iran-shot-down-us-f18-fighter-jet-heres-what-centcom-fact-checks-of-viral-irgc-claims-watch-179233/",
+          "posted": "2026-03-25T23:45:00.000Z",
+          "quote": "Iran claims it shot down a US F‑18 fighter jet and shares video"
         }
       ]
     },

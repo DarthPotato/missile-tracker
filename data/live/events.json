@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T15:53:29.044Z",
+  "updated": "2026-12-27T00:00:48.783Z",
   "events": [
     {
       "id": "2026-12-26-gulf-saudi-arabia-cruise",
@@ -20,6 +20,28 @@
           "intercepted": 1,
           "countFrom": "Saudi-led Coalition",
           "quote": "Saudi Arabia’s air defence intercepted and destroyed a cruise missile"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-26-ukraine-ukraine-drone",
+      "date": "2026-12-26",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/107715",
+          "posted": "2026-12-26T16:34:16+00:00",
+          "official": true,
+          "launched": 187,
+          "intercepted": 146,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "Станом на 18:30 протиповітряною обороною збито/подавлено 146 ворожих БпЛА типу Shahed"
         }
       ]
     },
