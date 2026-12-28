@@ -1,18 +1,12 @@
 {
   "lastPost": {
-    "kpszsu": 108322,
-    "OSINTdefender": 21014,
-    "Middle_East_Spectator": 38865,
-    "FotrosResistancee": 25255,
-    "tabzlive": 113636
+    "kpszsu": 108473,
+    "OSINTdefender": 21023,
+    "Middle_East_Spectator": 38869,
+    "FotrosResistancee": 25260,
+    "tabzlive": 113679
   },
   "seenNews": [
-    "https://www.theyeshivaworld.com/news/israel-news/2626889/iran-threat-tehran-claims-missile-range-has-doubled-to-4500-km-putting-much-of-europe-within-reach.html",
-    "https://www.msn.com/en-us/news/other/what-brought-down-the-us-f-16-over-hormuz-iran-or-friendly-fire/ar-AA2iY99s",
-    "https://www.msn.com/en-us/news/other/saudi-arabia-bahrain-report-new-attacks-as-iran-says-it-remains-open-to-a-deal-with-us/ar-AA2hXO8u",
-    "https://www.msn.com/en-gb/news/other/passenger-flights-diverted-as-kuwait-army-intercepts-iranian-drone-attack/ar-AA2ii1d3",
-    "https://www.msn.com/en-gb/news/other/intercepts-show-iranians-confused-over-who-downed-us-f-16-as-pentagon-probes-friendly-fire-theory/ar-AA2iXk8Q",
-    "https://www.msn.com/en-us/news/other/intercepts-capture-iran-baffled-over-who-downed-the-us-f-16/ar-AA2iWDRl",
     "https://www.yahoo.com/news/politics/articles/patriot-thaad-juice-still-worth-050502642.html",
     "https://www.ft.com/content/9fdd9880-79af-4188-8a1c-52a2c353ea73?syn-25a6b1a6=1",
     "https://www.msn.com/en-in/news/other/drone-attack-targets-riyadhs-al-faisaliyah-tower-amid-rising-tensions/ar-AA2iYuYK",
@@ -506,7 +500,13 @@
     "https://www.msn.com/en-us/news/other/us-and-iran-in-war-of-words-over-who-shot-down-f-16-fighter-jet-over-the-strait-of-hormuz/ar-AA2iVM5c",
     "https://www.msn.com/en-us/news/other/as-f-16-downed-near-hormuz-how-many-us-aircraft-impacted-in-iran-war/ar-AA2iWeeh",
     "https://www.abc.net.au/news/2026-12-06/iran-says-friendly-fire-responsible-for-us-jet-downed/107466188",
-    "https://www.eurasiantimes.com/u-s-rushes-to-certify-f-35-stealth-fighter-for-supersonic-weapons-release-did-iran-war-expose-usafs-top-jet/"
+    "https://www.eurasiantimes.com/u-s-rushes-to-certify-f-35-stealth-fighter-for-supersonic-weapons-release-did-iran-war-expose-usafs-top-jet/",
+    "https://www.yahoo.com/news/us/articles/army-investigation-deadly-kuwait-attack-220522242.html",
+    "https://www.dailysabah.com/world/mid-east/kuwait-condemns-iran-drone-attack-against-air-base-used-by-us",
+    "https://www.dawn.com/news/2051143",
+    "https://www.euronews.com/2026/11/26/civilian-flights-diverted-as-kuwait-army-intercepts-iranian-drone-attack",
+    "https://www.al-monitor.com/originals/2026/12/saudi-led-coalition-intercepts-two-houthi-missiles-drones-fired-riyadh",
+    "https://www.msn.com/en-in/news/world/us-iran-war-latest-news-is-middle-east-heading-for-bigger-conflict-after-iran-claims-us-mq-9-reaper-drone-shot-down/ar-AA244TqD"
   ],
   "retry": []
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T12:24:52.371Z",
+  "updated": "2026-12-28T22:58:30.095Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -2967,6 +2967,13 @@
           "url": "https://www.msn.com/en-in/news/world/iran-claims-to-have-shot-down-us-mq-9-drone-over-gulf-region-amid-peace-talks/ar-AA244Y97",
           "posted": "2026-05-26T07:54:00.000Z",
           "quote": "Iran claims to have shot down US MQ-9 drone over Gulf region"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/world/us-iran-war-latest-news-is-middle-east-heading-for-bigger-conflict-after-iran-claims-us-mq-9-reaper-drone-shot-down/ar-AA244TqD",
+          "posted": "2026-05-26T07:20:00.000Z",
+          "quote": "Iran claims US MQ-9 Reaper drone shot down"
         }
       ]
     },
