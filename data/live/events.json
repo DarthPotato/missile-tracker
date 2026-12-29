@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-29T04:56:39.223Z",
+  "updated": "2026-12-29T11:48:55.728Z",
   "events": [
+    {
+      "id": "2026-12-28-ukraine-ukraine-drone",
+      "date": "2026-12-28",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/108523",
+          "posted": "2026-12-29T05:34:27+00:00",
+          "official": true,
+          "launched": 169,
+          "intercepted": 130,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "станом на 7:30 протиповітряною обороною збито/подавлено 130 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-27-ukraine-ukraine-drone",
       "date": "2026-12-27",
@@ -4674,6 +4696,17 @@
           "intercepted": 3,
           "countFrom": "UAE Ministry of Defense",
           "quote": "its air defense systems intercepted 12 ballistic missiles, three cruise missiles, and four drones"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/uae-intercepts-3-cruise-missiles-over-territorial-waters-4th-falls-into-sea/ar-AA2kw9s5",
+          "posted": "2026-05-04T08:27:22.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "countFrom": "UAE government",
+          "quote": "UAE intercepts 3 cruise missiles over territorial waters"
         }
       ]
     },
@@ -4959,6 +4992,17 @@
           "launched": null,
           "intercepted": 23,
           "quote": "UAE intercepts 23 ballistic missiles and 56 drones launched by Iran"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/war-and-conflicts/military/uae-intercepts-23-iranian-ballistic-missiles-56-deadly-drones/ar-AA209e1Q",
+          "posted": "2026-04-04T07:21:11.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 23,
+          "countFrom": "UAE Ministry of Defence",
+          "quote": "successfully engaged 23 ballistic missiles and 56 drones"
         }
       ]
     },
@@ -4980,6 +5024,17 @@
           "launched": null,
           "intercepted": 56,
           "quote": "UAE intercepts 23 ballistic missiles and 56 drones launched by Iran"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/war-and-conflicts/military/uae-intercepts-23-iranian-ballistic-missiles-56-deadly-drones/ar-AA209e1Q",
+          "posted": "2026-04-04T07:21:11.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 56,
+          "countFrom": "UAE Ministry of Defence",
+          "quote": "successfully engaged 23 ballistic missiles and 56 drones"
         }
       ]
     },
@@ -5139,6 +5194,50 @@
           "intercepted": 37,
           "countFrom": "UAE Ministry of Defense",
           "quote": "intercepted 20 ballistic missiles and 37 drones"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-27-gulf-kuwait-ballistic",
+      "date": "2026-03-27",
+      "theater": "gulf",
+      "defender": "Kuwait",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/27/kuwaits-defense-ministry-four-missiles-three-drones-intercepted-in-past-24-hours",
+          "posted": "2026-03-27T13:52:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 4,
+          "countFrom": "Kuwait's Ministry of Defense",
+          "quote": "four hostile ballistic missiles and three drones"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-27-gulf-kuwait-drone",
+      "date": "2026-03-27",
+      "theater": "gulf",
+      "defender": "Kuwait",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/27/kuwaits-defense-ministry-four-missiles-three-drones-intercepted-in-past-24-hours",
+          "posted": "2026-03-27T13:52:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "countFrom": "Kuwait's Ministry of Defense",
+          "quote": "four hostile ballistic missiles and three drones"
         }
       ]
     },
