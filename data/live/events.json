@@ -1,6 +1,27 @@
 {
-  "updated": "2026-12-29T11:48:55.728Z",
+  "updated": "2026-12-29T21:32:30.758Z",
   "events": [
+    {
+      "id": "2026-12-29-ukraine-ukraine-drone",
+      "date": "2026-12-29",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/108679",
+          "posted": "2026-12-29T16:43:58+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 96,
+          "quote": "збито/подавлено 96 ворожих БпЛА типу Shahed"
+        }
+      ]
+    },
     {
       "id": "2026-12-28-ukraine-ukraine-drone",
       "date": "2026-12-28",
@@ -4131,6 +4152,28 @@
           "intercepted": 10,
           "countFrom": "Saudi forces",
           "quote": "Saudi forces say 10 ballistic missiles launched by Houthis intercepted"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-25-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-10-25",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "hindustantimes.com",
+          "url": "https://www.hindustantimes.com/world-news/saudi-arabia-forces-intercept-10-ballistic-missiles-launched-by-houthis-yemen-middle-east-101792919289437.html",
+          "posted": "2026-10-25T04:33:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 10,
+          "countFrom": "coalition spokesman Turki al-Malki",
+          "quote": "Interception and destruction of 10 ballistic missiles"
         }
       ]
     },

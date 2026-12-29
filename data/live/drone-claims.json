@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T11:48:55.724Z",
+  "updated": "2026-12-29T21:32:30.754Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -53,6 +53,13 @@
           "url": "https://economictimes.indiatimes.com/news/international/world-news/on-cam-4th-u-s-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/videoshow/137021050.cms",
           "posted": "2026-12-24T07:46:00.000Z",
           "quote": "shot down another American MQ-9 Reaper drone over southern Iran"
+        },
+        {
+          "kind": "news",
+          "name": "anews.com.tr",
+          "url": "https://www.anews.com.tr/middle-east/2026/12/24/iran-says-electronic-warfare-operation-brought-down-us-drone-over-gulf",
+          "posted": "2026-12-24T15:24:00.000Z",
+          "quote": "it had brought down a US MQ-9 Reaper drone over the Gulf"
         }
       ]
     },
