@@ -43,7 +43,8 @@
     "UAE intercepts drones",
     "UAE air defences intercept ballistic missiles",
     "Ministry of Defence detected ballistic missiles intercepted",
-    "Israel military missiles launched from Iran intercepted"
+    "Israel military missiles launched from Iran intercepted",
+    "Cuba air defense intercepted missiles"
   ],
   "droneQueries": [
     "MQ-9 Reaper shot down",
@@ -52,7 +53,8 @@
     "MQ-1 drone shot down Iran",
     "US fighter jet shot down Iran",
     "F-35 shot down Iran",
-    "Houthis shoot down US fighter jet"
+    "Houthis shoot down US fighter jet",
+    "Cuba shoots down US drone"
   ],
   "archiveQueries": [
     "\"ballistic missiles\" intercepted (UAE OR Emirates OR Emirati) sourcelang:english",

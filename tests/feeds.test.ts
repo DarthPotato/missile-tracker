@@ -9,6 +9,10 @@ describe("looksRelevant", () => {
     expect(looksRelevant("Patriot fans celebrate playoff win")).toBe(false);
     expect(looksRelevant("Munitions shortfall worries Congress")).toBe(false);
   });
+  it("lets through first reports of U.S. missiles fired at Cuba", () => {
+    expect(looksRelevant("U.S. fires Tomahawk missiles at targets in Cuba")).toBe(true);
+    expect(looksRelevant("Cuba holds air raid drills as U.S. warship nears")).toBe(false);
+  });
 });
 
 const rss = (items: string) =>
