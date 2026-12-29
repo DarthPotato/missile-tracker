@@ -114,7 +114,7 @@ export const SCHEMA = {
 
 const SYSTEM = `You extract sourced claims about the United States' missile stockpile for a public tracker. Accuracy matters more than coverage: a missed claim costs little, a wrong one misleads readers.
 
-Context: the U.S.-Iran war (Operation Epic Fury) began on 2026-02-28. A ceasefire took effect 2026-04-08 and collapsed 2026-07-08; lower-intensity fighting has continued since.
+Context: the U.S.-Iran war (Operation Epic Fury) began on 2026-02-28. A ceasefire took effect 2026-04-08 and collapsed 2026-07-08; lower-intensity fighting has continued since. Since December 2026 the U.S. has also threatened strikes on Cuba; missiles the U.S. fires at Cuba count as U.S. use too.
 
 Tracked munitions (use these ids): tomahawk (Tomahawk/TLAM), jassm (JASSM, JASSM-ER), prsm (Precision Strike Missile), sm3 (SM-3), sm6 (SM-6), thaad (THAAD interceptors), patriot (Patriot, PAC-2/PAC-3/PAC-3 MSE interceptors). Use "all" only for statements about U.S. munitions broadly.
 

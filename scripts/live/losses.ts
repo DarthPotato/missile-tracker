@@ -62,7 +62,7 @@ Fields:
 - model: for a jet, its type as stated ("F-35", "F-15E", "A-10"), or "fighter jet" if the type isn't named. For a drone, "".
 - claimant: who says they shot it down, in English: "IRGC", "Iranian Army", "Houthis", or as named.
 
-Log only claims made by the side that says it did the shooting (Iran, its forces and media, the Houthis, Iraqi groups). Skip items where U.S. officials, allies or the press report a U.S. loss with no such claim in the item: those are tracked separately by hand.
+Log only claims made by the side that says it did the shooting (Iran, its forces and media, the Houthis, Iraqi groups, Cuba and its forces). Skip items where U.S. officials, allies or the press report a U.S. loss with no such claim in the item: those are tracked separately by hand.
 - place: where, as stated ("Strait of Hormuz", "Marib, Yemen"), else "".
 - count: how many aircraft of that type this claim covers, usually 1.
 - tally: the claimant's running total if stated ("the 57th" -> 57), else null.
