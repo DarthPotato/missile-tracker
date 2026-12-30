@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:53:01.999Z",
+  "updated": "2026-12-30T18:00:15.549Z",
   "events": [
     {
       "id": "2026-12-30-gulf-saudi-arabia-cruise",
@@ -46,6 +46,50 @@
       ]
     },
     {
+      "id": "2026-12-29-ukraine-ukraine-ballistic",
+      "date": "2026-12-29",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/108997",
+          "posted": "2026-12-30T09:55:52+00:00",
+          "official": true,
+          "launched": 15,
+          "intercepted": 2,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "2 балістичні ракети"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29-ukraine-ukraine-cruise",
+      "date": "2026-12-29",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/108997",
+          "posted": "2026-12-30T09:55:52+00:00",
+          "official": true,
+          "launched": 40,
+          "intercepted": 38,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "38 крилатих ракет Х-101/Іскандер-К, Х-69"
+        }
+      ]
+    },
+    {
       "id": "2026-12-29-ukraine-ukraine-drone",
       "date": "2026-12-29",
       "theater": "ukraine",
@@ -63,6 +107,17 @@
           "launched": null,
           "intercepted": 96,
           "quote": "збито/подавлено 96 ворожих БпЛА типу Shahed"
+        },
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/108997",
+          "posted": "2026-12-30T09:55:52+00:00",
+          "official": true,
+          "launched": 350,
+          "intercepted": 310,
+          "countFrom": "Ukrainian Air Force",
+          "quote": "310 ворожих БпЛА типу Shahed (250 із них – реактивні)"
         }
       ]
     },
@@ -1558,6 +1613,17 @@
           "kind": "news",
           "name": "msn.com",
           "url": "https://www.msn.com/en-in/news/news/jets-shoot-down-drone-approaching-uk-s-biggest-warship-in-red-sea-amid-houthi-saudi-conflict/ar-AA2j3dIr",
+          "posted": "2026-12-07T10:04:49.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "UK Ministry of Defence",
+          "quote": "RAF fighter jets successfully intercepted and destroyed a drone"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/jets-shoot-down-drone-approaching-uks-biggest-warship-in-red-sea-amid-houthi-saudi-conflict/ar-AA2j3dIr",
           "posted": "2026-12-07T10:04:49.000Z",
           "official": false,
           "launched": null,

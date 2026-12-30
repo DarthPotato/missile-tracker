@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:53:01.995Z",
+  "updated": "2026-12-30T18:00:15.545Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -846,6 +846,13 @@
           "url": "https://www.albawaba.com/news/video-iran-shoots-down-mq-9-mq-1-us-1641876",
           "posted": "2026-11-21T23:15:00.000Z",
           "quote": "Video: Iran shoots down MQ-9, MQ-1 US drones"
+        },
+        {
+          "kind": "news",
+          "name": "trend.az",
+          "url": "https://www.trend.az/iran/4249206.html",
+          "posted": "2026-11-21T06:53:00.000Z",
+          "quote": "Iran's Islamic Revolutionary Guard Corps (IRGC) has said it shot down a US military MQ-1 unmanned aerial vehicle (UAV)"
         }
       ]
     },
@@ -1936,6 +1943,13 @@
           "url": "https://www.jpost.com/middle-east/iran-news/article-908990",
           "posted": "2026-09-17T14:06:00.000Z",
           "quote": "claims by regime state broadcaster Islamic Republic of Iran Broadcasting (IRIB) on Tuesday that Iran shot down an MQ-1 drone over the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "jpost.com",
+          "url": "https://www.jpost.com/middle-east/iran-news/article-908698",
+          "posted": "2026-09-15T12:20:00.000Z",
+          "quote": "Iran's air defense shot down a US military MQ-1"
         }
       ]
     },
