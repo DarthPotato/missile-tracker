@@ -4,6 +4,8 @@
 
 Real inventories are classified, so every number on the site is an estimate or a report. Each one is tied to the document it came from, and its exact quote is checked against that document by machine.
 
+If you make your own version, by hand or with an AI tool, put a visible link back to https://missiletracker.info on your page.
+
 ## What's tracked
 
 | Air & missile defense                    | Long-range strike     |
@@ -172,3 +174,9 @@ Off by default. The site can count visits with [GoatCounter](https://www.goatcou
 ## Corrections
 
 Open an issue with the source link. Every number traces back to a file in `data/reports/`, so fixes are one-file pull requests.
+
+## License
+
+My code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can use and change it, but not to make money, and the `Required Notice` line in that file has to go with every copy. For the link back, see the top of this page.
+
+The license doesn't cover quotes from source documents, photos, map data or libraries. Those keep their own terms.
