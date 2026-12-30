@@ -1,6 +1,50 @@
 {
-  "updated": "2026-12-29T21:32:30.758Z",
+  "updated": "2026-12-30T09:53:01.999Z",
   "events": [
+    {
+      "id": "2026-12-30-gulf-saudi-arabia-cruise",
+      "date": "2026-12-30",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "en.royanews.tv",
+          "url": "https://en.royanews.tv/news/77774/Saudi-Arabia-vows-retaliation-after-intercepting-four-Houthi-aerial-threats",
+          "posted": "2026-12-30T00:42:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "Saudi air defenses intercept two Houthi drones and two cruise missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30-gulf-saudi-arabia-drone",
+      "date": "2026-12-30",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "en.royanews.tv",
+          "url": "https://en.royanews.tv/news/77774/Saudi-Arabia-vows-retaliation-after-intercepting-four-Houthi-aerial-threats",
+          "posted": "2026-12-30T00:42:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "Saudi air defenses intercept two Houthi drones and two cruise missiles"
+        }
+      ]
+    },
     {
       "id": "2026-12-29-ukraine-ukraine-drone",
       "date": "2026-12-29",
