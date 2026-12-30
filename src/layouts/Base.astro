@@ -29,9 +29,24 @@ const siteData = canonical.href === home.href && {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    {/* The home page's title and description also name the author; link previews keep the plain ones. */}
+    <title>{title ? fullTitle : `${fullTitle} | ${SITE.author.name}`}</title>
+    <meta name="description" content={title ? description : `${description} Made by ${SITE.author.name}.`} />
     <meta name="author" content={SITE.author.name} />
+    {!title && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": `${SITE.author.url}#person`,
+          name: SITE.author.name,
+          url: SITE.author.url,
+          sameAs: SITE.authorProfiles,
+        })}
+      />
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />

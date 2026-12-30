@@ -6,6 +6,8 @@ export const SITE = {
   repo: "https://github.com/DarthPotato/missile-tracker",
   /** Credited in the footer and the page metadata, so a search for the name finds the site. */
   author: { name: "Yilmaz Kasapoglu", url: "https://yilmazk.com/" },
+  /** The author's other profiles, so search engines can tell it's one person. */
+  authorProfiles: ["https://www.linkedin.com/in/yilmaz-k-071170245/", "https://github.com/DarthPotato"],
   /** The munition the home page leads with. */
   featured: "patriot",
 } as const;
