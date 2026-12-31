@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T00:00:19.658Z",
+  "updated": "2026-12-31T15:44:08.015Z",
   "claims": [
     {
       "id": "mq9-2026-12-24",
@@ -1500,6 +1500,13 @@
           "url": "https://www.msn.com/en-xl/news/other/iran-says-it-shot-down-us-mq-1-drone-over-qeshm-islandpublished-on-november-7-2026-4-06-am/ar-AA2gVbZ7",
           "posted": "2026-11-06T20:36:00.000Z",
           "quote": "said Friday that it had intercepted and destroyed a US MQ-1 reconnaissance and combat drone"
+        },
+        {
+          "kind": "news",
+          "name": "dailytimes.com.pk",
+          "url": "https://dailytimes.com.pk/1577899/iran-says-it-shot-down-us-mq-1-drone-over-qeshm-island/",
+          "posted": "2026-11-06T15:07:00.000Z",
+          "quote": "Iran says it shot down US MQ-1 drone over Qeshm Island"
         }
       ]
     },

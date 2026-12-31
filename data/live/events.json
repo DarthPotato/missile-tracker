@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-31T07:18:44.316Z",
+  "updated": "2026-12-31T15:44:08.019Z",
   "events": [
+    {
+      "id": "2026-12-31-gulf-saudi-led-coalition-ballistic",
+      "date": "2026-12-31",
+      "theater": "gulf",
+      "defender": "Saudi-led coalition",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "tribune.com.pk",
+          "url": "https://tribune.com.pk/story/2648266/yemens-houthis-threaten-riyadh-commercial-tower-as-saudi-arabia-intercepts-missile",
+          "posted": "2026-12-30T23:01:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "destroyed a ballistic missile launched by the group"
+        }
+      ]
+    },
     {
       "id": "2026-12-30-gulf-saudi-arabia-cruise",
       "date": "2026-12-30",
@@ -761,6 +783,17 @@
           "kind": "news",
           "name": "msn.com",
           "url": "https://www.msn.com/en-nz/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jLJSd",
+          "posted": "2026-12-17T01:31:21.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia intercepts 2 ballistic missiles fired by Houthi rebels"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ca/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jLER7",
           "posted": "2026-12-17T01:31:21.000Z",
           "official": false,
           "launched": null,
