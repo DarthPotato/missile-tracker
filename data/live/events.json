@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T18:00:15.549Z",
+  "updated": "2026-12-31T00:00:19.661Z",
   "events": [
     {
       "id": "2026-12-30-gulf-saudi-arabia-cruise",
@@ -750,6 +750,17 @@
           "kind": "news",
           "name": "msn.com",
           "url": "https://www.msn.com/en-us/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jLclR",
+          "posted": "2026-12-17T01:31:21.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia intercepts 2 ballistic missiles fired by Houthi rebels"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-nz/news/other/saudi-arabia-intercepts-2-ballistic-missiles-fired-by-houthi-rebels-and-other-mideast-news/ar-AA2jLJSd",
           "posted": "2026-12-17T01:31:21.000Z",
           "official": false,
           "launched": null,
