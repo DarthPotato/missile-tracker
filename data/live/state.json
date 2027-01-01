@@ -1,15 +1,14 @@
 {
   "lastPost": {
-    "kpszsu": 109133,
+    "kpszsu": 109137,
     "OSINTdefender": 21035,
-    "Middle_East_Spectator": 38943,
-    "FotrosResistancee": 25322,
-    "tabzlive": 113870
+    "Middle_East_Spectator": 38967,
+    "FotrosResistancee": 25343,
+    "tabzlive": 113896,
+    "idfofficial": 19700,
+    "presstv": 221472
   },
   "seenNews": [
-    "https://www.stuff.co.nz/world-news/361067639/us-fighter-jet-believed-shot-down-iran-report",
-    "https://www.mediaite.com/media/news/military-investigating-whether-a-us-fighter-jet-was-shot-down-by-friendly-fire-near-the-strait-of-hormuz/",
-    "https://www.thedailystar.net/news/world/middle-east/news/kuwait-says-four-injured-after-iranian-drones-intercepted-4334001",
     "https://www.washingtonexaminer.com/policy/defense/4826724/centcom-field-tested-ai-targeting-system-iranian-drone-swarms/",
     "https://thedefensepost.com/2026/12/07/houthi-drone-riyadh-faisaliah-tower/",
     "https://gulfnews.com/uae/middle-east-war-8-things-uae-residents-need-to-know-tonight-november-4-1.500736088",
@@ -506,7 +505,10 @@
     "https://www.hindustantimes.com/world-news/irans-irgc-claims-it-shot-down-us-mq-1-predator-drone-over-qeshm-island-101794659260137.html",
     "https://www.msn.com/en-us/news/world/an-f-35-stealth-fighter-shot-down-an-iranian-drone-flying-toward-a-us-navy-aircraft-carrier/ar-AA1VAUpJ",
     "https://theprint.in/world/bahrain-says-iranian-attack-hits-industrial-facility-as-air-defences-intercept-attacks/3105465/",
-    "https://qna.org.qa/en/News-Area/News/2026-4/5/kuwait-defense-nine-ballistic-missiles-four-cruise-missiles-and-31-drones-detected-in-24-hours"
+    "https://qna.org.qa/en/News-Area/News/2026-4/5/kuwait-defense-nine-ballistic-missiles-four-cruise-missiles-and-31-drones-detected-in-24-hours",
+    "https://www.aninews.in/news/world/middle-east/kuwait-air-defences-intercept-three-missiles-15-drones-in-past-24-hours20260401224731/",
+    "https://www.rferl.org/a/blasts-reported-tehran-israel-us/33931815.html",
+    "https://www.timesnownews.com/world/us/us-news/us-and-israel-launch-new-strikes-against-iran-tehran-karaj-mashhad-hit-article-156748696"
   ],
   "retry": []
 }

@@ -1,6 +1,27 @@
 {
-  "updated": "2027-01-01T23:19:46.036Z",
+  "updated": "2027-01-01T23:58:21.053Z",
   "events": [
+    {
+      "id": "2027-01-01-red-sea-yemeni-armed-forces-drone",
+      "date": "2027-01-01",
+      "theater": "red-sea",
+      "defender": "Yemeni Armed Forces",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Press TV",
+          "url": "https://t.me/presstv/221445",
+          "posted": "2027-01-01T18:59:27+00:00",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "shoot down fifth Saudi reconnaissance drone"
+        }
+      ]
+    },
     {
       "id": "2026-12-31-gulf-saudi-arabia-ballistic",
       "date": "2026-12-31",
@@ -5495,6 +5516,50 @@
           "launched": null,
           "intercepted": 26,
           "quote": "UAE intercepts 19 ballistic missiles and 26 drones on Thursday"
+        }
+      ]
+    },
+    {
+      "id": "2026-04-01-gulf-kuwait-cruise",
+      "date": "2026-04-01",
+      "theater": "gulf",
+      "defender": "Kuwait",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "aninews.in",
+          "url": "https://www.aninews.in/news/world/middle-east/kuwait-air-defences-intercept-three-missiles-15-drones-in-past-24-hours20260401224731/",
+          "posted": "2026-04-01T10:17:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 3,
+          "countFrom": "Kuwait's Ministry of Defence",
+          "quote": "three cruise missiles and 15 hostile drones"
+        }
+      ]
+    },
+    {
+      "id": "2026-04-01-gulf-kuwait-drone",
+      "date": "2026-04-01",
+      "theater": "gulf",
+      "defender": "Kuwait",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "aninews.in",
+          "url": "https://www.aninews.in/news/world/middle-east/kuwait-air-defences-intercept-three-missiles-15-drones-in-past-24-hours20260401224731/",
+          "posted": "2026-04-01T10:17:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 15,
+          "countFrom": "Kuwait's Ministry of Defence",
+          "quote": "15 hostile drones"
         }
       ]
     },
