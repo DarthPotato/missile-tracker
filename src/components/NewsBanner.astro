@@ -1,0 +1,43 @@
+---
+// A site-wide notice for breaking events, set in data/banner.json. Turn it off with "active": false.
+import banner from "../../data/banner.json";
+import { href } from "../lib/site";
+import { formatDate } from "../lib/format";
+
+const b = banner as { active: boolean; updated: string; text: string; link?: { label: string; href: string } };
+---
+
+{b.active && (
+  <div class="news-banner" role="status">
+    <div class="wrap">
+      <strong>Breaking</strong>
+      <span>{b.text}</span>
+      {b.link && <a href={href(b.link.href)}>{b.link.label}</a>}
+      <span class="small">Updated {formatDate(b.updated.slice(0, 10))}</span>
+    </div>
+  </div>
+)}
+
+<style>
+  .news-banner {
+    background: color-mix(in srgb, var(--critical) 12%, var(--page));
+    border-bottom: 1px solid color-mix(in srgb, var(--critical) 40%, transparent);
+    font-size: 0.9rem;
+  }
+  .news-banner .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    padding-block: 0.55rem;
+  }
+  .news-banner strong {
+    color: var(--critical);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+  }
+  .news-banner .small {
+    color: var(--ink-3);
+  }
+</style>
