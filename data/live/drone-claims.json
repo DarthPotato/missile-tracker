@@ -2,13 +2,13 @@
   "updated": "2027-01-01T23:10:50.837Z",
   "claims": [
     {
-      "id": "mq9-2026-12-24",
+      "id": "mq9-tally-61",
       "date": "2026-12-24",
       "aircraft": "mq9",
       "claimant": "IRGC",
       "place": "Persian Gulf",
       "count": 1,
-      "tally": null,
+      "tally": 61,
       "video": true,
       "usConfirmed": false,
       "sources": [
@@ -25,13 +25,6 @@
           "url": "https://www.msn.com/en-in/news/other/on-cam-4th-us-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/vi-AA2kh8tr",
           "posted": "2026-12-24T13:16:01.000Z",
           "quote": "shot down another American MQ-9 Reaper drone over southern Iran"
-        },
-        {
-          "kind": "news",
-          "name": "timesofislamabad.com",
-          "url": "https://timesofislamabad.com/25-12-2026/iran-aerospace-forces-reportedly-down-us-mq-9-drone-near-port-city-jask/",
-          "posted": "2026-12-24T16:00:00.000Z",
-          "quote": "The IRGC aerospace forces said they shot down a US MQ-9 Reaper drone near the Iranian port city of Jask on Dec 24, 2026."
         },
         {
           "kind": "news",
@@ -342,6 +335,13 @@
           "url": "https://t.me/tabzlive/112899",
           "posted": "2026-12-13T09:19:54+00:00",
           "quote": "the U.S. military lost another MQ-9 reconnaissance and combat drone overnight"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25012",
+          "posted": "2026-12-13T09:29:27+00:00",
+          "quote": "another MQ-9 drone was also shot down last night, marking the 60th MQ-9 drone kill"
         }
       ]
     },
@@ -430,22 +430,15 @@
     },
     {
       "id": "mq9-tally-60",
-      "date": "2026-12-12",
+      "date": "2026-12-23",
       "aircraft": "mq9",
-      "claimant": "Iran",
+      "claimant": "IRGC",
       "place": "Jask",
       "count": 1,
       "tally": 60,
       "video": false,
       "usConfirmed": false,
       "sources": [
-        {
-          "kind": "telegram",
-          "name": "Fotros Resistance",
-          "url": "https://t.me/FotrosResistancee/25012",
-          "posted": "2026-12-13T09:29:27+00:00",
-          "quote": "another MQ-9 drone was also shot down last night, marking the 60th MQ-9 drone kill"
-        },
         {
           "kind": "news",
           "name": "en.royanews.tv",
@@ -473,6 +466,13 @@
           "url": "https://timesofindia.indiatimes.com/videos/international/iran-claims-60th-mq-9-drone-shot-down-in-stunning-new-strike/videoshow/137026707.cms",
           "posted": "2026-12-24T22:30:00.000Z",
           "quote": "announcing that its air defence forces shot down the 60th American MQ-9 Reaper drone near the strategic coastal city of Jask"
+        },
+        {
+          "kind": "news",
+          "name": "timesofislamabad.com",
+          "url": "https://timesofislamabad.com/25-12-2026/iran-aerospace-forces-reportedly-down-us-mq-9-drone-near-port-city-jask/",
+          "posted": "2026-12-24T16:00:00.000Z",
+          "quote": "The IRGC aerospace forces said they shot down a US MQ-9 Reaper drone near the Iranian port city of Jask on Dec 24, 2026."
         }
       ]
     },

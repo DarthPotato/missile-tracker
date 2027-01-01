@@ -94,6 +94,17 @@ describe("claimed total", () => {
   it("never lets a stated count take the total down", () => {
     expect(claimedTotal(base, [claim({ tally: 50 })], "mq9")!.value).toBe(56);
   });
+  it("follows the claimant's own count over claims logged without a number", () => {
+    const after = [
+      claim({ date: "2026-12-12", tally: 59 }),
+      claim({ date: "2026-12-13" }),
+      claim({ date: "2026-12-17", count: 5 }),
+      claim({ date: "2026-12-23", tally: 60 }),
+      claim({ date: "2026-12-24", tally: 61 }),
+    ];
+    expect(claimedTotal(base, after.slice(0, 3), "mq9")!.value).toBe(65);
+    expect(claimedTotal(base, after, "mq9")).toEqual({ value: 61, asOf: "2026-12-24" });
+  });
 });
 
 describe("fleet estimate", () => {
@@ -433,5 +444,28 @@ describe("claimedRange", () => {
     expect(singleSource(lone)).toBe(true);
     expect(singleSource(counted)).toBe(false);
     expect(claimedRange(undefined, [counted, two, lone], "mq9")).toEqual({ low: 60, value: 65, asOf: "2026-12-17" });
+  });
+});
+
+describe("one jet, one name", () => {
+  it("treats an F-18 and an F/A-18 as the same jet", () => {
+    expect(jetModel("F-18")).toBe("f/a-18");
+    const a = claim({ aircraft: "jet", model: "F/A-18", date: "2026-03-25" });
+    const b = claim({
+      aircraft: "jet",
+      model: "F-18",
+      date: "2026-03-25",
+      sources: [{ ...a.sources[0], url: "https://x.com/f18" }],
+    });
+    expect(mergeClaims([a], [b])).toHaveLength(1);
+  });
+  it("keeps the same running count apart when the reports are days apart", () => {
+    const relay = claim({ date: "2026-12-12", tally: 60 });
+    const guards = claim({
+      date: "2026-12-23",
+      tally: 60,
+      sources: [{ ...relay.sources[0], url: "https://x.com/60" }],
+    });
+    expect(mergeClaims([relay], [guards])).toHaveLength(2);
   });
 });
