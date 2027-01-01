@@ -60,7 +60,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          MIN_GAP_MINUTES: 330
+          # Set the repository variable LIVE_FEED_GAP_MINUTES (say 55) to run about hourly while fighting is heavy.
+          MIN_GAP_MINUTES: ${{ vars.LIVE_FEED_GAP_MINUTES || 330 }}
         run: |
           if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           updated=$(gh api "repos/${{ github.repository }}/contents/data/live/events.json?ref=main" \
