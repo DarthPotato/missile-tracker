@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T11:49:54.171Z",
+  "updated": "2027-01-01T20:28:39.543Z",
   "events": [
     {
       "id": "2026-12-31-gulf-saudi-arabia-ballistic",
@@ -115,6 +115,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition",
           "quote": "intercepted and destroyed a cruise missile"
+        },
+        {
+          "kind": "news",
+          "name": "thedailystar.net",
+          "url": "https://www.thedailystar.net/news/world/middle-east/news/saudi-led-coalition-downs-missile-drones-4375481",
+          "posted": "2027-01-01T04:22:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a cruise missile and two drones"
         }
       ]
     },
@@ -168,6 +179,17 @@
           "intercepted": 1,
           "countFrom": "Saudi-led coalition spokesperson",
           "quote": "air defenses intercepted and destroyed a drone launched by the terrorist Houthi"
+        },
+        {
+          "kind": "news",
+          "name": "thedailystar.net",
+          "url": "https://www.thedailystar.net/news/world/middle-east/news/saudi-led-coalition-downs-missile-drones-4375481",
+          "posted": "2027-01-01T04:22:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a cruise missile and two drones"
         }
       ]
     },
