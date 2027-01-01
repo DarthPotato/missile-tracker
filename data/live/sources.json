@@ -32,6 +32,18 @@
       "official": false,
       "dronesOnly": true,
       "note": "Busy conflict-news channel that relays Iranian and Houthi shoot-down claims. Read for U.S. drone and jet shoot-down claims only, never for intercepts."
+    },
+    {
+      "handle": "idfofficial",
+      "name": "Israel Defense Forces",
+      "official": true,
+      "note": "The IDF's own English channel: intercept and strike announcements. Official for Israel's own figures."
+    },
+    {
+      "handle": "presstv",
+      "name": "Press TV",
+      "official": false,
+      "note": "Iranian state broadcaster's English channel. Carries IRGC and army statements, including claims of intercepts and of U.S. aircraft shot down. One-sided; not official for anyone's intercepts."
     }
   ],
   "newsQueries": [
