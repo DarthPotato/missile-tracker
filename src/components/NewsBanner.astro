@@ -3,8 +3,20 @@
 import banner from "../../data/banner.json";
 import { href } from "../lib/site";
 import { formatDate } from "../lib/format";
+import { getDroneClaims, getLive } from "../lib/data";
+import { latestHeadline } from "../lib/headline";
 
-const b = banner as { active: boolean; updated: string; text: string; link?: { label: string; href: string } };
+const b = banner as {
+  active: boolean;
+  updated: string;
+  text: string;
+  link?: { label: string; href: string };
+  /** Show the newest item the live feed logged under the notice. */
+  liveHeadline?: boolean;
+};
+const live = getLive();
+const latest =
+  b.active && b.liveHeadline ? latestHeadline(live.events, getDroneClaims().claims, live.updated) : undefined;
 ---
 
 {b.active && (
@@ -15,10 +27,34 @@ const b = banner as { active: boolean; updated: string; text: string; link?: { l
       {b.link && <a href={href(b.link.href)}>{b.link.label}</a>}
       <span class="small">Updated {formatDate(b.updated.slice(0, 10))}</span>
     </div>
+    {latest && (
+      <div class="wrap latest">
+        <strong>Latest logged</strong>
+        <a href={href("/live/")}>{latest.text}</a>
+        <span class="small">
+          <time datetime={latest.at} data-ago>
+            {new Date(latest.at).toISOString().slice(0, 16).replace("T", " ")} UTC
+          </time>{" "}
+          · unverified
+        </span>
+      </div>
+    )}
   </div>
 )}
 
+<script>
+  // "20 minutes ago" from the post's time; the UTC time stays if this doesn't run.
+  for (const t of document.querySelectorAll<HTMLTimeElement>("time[data-ago]")) {
+    const mins = Math.round((Date.now() - Date.parse(t.dateTime)) / 60_000);
+    if (!Number.isFinite(mins) || mins < 0 || mins >= 2880) continue;
+    t.textContent = mins < 60 ? `${mins} minute${mins === 1 ? "" : "s"} ago` : `${Math.round(mins / 60)} hours ago`;
+  }
+</script>
+
 <style>
+  .news-banner .latest {
+    padding-top: 0;
+  }
   .news-banner {
     background: color-mix(in srgb, var(--critical) 12%, var(--page));
     border-bottom: 1px solid color-mix(in srgb, var(--critical) 40%, transparent);

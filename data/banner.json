@@ -2,5 +2,9 @@
   "active": true,
   "updated": "2027-01-01T23:00:00Z",
   "text": "New U.S. and Israeli strikes on Iran were reported on January 1, 2027. Axios cites U.S. and Israeli officials. Figures here update every few hours and can lag events.",
-  "link": { "label": "See the live log", "href": "/live/" }
+  "link": {
+    "label": "See the live log",
+    "href": "/live/"
+  },
+  "liveHeadline": true
 }
