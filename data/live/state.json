@@ -1,28 +1,12 @@
 {
   "lastPost": {
     "kpszsu": 109109,
-    "OSINTdefender": 21033,
-    "Middle_East_Spectator": 38895,
-    "FotrosResistancee": 25280,
-    "tabzlive": 113786
+    "OSINTdefender": 21034,
+    "Middle_East_Spectator": 38900,
+    "FotrosResistancee": 25291,
+    "tabzlive": 113811
   },
   "seenNews": [
-    "https://thedefensepost.com/2026/12/08/saudi-coalition-downed-houthi-missile/",
-    "https://www.msn.com/en-ca/news/world/iran-claims-it-shot-down-a-us-mq-9-drone-over-bushehr/ar-AA25n6HC",
-    "https://www.timesnownews.com/world/middle-east/iran-says-it-downed-us-mq-1-predator-drone-over-hormuz-destroyed-us-radar-in-bahrain-article-156505086",
-    "https://news.meaww.com/fact-check-did-iran-shoot-down-a-us-f-16-near-the-strait-of-hormuz",
-    "https://www.outlookindia.com/international/bahrain-iran-hostile-attacks-air-defence-intercepts-drones-us-radar-installation-al-rifaa-base-iran-revolutionary-guard-corps-us-fifth-fleet-strait-of-hormuz-gulf-conflict-us-iran-tensions",
-    "https://iranwire.com/en/news/160405-iran-claims-drone-strike-on-us-assets-at-kuwaits-ali-al-salem-base-as-bahrain-intercepts-aerial-attacks/",
-    "https://www.msn.com/en-us/news/other/centcom-field-tested-ai-targeting-system-to-deal-with-iranian-drone-swarms/ar-AA2j8ZTq",
-    "https://www.timesnownews.com/world/jets-shoot-down-drone-approaching-uks-biggest-warship-in-red-sea-amid-houthi-saudi-conflict-article-156631350",
-    "https://www.msn.com/en-gb/news/other/raf-jets-down-red-sea-drone-near-hms-prince-of-wales-mod-says-carrier-was-not-the-target/ar-AA2j6zMZ",
-    "https://saudigazette.com.sa/article/660265/saudi-arabia/saudi-arabia-intercepts-cruise-missile-799-drones-95-missiles-detected-since-march-3",
-    "https://www.theyeshivaworld.com/news/israel-news/2619732/medina-targeted-saudi-led-coalition-says-it-intercepted-houthi-ballistic-missile.html",
-    "https://www.trtworld.com/article/4a5fb0e9ed7f",
-    "https://www.hindustantimes.com/world-news/irans-irgc-claims-it-shot-down-us-mq-1-predator-drone-over-qeshm-island-101794659260137.html",
-    "https://turnto10.com/news/nation-world/us-strikes-second-iranian-sea-drone-trying-to-lay-mines-in-strait-of-hormuz-centcom-attack-iran-war-conflict-united-states-military-gas-oil-fuel-gasoline-pete-hegseth-pentagon-president-donald-trump-us-central-command",
-    "https://www.msn.com/en-ie/news/other/british-typhoon-intercepted-a-drone-in-the-red-sea-during-a-carrier-deployment/ar-AA2jb1OZ",
-    "https://www.spa.gov.sa/en/N2531650",
     "https://www.msn.com/en-us/technology/artificial-intelligence/centcom-field-tested-ai-targeting-system-to-deal-with-iranian-drone-swarms/ar-AA2j8ZTq",
     "https://www.indiatoday.in/world/story/iran-drone-attack-on-bahrain-targeting-us-radar-intercepted-without-damage-3040837-2026-11-17",
     "https://www.foxnews.com/world/us-carries-out-self-defense-strike-irgc-missile-launch-site-qeshm-island",
@@ -506,7 +490,23 @@
     "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-says-it-intercepted-houthi-cruise-missile-two-drones",
     "https://english.aawsat.com/gulf/5358705-saudi-defenses-down-houthi-ballistic-missile-fired-riyadh",
     "https://www.cleveland.com/news/2026/12/a-us-fighter-jet-was-just-shot-down-near-iran-you-wont-believe-who-pulled-the-trigger.html",
-    "https://www.msn.com/en-us/news/other/us-strikes-on-cuba-s-drones-are-worse-than-first-thought/vi-AA2kHQdR"
+    "https://www.msn.com/en-us/news/other/us-strikes-on-cuba-s-drones-are-worse-than-first-thought/vi-AA2kHQdR",
+    "https://www.thedailystar.net/news/world/us-israel-war-iran/news/gulf-states-say-responding-missile-drone-attacks-4132816",
+    "https://www.msn.com/en-my/news/other/kuwaiti-authorities-report-drone-interceptions-early-on-monday-amid-suspicions-of-renewed-iranian-attacks/ar-AA2jubkI",
+    "https://www.tribuneindia.com/news/world/kuwait-says-it-intercepted-iranian-drones-targeting-vital-facility-falling-shrapnel-injures-4/",
+    "https://www.msn.com/en-in/news/other/saudi-led-coalition-says-houthi-missile-drones-intercepted/ar-AA2kHV07",
+    "https://www.msn.com/en-ae/news/other/coalition-destroys-houthi-drone-cruise-missile-fired-at-riyadh-booby-trapped-boat-in-red-sea/ar-AA2kIsf6",
+    "https://www.samaa.tv/2087363193-saudi-arabia-intercepts-cruise-missile-two-drones-explosive-boat",
+    "https://www.albawaba.com/news/saudi-air-campaign-hits-sana%E2%80%99-and-1644431",
+    "https://www.msn.com/en-ae/news/other/saudi-air-defenses-intercept-houthi-cruise-missile-and-drones-launched-toward-riyadh-and-western-regions/ar-AA2kHGv3",
+    "https://www.arabnews.com/middle-east/the-houthis-are-not-the-only-ones-now-using-drones-in-yemen-3018476",
+    "https://qna.org.qa/en/news/news-details?id=uae-air-defenses-intercept-six-ballistic-missiles-21-drones&date=16/03/2026",
+    "https://qna.org.qa/en/News-Area/News/2026-3/12/uae-air-defense-systems-intercept-6-ballistic-missiles-7-cruise-missiles-and-39-drones",
+    "https://www.khaberni.com/news/792497-with-5000-missiles-and-drones-iran-continues-its-attacks-against-the-gulf-states",
+    "https://interestingengineering.com/military/iron-dome-intercepts-rockets-missiles",
+    "https://fakti.bg/en/world/1116434-kim-jong-un-links-cubas-defense-to-north-koreas-new-air-defense-system",
+    "https://www.businessinsider.com/israel-f-35-shot-down-iranian-jet-first-for-fighter-2026-3",
+    "https://www.msn.com/en-us/news/other/us-strikes-on-cubas-drones-are-worse-than-first-thought/vi-AA2kHQdR"
   ],
   "retry": []
 }

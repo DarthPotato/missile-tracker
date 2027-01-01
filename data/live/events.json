@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T22:11:56.759Z",
+  "updated": "2027-01-01T11:49:54.171Z",
   "events": [
     {
       "id": "2026-12-31-gulf-saudi-arabia-ballistic",
@@ -40,6 +40,17 @@
           "launched": null,
           "intercepted": 1,
           "quote": "intercepted and destroyed on Thursday a cruise missile"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/saudi-air-defenses-intercept-houthi-cruise-missile-and-drones-launched-toward-riyadh-and-western-regions/ar-AA2kHGv3",
+          "posted": "2026-12-31T14:01:06.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "coalition spokesperson",
+          "quote": "intercepted and destroyed on Thursday a cruise missile launched by the terrorist Houthi militia"
         }
       ]
     },
@@ -93,6 +104,17 @@
           "launched": null,
           "intercepted": 1,
           "quote": "intercepted and destroyed a cruise missile, two drones"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/saudi-led-coalition-says-houthi-missile-drones-intercepted/ar-AA2kHV07",
+          "posted": "2026-12-31T18:54:31.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a cruise missile"
         }
       ]
     },
@@ -124,6 +146,28 @@
           "launched": null,
           "intercepted": 2,
           "quote": "intercepted and destroyed a cruise missile, two drones"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/saudi-led-coalition-says-houthi-missile-drones-intercepted/ar-AA2kHV07",
+          "posted": "2026-12-31T18:54:31.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi-led coalition",
+          "quote": "intercepted and destroyed a cruise missile, two drones"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/coalition-destroys-houthi-drone-cruise-missile-fired-at-riyadh-booby-trapped-boat-in-red-sea/ar-AA2kIsf6",
+          "posted": "2026-12-31T22:02:22.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi-led coalition spokesperson",
+          "quote": "air defenses intercepted and destroyed a drone launched by the terrorist Houthi"
         }
       ]
     },
@@ -146,6 +190,16 @@
           "intercepted": 2,
           "countFrom": "Saudi-led coalition",
           "quote": "Saudi air defenses intercept two Houthi drones and two cruise missiles"
+        },
+        {
+          "kind": "news",
+          "name": "samaa.tv",
+          "url": "https://www.samaa.tv/2087363193-saudi-arabia-intercepts-cruise-missile-two-drones-explosive-boat",
+          "posted": "2026-12-30T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "quote": "Saudi forces intercept a Houthi cruise missile"
         }
       ]
     },
@@ -168,6 +222,16 @@
           "intercepted": 2,
           "countFrom": "Saudi-led coalition",
           "quote": "Saudi air defenses intercept two Houthi drones and two cruise missiles"
+        },
+        {
+          "kind": "news",
+          "name": "samaa.tv",
+          "url": "https://www.samaa.tv/2087363193-saudi-arabia-intercepts-cruise-missile-two-drones-explosive-boat",
+          "posted": "2026-12-30T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "quote": "Saudi forces intercept a Houthi cruise missile, two drones"
         }
       ]
     },
@@ -5927,6 +5991,50 @@
       ]
     },
     {
+      "id": "2026-03-16-gulf-uae-ballistic",
+      "date": "2026-03-16",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/news/news-details?id=uae-air-defenses-intercept-six-ballistic-missiles-21-drones&date=16/03/2026",
+          "posted": "2026-03-16T08:50:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 6,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "its air defenses intercepted six ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-16-gulf-uae-drone",
+      "date": "2026-03-16",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/news/news-details?id=uae-air-defenses-intercept-six-ballistic-missiles-21-drones&date=16/03/2026",
+          "posted": "2026-03-16T08:50:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 21,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "intercepted six ballistic missiles and 21 drones"
+        }
+      ]
+    },
+    {
       "id": "2026-03-15-gulf-gulf-states-unspecified-ballistic",
       "date": "2026-03-15",
       "theater": "gulf",
@@ -6188,6 +6296,72 @@
           "intercepted": 26,
           "countFrom": "UAE Ministry of Defense",
           "quote": "its air defenses intercepted 10 ballistic missiles and 26 drones launched from Iran"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-11-gulf-uae-ballistic",
+      "date": "2026-03-11",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/12/uae-air-defense-systems-intercept-6-ballistic-missiles-7-cruise-missiles-and-39-drones",
+          "posted": "2026-03-11T19:13:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 6,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "intercepted six ballistic missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-11-gulf-uae-cruise",
+      "date": "2026-03-11",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "cruise",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/12/uae-air-defense-systems-intercept-6-ballistic-missiles-7-cruise-missiles-and-39-drones",
+          "posted": "2026-03-11T19:13:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "seven cruise missiles"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-11-gulf-uae-drone",
+      "date": "2026-03-11",
+      "theater": "gulf",
+      "defender": "UAE",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/12/uae-air-defense-systems-intercept-6-ballistic-missiles-7-cruise-missiles-and-39-drones",
+          "posted": "2026-03-11T19:13:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 39,
+          "countFrom": "UAE Ministry of Defense",
+          "quote": "39 drones"
         }
       ]
     },
@@ -6884,6 +7058,27 @@
           "intercepted": 95,
           "countFrom": "Saudi Ministry of Defense",
           "quote": "Saudi Arabia intercepts 799 drones, 95 missiles since March 3"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-22-gulf-gulf-states-mixed",
+      "asOf": "2026-03-22",
+      "theater": "gulf",
+      "defender": "Gulf states",
+      "threat": "mixed",
+      "since": "Tehran decided to attack",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "khaberni.com",
+          "url": "https://www.khaberni.com/news/792497-with-5000-missiles-and-drones-iran-continues-its-attacks-against-the-gulf-states",
+          "posted": "2026-03-22T17:00:00.000Z",
+          "official": false,
+          "launched": 5000,
+          "intercepted": null,
+          "countFrom": "Al Arabiya Network statistics",
+          "quote": "Iran targeted capitals and various locations across the Gulf states with 5000 missiles and Iranian drones"
         }
       ]
     },
