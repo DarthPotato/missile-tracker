@@ -214,7 +214,20 @@ describe("validateUsage", () => {
     const plain = { ...item, text: "US dropped 500 bombs on Iran" };
     expect(validateUsage({ ...bomb, count: 500, quote: plain.text }, [plain])).toMatch(/big bombs/);
     const headline = { ...item, text: "U.S. drops 'mother of all bombs' on Iranian island" };
-    expect(validateUsage({ ...bomb, quote: headline.text }, [headline])).toMatch(/count/);
+    // One isn't in the words, so the drop is logged with no number.
+    expect(validateUsage({ ...bomb, quote: headline.text }, [headline])).toMatchObject({
+      sources: [{ count: null, qualifier: "unstated" }],
+    });
+    // As Tabz wrote it, which the first re-read threw out.
+    const slash = {
+      ...item,
+      text: "A U.S. Air Force C-130 transport aircraft dropped a GBU/43 MOAB, the USAF's most powerful",
+    };
+    expect(validateUsage({ ...bomb, quote: slash.text }, [slash])).toMatchObject({
+      label: "MOAB (GBU-43)",
+      sources: [{ count: 1 }],
+    });
+    expect(validateUsage({ ...bomb, count: 43, quote: slash.text }, [slash])).toMatch(/count/);
     expect(validateUsage({ ...bomb, count: null, quote: headline.text }, [headline])).toMatchObject({
       sources: [{ count: null, qualifier: "unstated" }],
     });
