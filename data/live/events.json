@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T12:18:12.863Z",
+  "updated": "2027-01-02T13:18:30.936Z",
   "events": [
     {
       "id": "2027-01-02-gulf-iran-drone",
@@ -32,6 +32,17 @@
       "systems": [],
       "usInvolved": false,
       "sources": [
+        {
+          "kind": "news",
+          "name": "saudigazette.com.sa",
+          "url": "https://saudigazette.com.sa/article/667401/saudi-arabia/12-killed-13-injured-by-debris-from-intercepted-iranian-missiles-in-riyadh",
+          "posted": "2027-01-01T17:20:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Civil Defense",
+          "quote": "debris from two intercepted Iranian ballistic missiles"
+        },
         {
           "kind": "news",
           "name": "saudigazette.com.sa",
@@ -225,6 +236,71 @@
           "intercepted": 5,
           "countFrom": "Saudi Arabia defence ministry",
           "quote": "intercepted and destroyed five"
+        },
+        {
+          "kind": "news",
+          "name": "sabq.org",
+          "url": "https://sabq.org/en/article/civil-defense-12-dead-13-injured-as-debris-from-intercepted-iranian-ballistic",
+          "posted": "2027-01-01T18:04:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Civil Defense",
+          "quote": "debris from two intercepted ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "wam.ae",
+          "url": "https://www.wam.ae/en/article/cekb18l-saudi-civil-defence-debris-from-intercepted",
+          "posted": "2027-01-02T04:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Civil Defence",
+          "quote": "interception of two ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/saudi-arabia-9-ballistic-missiles-launched-from-iran-toward-riyadh-al-kharj-intercepted-and-destroyed/ar-AA2kNzcw",
+          "posted": "2027-01-02T03:02:20.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Ministry of Defense",
+          "quote": "air defenses intercepted and destroyed two ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "english.aawsat.com",
+          "url": "https://english.aawsat.com/gulf/5359381-saudi-arabia-9-ballistic-missiles-launched-iran-toward-riyadh-al-kharj-intercepted-and",
+          "posted": "2027-01-01T21:45:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Ministry of Defense",
+          "quote": "air defenses intercepted and destroyed two ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "thedefensepost.com",
+          "url": "https://thedefensepost.com/2027/01/02/gulf-states-jordan-report-incoming-missiles-as-iran-retaliates/",
+          "posted": "2027-01-02T04:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "quote": "Saudi Arabia intercepted five Iranian ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/asia/pakistan/saudi-arabia-intercepts-seven-missiles-launched-from-iranpublished-on-january-2-2027-419-pm/ar-AA2kNjBO",
+          "posted": "2027-01-01T18:19:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia says its air defence systems intercepted seven Iranian missiles"
         }
       ]
     },

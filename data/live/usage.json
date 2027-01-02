@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T12:18:12.862Z",
+  "updated": "2027-01-02T13:18:30.935Z",
   "entries": [
     {
       "id": "2027-01-02-bomb-moab-gbu-43-united-states-day",
@@ -127,6 +127,33 @@
           "count": null,
           "qualifier": "unstated",
           "quote": "destroyers launching Tomahawk Land Attack Missiles"
+        },
+        {
+          "kind": "news",
+          "name": "indiatoday.in",
+          "url": "https://www.indiatoday.in/world/video/us-and-iran-military-tensions-escalate-with-operation-epic-fury-missile-strike-ytvd-3073956-2027-01-02",
+          "posted": "2027-01-02T04:06:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "launch operation epic fury with tomahawk missile strikes"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/us-strikes-iran-us-navy-releases-video-of-tomahawk-missile-launches-during-iran-strikes/vi-AA2kNsUw",
+          "posted": "2027-01-02T01:04:17.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "destroyers launching Tomahawk land-attack cruise missiles"
+        },
+        {
+          "kind": "news",
+          "name": "thedefensepost.com",
+          "url": "https://thedefensepost.com/2027/01/02/two-us-carrier-groups-launch-jets-tomahawks-in-renewed-iran-campaign/",
+          "posted": "2027-01-02T04:06:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "launched fighter jets and Tomahawk missiles"
         }
       ]
     },
