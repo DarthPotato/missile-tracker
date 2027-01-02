@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import LiveChart from "../components/LiveChart.astro";
 import LiveEventCard from "../components/LiveEventCard.astro";
+import RoundEstimate from "../components/RoundEstimate.astro";
 import { getLive } from "../lib/data";
 import {
   IRAN_THEATERS,
@@ -73,6 +74,8 @@ const range = (c?: CountRange) =>
       <a href={href("/losses/")}>aircraft losses page</a>
     </p>
   </header>
+
+  <RoundEstimate />
 
   {groups.map((g) => {
     const e30 = filterEvents(g.events, since30);

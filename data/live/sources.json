@@ -73,5 +73,12 @@
     "\"ballistic missiles\" (detected OR launched) \"Ministry of Defence\" sourcelang:english",
     "\"missiles\" \"launched from Iran\" (Israel OR IDF) intercepted sourcelang:english",
     "\"ballistic missiles\" intercepted (Qatar OR Bahrain OR Kuwait OR Saudi) Iran sourcelang:english"
+  ],
+  "usageQueries": [
+    "Tomahawk missiles fired Iran",
+    "US fired cruise missiles Iran",
+    "interceptors fired Iranian missiles",
+    "THAAD interceptors fired",
+    "SM-3 interceptors fired Iran"
   ]
 }
