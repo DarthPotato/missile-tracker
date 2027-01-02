@@ -144,9 +144,20 @@ const max = (a: CountRange, b: CountRange): CountRange => ({
   high: Math.max(a.high, b.high),
 });
 
-/** Whether an item belongs to the round that began at `from`: about a day since, posted since. */
+/**
+ * Whether an item belongs to the round that began at `from`. Anything dated a later day does.
+ * On the first day itself, only what was posted since: that day also holds older attacks.
+ */
 const inRound = (date: string, sources: { posted: string }[], from: string) =>
-  date >= from.slice(0, 10) && sources.some((s) => Date.parse(s.posted) >= Date.parse(from));
+  date > from.slice(0, 10) ||
+  (date === from.slice(0, 10) && sources.some((s) => Date.parse(s.posted) >= Date.parse(from)));
+
+/** Iran and its allies shooting down the other side's drones: real intercepts, but not of Iran's fire. */
+const IRAN_SIDE = /^(iran|houthis?|yemen(i armed forces)?|hezbollah)$/i;
+
+/** An intercept of what Iran and its allies fired. Jordan sits outside the three theaters but is under the same fire. */
+const ofIransFire = (e: LiveEvent) =>
+  (IRAN_THEATERS.includes(e.theater) || e.defender === "Jordan") && !IRAN_SIDE.test(e.defender);
 
 /**
  * Munitions reported fired since `from` (ISO), one line per weapon and side.
@@ -193,7 +204,7 @@ export interface RoundIntercepts {
 
 /** What the intercept log says about the round: fired at, shot down, and missiles among them. */
 export function roundIntercepts(events: LiveEvent[], from: string): RoundIntercepts {
-  const inIt = events.filter((e) => IRAN_THEATERS.includes(e.theater) && inRound(e.date, e.sources, from));
+  const inIt = events.filter((e) => ofIransFire(e) && inRound(e.date, e.sources, from));
   const sum = (list: LiveEvent[], field: "launched" | "intercepted") =>
     list.reduce((acc, e) => add(acc, eventCount(e, field) ?? { low: 0, high: 0 }), { low: 0, high: 0 });
   return {
