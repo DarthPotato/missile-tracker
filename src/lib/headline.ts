@@ -33,19 +33,25 @@ function claimText(c: DroneClaim): string {
   return `${c.claimant} claims ${c.count > 1 ? `${c.count} U.S. ${type}s` : `a U.S. ${type}`} shot down${c.place ? ` near ${c.place}` : ""}`;
 }
 
-/** The newest intercept in the Gulf, Israel or the Red Sea, or U.S. aircraft claim, logged within 72 hours of `updated`. */
+/**
+ * The newest intercept in the Gulf, Israel or the Red Sea, or U.S. aircraft claim, logged within
+ * 72 hours of `updated`. With `from` (ISO), only items about attacks on or after that day, posted
+ * from that moment on: a banner about one round of fighting shouldn't lead with an older one.
+ */
 export function latestHeadline(
   events: LiveEvent[],
   claims: DroneClaim[],
   updated: string | null,
+  from?: string,
 ): Headline | undefined {
   if (!updated) return undefined;
-  const since = Date.parse(updated) - FRESH_MS;
+  const since = Math.max(Date.parse(updated) - FRESH_MS, from ? Date.parse(from) : -Infinity);
+  const day = from?.slice(0, 10) ?? "";
   const items = [
     ...events
-      .filter((e) => IRAN_THEATERS.includes(e.theater))
+      .filter((e) => IRAN_THEATERS.includes(e.theater) && e.date >= day)
       .map((e) => ({ at: newest(e.sources), text: eventText(e) })),
-    ...claims.map((c) => ({ at: newest(c.sources), text: claimText(c) })),
+    ...claims.filter((c) => c.date >= day).map((c) => ({ at: newest(c.sources), text: claimText(c) })),
   ].filter((i): i is Headline => !!i.text && Date.parse(i.at) >= since);
   return items.sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
 }
