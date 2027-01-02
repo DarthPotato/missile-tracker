@@ -14,6 +14,7 @@ import { describeClaim, METRIC_LABEL } from "../../lib/describe";
 import { fmt, formatDate, formatMonth, formatPct, formatRange } from "../../lib/format";
 import { stockStatus } from "../../lib/status";
 import { href } from "../../lib/site";
+import { stockAnswer, stockQuestion } from "../../lib/seo";
 import type { Munition } from "../../lib/schema";
 
 export function getStaticPaths() {
@@ -62,9 +63,10 @@ const others = ds.munitions.filter((x) => x.id !== m.id);
 ---
 
 <Base
-  title={`${m.name} stockpile`}
-  description={`How many ${m.name} missiles the U.S. has left, with sources, and how long the rebuild takes.`}
+  title={stockQuestion(m)}
+  description={`${stockAnswer(m, h)} Every estimate, with its source.`}
   ogImage={`/og/${m.id}.png`}
+  crumbs={[{ name: `${m.name} stockpile`, path: `/missiles/${m.id}/` }]}
 >
   <p class="crumb">
     <a href={href("/#board")}>← All missiles</a>
@@ -75,7 +77,7 @@ const others = ds.munitions.filter((x) => x.id !== m.id);
       <div class="label">
         {m.role === "strike" ? "Long-range strike" : "Air & missile defense"} · {m.operator}
       </div>
-      <h1>{m.name}</h1>
+      <h1>{m.name} missile stockpile</h1>
       <p class="full muted">{m.fullName}</p>
       <p class="blurb">{m.blurb}</p>
       <p class="facts small muted">
@@ -155,12 +157,12 @@ const others = ds.munitions.filter((x) => x.id !== m.id);
   <section>
     <div class="section-head">
       <span class="label">01</span>
-      <h2>Where the estimates land</h2>
+      <h2>How many {m.name} missiles are left?</h2>
     </div>
     <p class="muted intro">
-      Every stock-left figure a source gives for the {m.name}, on one timeline. Sources disagree, and the gap between
-      them is part of the story. Converted figures (dashed) turn a reported share used into a count using a prewar total
-      the source didn't give, so treat them as rougher than the rest.
+      {stockAnswer(m, h)} Below is every stock-left figure a source gives for the {m.name}, on one timeline. Sources
+      disagree, and the gap between them is part of the story. Converted figures (dashed) turn a reported share used
+      into a count using a prewar total the source didn't give, so treat them as rougher than the rest.
     </p>
     <EstimateSpread munition={m} headline={h} />
   </section>

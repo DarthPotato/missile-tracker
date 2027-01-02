@@ -31,12 +31,14 @@ const usedHigh = Math.round(used.high);
 const fbasis = fh.basis.at(-1)!;
 const lastUpdate = ds.reports[0].source.published;
 const live = getLive();
+const thaad = rows.find((r) => r.m.id === "thaad")!;
+const description = `An estimated ${formatRange(fh.remaining, fh.qualifier)} ${fm.name} and ${formatRange(thaad.h.remaining, thaad.h.qualifier)} THAAD interceptors were left in the U.S. stockpile as of ${formatDate(fh.asOf)}.`;
 const live30 = totals(filterEvents(live.events, daysAgo(BUILD_DATE, 29), IRAN_THEATERS));
 const liveRange = (c: { low: number; high: number }) =>
   Math.round(c.low) === Math.round(c.high) ? fmt(c.low) : `${fmt(c.low)}–${fmt(c.high)}`;
 ---
 
-<Base>
+<Base description={description}>
   <section class="hero">
     <div class="status label">
       <span class="pulse" aria-hidden="true"></span> Tracking · last source {formatDate(lastUpdate)}
