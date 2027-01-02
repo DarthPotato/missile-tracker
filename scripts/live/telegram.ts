@@ -12,6 +12,8 @@ export interface Post {
   text: string;
   /** A video is attached to the post. */
   video: boolean;
+  /** It answers another post; `text` is still only its own words. */
+  reply: boolean;
 }
 
 const UA = "Mozilla/5.0 (compatible; missile-tracker/0.1; +https://github.com/DarthPotato/missile-tracker) live-feed";
@@ -27,6 +29,7 @@ function scanChannelPage(html: string, handle: string): Post[] {
     if (!time) continue;
     // A reply shows a snippet of the post it answers first, in the same kind of box. That text
     // belongs to the other post, so skip it and read this post's own.
+    const reply = /tgme_widget_message_reply|js-message_reply_text/.test(chunk);
     const own = chunk.replace(/<a class="tgme_widget_message_reply[\s\S]*?<\/a>/, "");
     const body = own.match(
       /<div class="tgme_widget_message_text(?![^"]*js-message_reply_text)[^"]*"[^>]*>([\s\S]*?)<\/div>/,
@@ -34,7 +37,7 @@ function scanChannelPage(html: string, handle: string): Post[] {
     const text = body ? htmlToText(body[1]) : "";
     const id = Number(post[2]);
     const video = /tgme_widget_message_(video|roundvideo)/.test(chunk);
-    posts.push({ handle, id, url: `https://t.me/${handle}/${id}`, posted: time[1], text, video });
+    posts.push({ handle, id, url: `https://t.me/${handle}/${id}`, posted: time[1], text, video, reply });
   }
   return posts.sort((a, b) => a.id - b.id);
 }

@@ -47,7 +47,11 @@ describe("parseChannelPage", () => {
       <div class="tgme_widget_message_text js-message_reply_text" dir="auto">US used a MOAB</div></a>
       <div class="tgme_widget_message_text js-message_text" dir="auto">Saudi Arabia intercepted five missiles</div>
       <time datetime="2027-01-02T01:14:13+00:00"></time></div></div>`;
-    expect(parseChannelPage(reply, "chan")[0].text).toBe("Saudi Arabia intercepted five missiles");
+    expect(parseChannelPage(reply, "chan")[0]).toMatchObject({
+      text: "Saudi Arabia intercepted five missiles",
+      reply: true,
+    });
+    expect(posts.some((p) => p.reply)).toBe(false);
     // A photo posted as a reply has no words of its own.
     const photo = reply.replace(/<div class="tgme_widget_message_text js-message_text"[\s\S]*?<\/div>/, "");
     expect(parseChannelPage(photo, "chan")).toEqual([]);

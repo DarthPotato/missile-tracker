@@ -6786,17 +6786,6 @@
           "intercepted": 12,
           "countFrom": "UAE Ministry of Defence",
           "quote": "UAE air defences intercept 12 ballistic missiles"
-        },
-        {
-          "kind": "news",
-          "name": "msn.com",
-          "url": "https://www.msn.com/en-xl/war-and-conflicts/military/uae-intercepts-132-ballistic-missiles-195-drones-in-iranian-attack/ar-AA1XreO3",
-          "posted": "2026-03-03T05:01:38.000Z",
-          "official": false,
-          "launched": null,
-          "intercepted": 132,
-          "countFrom": "UAE government",
-          "quote": "UAE intercepts 132 ballistic missiles, 195 drones in Iranian attack"
         }
       ]
     },
@@ -6830,17 +6819,6 @@
           "intercepted": 123,
           "countFrom": "UAE Ministry of Defence",
           "quote": "123 drones"
-        },
-        {
-          "kind": "news",
-          "name": "msn.com",
-          "url": "https://www.msn.com/en-xl/war-and-conflicts/military/uae-intercepts-132-ballistic-missiles-195-drones-in-iranian-attack/ar-AA1XreO3",
-          "posted": "2026-03-03T05:01:38.000Z",
-          "official": false,
-          "launched": null,
-          "intercepted": 195,
-          "countFrom": "UAE government",
-          "quote": "UAE intercepts 132 ballistic missiles, 195 drones in Iranian attack"
         }
       ]
     },

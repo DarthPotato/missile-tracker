@@ -29,7 +29,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { ROOT } from "../load-node.ts";
 import { LiveFile, mergeEvents, mergeTotals } from "../../src/lib/live.ts";
-import { parseRss, bingItem } from "../pipeline/feeds.ts";
+import { parseRss, bingItem, isOldNews } from "../pipeline/feeds.ts";
 import { fetchChannel, looksLikeIntercept, looksLikeTally, worthSending } from "./telegram.ts";
 import { extractEvents, type Item } from "./extract.ts";
 import { extractClaims, mentionsUsAircraft } from "./losses.ts";
@@ -92,6 +92,8 @@ async function news(
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       for (const raw of parseRss(await res.text())) {
         const item = bingItem(raw);
+        // Searches also turn up stories from months ago, whose totals would land on an old day.
+        if (raw.pubDate && isOldNews(raw.pubDate)) continue;
         if (!item || seen.has(item.url) || out.some((o) => o.url === item.url)) continue;
         // Headline plus the feed's snippet: enough for a count, no page fetch needed.
         const text = [raw.title, raw.description?.replace(/<[^>]+>/g, " ")].filter(Boolean).join("\n");
@@ -242,6 +244,7 @@ async function main() {
             : ch.official
               ? `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} giving a number shot down (sent)`
               : `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} about intercepts, ${tallies} giving a number shot down`,
+        ...(posts.some((p) => p.reply) ? [`  - ${posts.filter((p) => p.reply).length} of them replies`] : []),
         ...(aboutDrones.length ? [`  - ${aboutDrones.length} naming an MQ-9, MQ-1 or U.S. jet`] : []),
       );
     } catch (e) {

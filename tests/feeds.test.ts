@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bingItem, looksRelevant, parseRss, worthReading } from "../scripts/pipeline/feeds";
+import { bingItem, isOldNews, looksRelevant, parseRss, worthReading } from "../scripts/pipeline/feeds";
 import { canonical } from "../scripts/pipeline/urls";
 
 describe("looksRelevant", () => {
@@ -71,5 +71,14 @@ describe("canonical", () => {
     expect(canonical("https://ex.com/a?utm_source=x&utm_medium=y&id=7&fbclid=1&gclid=2&cmpid=3#top")).toBe(
       "https://ex.com/a?id=7",
     );
+  });
+});
+
+describe("isOldNews", () => {
+  it("drops stories from months ago and keeps the last two weeks", () => {
+    const now = Date.parse("2027-01-02T11:18:00Z");
+    expect(isOldNews("Tue, 03 Mar 2026 05:01:38 GMT", now)).toBe(true);
+    expect(isOldNews("Fri, 01 Jan 2027 14:16:00 GMT", now)).toBe(false);
+    expect(isOldNews("Mon, 21 Dec 2026 10:00:00 GMT", now)).toBe(false);
   });
 });
