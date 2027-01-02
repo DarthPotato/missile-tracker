@@ -3,8 +3,8 @@
 // throw out anything not quoted verbatim, merge into data/live/events.json.
 // Posts that name a U.S. MQ-9 or MQ-1 also go through a second pass that logs
 // shoot-down claims into data/live/drone-claims.json, and posts that name a
-// missile or interceptor with a number go through a third that logs munitions
-// fired into data/live/usage.json.
+// missile or interceptor with a number, a Tomahawk fired or a very large bomb
+// dropped go through a third that logs them into data/live/usage.json.
 //
 // Unlike the stockpile watch, this publishes without a review step: the site
 // labels every figure as unverified and keeps it out of the vetted numbers.
@@ -18,6 +18,9 @@
 //                                       only model calls are for posts naming an MQ-9, MQ-1 or jet
 //   BACKFILL_SCOPE=news                  with BACKFILL_DAYS, search the GDELT news archive back that far
 //                                       for archiveQueries (Telegram gets a normal run)
+//   BACKFILL_SCOPE=used BACKFILL_FROM=2027-01-01T22:30Z BACKFILL_TO=2027-01-02T00:20Z
+//                                       re-read Telegram between two times for munitions used only:
+//                                       writes usage.json and nothing else, and moves no bookmark
 //   BACKFILL_CHANNELS=a,b                with BACKFILL_DAYS, re-read only these channel handles
 //   BACKFILL_READ_MINUTES=180            with BACKFILL_DAYS, stop reading Telegram after this long
 //                                       (shared out between the channels) and log what was read,
@@ -33,6 +36,7 @@ import { extractClaims, mentionsUsAircraft } from "./losses.ts";
 import { archiveNews } from "./news-archive.ts";
 import { DroneClaimsFile, isAdversaryClaim, mergeClaims } from "../../src/lib/drones.ts";
 import { extractUsage, mentionsMunitionsFired } from "./usage.ts";
+import { readUsedBetween } from "./reread.ts";
 import { UsageFile, mergeUsage } from "../../src/lib/usage.ts";
 
 const DIR = path.join(ROOT, "data", "live");
@@ -54,13 +58,13 @@ const backfillChannels = (process.env.BACKFILL_CHANNELS ?? "")
 const readMinutes = Number(process.env.BACKFILL_READ_MINUTES || 180);
 
 interface Sources {
-  telegram: { handle: string; name: string; official: boolean; dronesOnly?: boolean }[];
+  telegram: { handle: string; name: string; official: boolean; dronesOnly?: boolean; usedOnly?: boolean }[];
   newsQueries: string[];
   /** Searches for U.S. drone shoot-down claims; only headlines naming an MQ-9, MQ-1 or U.S. jet are kept. */
   droneQueries?: string[];
   /** Searches of the GDELT news archive, for a news backfill: launch counts governments gave. */
   archiveQueries?: string[];
-  /** Searches for munitions fired (Tomahawks, interceptors); only headlines naming one with a number are kept. */
+  /** Searches for munitions fired (Tomahawks, interceptors); see mentionsMunitionsFired for what is kept. */
   usageQueries?: string[];
 }
 interface State {
@@ -108,12 +112,33 @@ async function news(
   return out;
 }
 
+/** Log munitions used in posts between two times, touching usage.json only. Safe to run twice. */
+async function rereadUsed(sources: Sources) {
+  const from = process.env.BACKFILL_FROM ?? "";
+  const to = process.env.BACKFILL_TO ?? "";
+  const only = sources.telegram.filter(
+    (c) => !backfillChannels.length || backfillChannels.includes(c.handle.toLowerCase()),
+  );
+  const before = UsageFile.parse(read(USAGE, { updated: null, entries: [] })).entries;
+  const out = await readUsedBetween(only, from, to, before, { dryRun });
+  if (!dryRun && out.changed)
+    writeFileSync(
+      USAGE,
+      JSON.stringify(UsageFile.parse({ updated: new Date().toISOString(), entries: out.entries }), null, 2) + "\n",
+    );
+  mkdirSync(OUT, { recursive: true });
+  const summary = [`Re-read for munitions used, ${from} to ${to}`, "", ...out.lines].join("\n");
+  writeFileSync(path.join(OUT, "live-summary.md"), summary + "\n");
+  console.log(summary);
+}
+
 async function main() {
   if (!dryRun && !process.env.ANTHROPIC_API_KEY) {
     console.error("ANTHROPIC_API_KEY is not set.");
     process.exit(1);
   }
   const sources = read<Sources>(path.join(DIR, "sources.json"), { telegram: [], newsQueries: [] });
+  if (process.env.BACKFILL_SCOPE === "used") return rereadUsed(sources);
   const state = read<State>(STATE, { lastPost: {}, seenNews: [] });
   const log = LiveFile.parse(read(EVENTS, { updated: null, events: [] }));
   const claimLog = DroneClaimsFile.parse(read(CLAIMS, { updated: null, claims: [] }));
@@ -172,10 +197,12 @@ async function main() {
       // A claims-only backfill sends nothing to the intercept extractor, and leaves an
       // intercept channel's bookmark alone so the next normal run still reads its new posts.
       const claimsOnlyHere = claimsOnly && back;
-      const kept = ch.dronesOnly || claimsOnlyHere ? [] : posts.filter((p) => worthSending(p.text, ch.official));
-      if (posts.length && (ch.dronesOnly || !claimsOnlyHere))
+      // A used-only channel feeds the munitions log and nothing else.
+      const kept =
+        ch.dronesOnly || ch.usedOnly || claimsOnlyHere ? [] : posts.filter((p) => worthSending(p.text, ch.official));
+      if (posts.length && (ch.dronesOnly || ch.usedOnly || !claimsOnlyHere))
         newLast[ch.handle] = Math.max(newLast[ch.handle] ?? 0, posts.at(-1)!.id);
-      const aboutDrones = posts.filter((p) => mentionsUsAircraft(p.text));
+      const aboutDrones = ch.usedOnly ? [] : posts.filter((p) => mentionsUsAircraft(p.text));
       for (const p of aboutDrones)
         droneItems.push({
           kind: "telegram",
@@ -208,11 +235,13 @@ async function main() {
         });
       const tallies = kept.filter((p) => looksLikeTally(p.text)).length;
       lines.push(
-        ch.dronesOnly
-          ? `- Telegram ${ch.name}: ${posts.length} new posts (read for drone claims only)`
-          : ch.official
-            ? `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} giving a number shot down (sent)`
-            : `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} about intercepts, ${tallies} giving a number shot down`,
+        ch.usedOnly
+          ? `- Telegram ${ch.name}: ${posts.length} new posts (read for missiles and big bombs used only)`
+          : ch.dronesOnly
+            ? `- Telegram ${ch.name}: ${posts.length} new posts (read for drone claims only)`
+            : ch.official
+              ? `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} giving a number shot down (sent)`
+              : `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} about intercepts, ${tallies} giving a number shot down`,
         ...(aboutDrones.length ? [`  - ${aboutDrones.length} naming an MQ-9, MQ-1 or U.S. jet`] : []),
       );
     } catch (e) {

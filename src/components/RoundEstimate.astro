@@ -1,21 +1,37 @@
 ---
-// This round of fighting so far, from the live feed: missiles reported fired at
-// Iran, what Iran fired back and how much was shot down, and interceptors used.
+// This round of fighting so far, from the live feed: missiles and very large bombs
+// reported used on Iran, what Iran fired back and how much was shot down, and interceptors used.
 import { getLive, getRoundStart, getUsage } from "../lib/data";
-import { interceptorsAtLeast, roundIntercepts, roundUsage } from "../lib/usage";
+import { interceptorsAtLeast, roundIntercepts, roundUsage, type RoundLine } from "../lib/usage";
 import { fmt } from "../lib/format";
 import type { CountRange } from "../lib/live";
 
 const from = getRoundStart();
 const lines = from ? roundUsage(getUsage().entries, from) : [];
 const intercepts = from ? roundIntercepts(getLive().events, from) : undefined;
-const strikes = lines.filter((l) => l.role === "strike");
+const strikes = lines.filter((l) => l.role === "strike" && l.munition !== "bomb");
+const bombs = lines.filter((l) => l.munition === "bomb");
 const interceptors = lines.filter((l) => l.role === "intercept");
 const atLeast = intercepts ? interceptorsAtLeast(lines, intercepts) : 0;
 const range = (c: CountRange) => (c.low === c.high ? fmt(c.low) : `${fmt(c.low)}–${fmt(c.high)}`);
 const count = (c: CountRange, orMore = false) =>
   c.low === 0 && c.high > 0 ? `up to ${fmt(c.high)}` : `${range(c)}${orMore && c.low === c.high ? "+" : ""}`;
 const plural = (label: string, n: number) => (n === 1 || /s$/.test(label) ? label : `${label}s`);
+/** "at least 2 Tomahawks", or just the weapon when nobody gives a number. */
+const strikeCount = (l: RoundLine) => {
+  if (!l.count.high) return "";
+  const atLeast = (l.partial || l.unstated) && l.count.low === l.count.high && l.munition !== "bomb";
+  return atLeast ? `at least ${fmt(l.count.low)}` : count(l.count, l.orMore);
+};
+/** What the reader needs to know about how good the number is. */
+const strikeNote = (l: RoundLine) => {
+  const words = l.unstated?.map((w) => `\u201c${w}\u201d`).join(", ");
+  if (!l.count.high) return words ? `${words}, no number given` : "no number given";
+  if (l.munition === "bomb") return l.corroborated ? "" : "one source";
+  if (l.partial)
+    return `${l.corroborated ? "counts of single strikes" : "from one report"}, not a total${words ? `; others say ${words}` : ""}`;
+  return l.corroborated ? "" : "one source";
+};
 const started = from
   ? new Date(from).toLocaleString("en-US", {
       timeZone: "America/New_York",
@@ -44,13 +60,27 @@ const started = from
           <ul class="plain">
             {strikes.map((l) => (
               <li>
-                <strong>{count(l.count, l.orMore)}</strong> {plural(l.label, l.count.high)} · {l.firedBy}
-                {!l.corroborated && <span class="muted"> · one source</span>}
+                <strong>{`${strikeCount(l)} ${plural(l.label, l.count.high)}`.trim()}</strong> · {l.firedBy}
+                {strikeNote(l) && <span class="muted"> · {strikeNote(l)}</span>}
               </li>
             ))}
           </ul>
         ) : (
           <div class="tile-note">No counts reported yet.</div>
+        )}
+        {bombs.length > 0 && (
+          <>
+            <div class="tile-label bombs">Biggest bombs dropped</div>
+            <ul class="plain">
+              {bombs.map((l) => (
+                <li>
+                  <strong>{`${strikeCount(l)} ${plural(l.label, 1)}`.trim()}</strong> · {l.firedBy}
+                  {strikeNote(l) && <span class="muted"> · {strikeNote(l)}</span>}
+                </li>
+              ))}
+            </ul>
+            <div class="tile-note">Bombs, not missiles, so they aren't in this site's stockpile figures.</div>
+          </>
         )}
       </div>
       <div class="card tile">
@@ -115,6 +145,9 @@ const started = from
     margin: 0.4rem 0 0;
     padding: 0;
     font-size: 0.95rem;
+  }
+  .bombs {
+    margin-top: 0.8rem;
   }
   .plain li + li {
     margin-top: 0.2rem;

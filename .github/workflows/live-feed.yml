@@ -14,6 +14,9 @@ name: Live feed
 # reads Telegram for at most three hours, shared between its channels, then
 # logs and saves what it read: Ukraine's Air Force alone posts ~300 times a day,
 # so reading months of it can use up a whole run.
+# Scope used is different: it re-reads Telegram between "backfill from" and "backfill
+# to" for missiles and big bombs used, changes only data/live/usage.json, and moves no
+# bookmark. Posts already logged add nothing, so it is safe to run twice.
 #
 # GitHub starts this repository's scheduled runs hours late and can drop them
 # under load, so a plain 6-hour schedule can leave long gaps. Instead the
@@ -33,8 +36,14 @@ on:
       backfill_scope:
         description: "What a backfill looks for"
         type: choice
-        options: [all, claims, news]
+        options: [all, claims, news, used]
         default: all
+      backfill_from:
+        description: "Scope used: re-read Telegram from this time for missiles and big bombs used (2027-01-01T22:30Z)"
+        default: ""
+      backfill_to:
+        description: "Scope used: up to this time, at most 48 hours later"
+        default: ""
       backfill_channels:
         description: "Backfill only these Telegram handles, comma-separated (empty = all)"
         default: ""
@@ -102,6 +111,8 @@ jobs:
           USE_BING_NEWS: ${{ vars.USE_BING_NEWS || '1' }}
           BACKFILL_DAYS: ${{ inputs.backfill_days || '0' }}
           BACKFILL_SCOPE: ${{ inputs.backfill_scope || 'all' }}
+          BACKFILL_FROM: ${{ inputs.backfill_from || '' }}
+          BACKFILL_TO: ${{ inputs.backfill_to || '' }}
           BACKFILL_CHANNELS: ${{ inputs.backfill_channels || '' }}
           BACKFILL_READ_MINUTES: 180
       - name: Show summary

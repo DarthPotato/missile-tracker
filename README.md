@@ -125,9 +125,10 @@ GitHub starts scheduled runs hours late and sometimes drops them, so the schedul
 
 **Unlike the daily watch, this publishes without review, by design.** It's meant to be current, so the page labels every figure as unverified, shows each event's sources and quotes, rates it Official channel / Multiple sources / Single source, and none of it feeds the stockpile estimates. The log keeps everything it has logged, so it builds a history; the [full log](https://missiletracker.info/live/log/) lists it by month.
 
-- Add or remove channels in `data/live/sources.json` (`official: true` only for a government's own channel).
+- Add or remove channels in `data/live/sources.json` (`official: true` only for a government's own channel; `dronesOnly` and `usedOnly` keep a channel out of the intercept counts).
 - Turn it off by setting the repository variable `LIVE_FEED` to `0`.
 - Fill in history: run the Live feed workflow by hand with **backfill days** set (say `30`). It re-reads that many days of every Telegram channel; events already logged are merged, not duplicated. News feeds only reach back a day or two. **Backfill channels** limits it to some channel handles. A backfill reads Telegram for at most three hours, shared between its channels, then logs and saves what it read; the run log says how far back each channel got. A run started from another branch still reads and writes main's data, and only the data is pushed.
+- Read a few hours again for missiles and big bombs used: run it with **backfill scope** `used`, **backfill from** and **backfill to** (UTC times, at most 48 hours apart). It changes only `data/live/usage.json`, moves no bookmark, and adds nothing for posts already logged, so running it twice is safe.
 - Cost: a few cents a day at Haiku prices (a handful of batched calls per run).
 - Try it locally without API calls or writes: `npm run live-feed -- --dry-run`.
 
