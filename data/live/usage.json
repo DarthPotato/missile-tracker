@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T09:18:28.309Z",
+  "updated": "2027-01-02T09:40:19.711Z",
   "entries": [
     {
       "id": "2027-01-02-tomahawk-united-states-day",
@@ -20,6 +20,15 @@
           "part": true,
           "qualifier": "exact",
           "quote": "The United States launched two Tomahawk missiles at the ruins of the Minab elementary school"
+        },
+        {
+          "kind": "telegram",
+          "name": "Clash Report",
+          "url": "https://t.me/ClashReport/112634",
+          "posted": "2027-01-02T02:26:37+00:00",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "destroyers launching Tomahawk Land Attack Missiles"
         }
       ]
     },
