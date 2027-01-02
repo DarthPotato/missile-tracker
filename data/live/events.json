@@ -1,6 +1,191 @@
 {
-  "updated": "2027-01-02T01:38:54.917Z",
+  "updated": "2027-01-02T07:21:04.011Z",
   "events": [
+    {
+      "id": "2027-01-02-gulf-iran-drone",
+      "date": "2027-01-02",
+      "theater": "gulf",
+      "defender": "Iran",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Press TV",
+          "url": "https://t.me/presstv/221518",
+          "posted": "2027-01-02T05:50:08+00:00",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "IRGC",
+          "quote": "shot down an Israeli enemy Hermes 450 drone"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-gulf-saudi-arabia-ballistic",
+      "date": "2027-01-02",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/other/saudi-arabia-says-it-intercepts-seven-missiles-launched-from-iran-reserves-right-to-respond/ar-AA2kMhwR",
+          "posted": "2027-01-01T22:15:45.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi defence ministry",
+          "quote": "intercepted and destroyed five ballistic missiles launched from Iran toward Al Kharj"
+        },
+        {
+          "kind": "news",
+          "name": "newsobserver.com",
+          "url": "https://www.newsobserver.com/news/nation-world/world/article318833619.html",
+          "posted": "2027-01-01T14:16:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi defence ministry",
+          "quote": "said on Saturday it intercepted and destroyed five ballistic missiles launched from Iran toward the Al Kharj governorate"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/saudi-arabia-says-it-intercepts-five-missiles-launched-from-iran-reserves-right-to-respond/ar-AA2kMteP",
+          "posted": "2027-01-01T19:01:13.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi defence ministry",
+          "quote": "said on Saturday it intercepted and destroyed five ballistic missiles launched from Iran toward the Al Kharj governorate"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-gb/news/world/saudi-arabia-says-it-intercepts-seven-missiles-launched-from-iran-reserves-right-to-respond/ar-AA2kMhwR",
+          "posted": "2027-01-01T22:15:45.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi Arabia's defence ministry",
+          "quote": "it intercepted and destroyed five ballistic missiles launched from Iran"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-gulf-saudi-arabia-ballistic",
+      "date": "2027-01-01",
+      "theater": "gulf",
+      "defender": "Saudi Arabia",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "middleeasteye.net",
+          "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-defence-ministry-says-two-missiles-intercepted-over-al-kharj",
+          "posted": "2027-01-01T22:15:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 2,
+          "countFrom": "Saudi Ministry of Defence",
+          "quote": "intercepted and destroyed two ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "moneycontrol.com",
+          "url": "https://www.moneycontrol.com/world/saudi-arabia-reserves-right-to-respond-after-shooting-down-5-iranian-ballistic-missiles-article-14115230.html",
+          "posted": "2027-01-01T20:28:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "quote": "after shooting down 5 Iranian ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "dawn.com",
+          "url": "https://www.dawn.com/news/2055473",
+          "posted": "2027-01-01T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi defence ministry",
+          "quote": "it intercepted and destroyed five ballistic missiles launched from Iran toward Al Kharj"
+        },
+        {
+          "kind": "news",
+          "name": "ommcomnews.com",
+          "url": "https://ommcomnews.com/world-news/iran-strikes-back-as-missiles-target-gulf-states/",
+          "posted": "2027-01-01T16:00:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi Arabia",
+          "quote": "Saudi Arabia said it intercepted and destroyed five ballistic missiles launched from Iran"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-other-jordan-ballistic",
+      "date": "2027-01-01",
+      "theater": "other",
+      "defender": "Jordan",
+      "threat": "ballistic",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "wsj.com",
+          "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/jordan-downs-iranian-ballistic-missiles-lneSSUzFymswn4fNhBk1",
+          "posted": "2027-01-01T23:08:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "countFrom": "Jordan's military",
+          "quote": "intercepted and destroyed seven ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "gulf-times.com",
+          "url": "https://www.gulf-times.com/article/741311/region/jordan-intercepts-seven-ballistic-missiles-launched-from-iran",
+          "posted": "2027-01-01T10:29:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "countFrom": "Jordanian Armed Forces",
+          "quote": "Jordan intercepts seven ballistic missiles launched from Iran"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-other-jordan-unknown",
+      "date": "2027-01-01",
+      "theater": "other",
+      "defender": "Jordan",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "oneindia.com",
+          "url": "https://www.oneindia.com/international/indian-national-killed-in-dubai-amid-irans-retaliation-against-us-israeli-strikes-iran-blocks-oil-8306403.html",
+          "posted": "2027-01-01T13:07:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "quote": "Jordan intercepts seven Iranian missiles"
+        }
+      ]
+    },
     {
       "id": "2027-01-01-red-sea-yemeni-armed-forces-drone",
       "date": "2027-01-01",
@@ -19,6 +204,27 @@
           "launched": null,
           "intercepted": 1,
           "quote": "shoot down fifth Saudi reconnaissance drone"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-ukraine-ukraine-drone",
+      "date": "2027-01-01",
+      "theater": "ukraine",
+      "defender": "Ukraine",
+      "threat": "drone",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Ukrainian Air Force",
+          "url": "https://t.me/kpszsu/109195",
+          "posted": "2027-01-02T06:01:42+00:00",
+          "official": true,
+          "launched": null,
+          "intercepted": 92,
+          "quote": "збито/подавлено 92 ворожих БпЛА типу Shahed"
         }
       ]
     },
@@ -71,6 +277,17 @@
           "launched": null,
           "intercepted": 1,
           "countFrom": "coalition spokesperson",
+          "quote": "intercepted and destroyed on Thursday a cruise missile launched by the terrorist Houthi militia"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/featured/saudi-air-defenses-intercept-houthi-cruise-missile-and-drones-launched-toward-riyadh-and-western-regions/ar-AA2kHGv3",
+          "posted": "2026-12-31T14:01:06.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 1,
+          "countFrom": "Saudi air defense spokesperson",
           "quote": "intercepted and destroyed on Thursday a cruise missile launched by the terrorist Houthi militia"
         }
       ]
