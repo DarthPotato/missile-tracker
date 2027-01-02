@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T08:18:13.248Z",
+  "updated": "2027-01-02T09:18:28.309Z",
   "events": [
     {
       "id": "2027-01-02-gulf-iran-drone",
@@ -159,6 +159,28 @@
           "launched": null,
           "intercepted": 7,
           "quote": "Saudi Arabia says it intercepted 7 missiles"
+        },
+        {
+          "kind": "telegram",
+          "name": "OSINTdefender",
+          "url": "https://t.me/OSINTdefender/21039",
+          "posted": "2027-01-02T08:33:33+00:00",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "countFrom": "Saudi Arabian Ministry of Defense",
+          "quote": "The Saudi Arabian Ministry of Defense reported that seven Iranian ballistic missiles had been intercepted."
+        },
+        {
+          "kind": "news",
+          "name": "reuters.com",
+          "url": "https://www.reuters.com/world/middle-east/saudi-arabia-says-it-intercepts-five-missiles-launched-iran-reserves-right-2027-01-02/",
+          "posted": "2027-01-02T00:23:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi Arabia's defence ministry",
+          "quote": "five ballistic missiles launched from Iran"
         }
       ]
     },
