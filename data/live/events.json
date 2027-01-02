@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T10:19:04.078Z",
+  "updated": "2027-01-02T11:18:53.144Z",
   "events": [
     {
       "id": "2027-01-02-gulf-iran-drone",
@@ -203,6 +203,28 @@
           "intercepted": 5,
           "countFrom": "Saudi defence ministry",
           "quote": "intercepted and destroyed five ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "wsj.com",
+          "url": "https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/saudi-arabia-intercepts-ballistic-missiles-south-of-riyadh-IaYRpchSsvTlr81mihuZ",
+          "posted": "2027-01-02T01:43:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi Defense Ministry",
+          "quote": "it had intercepted five ballistic missiles launched by Iran"
+        },
+        {
+          "kind": "news",
+          "name": "usnews.com",
+          "url": "https://www.usnews.com/news/world/articles/2027-01-01/saudi-arabia-says-it-intercepts-five-missiles-launched-from-iran-reserves-right-to-respond",
+          "posted": "2027-01-01T14:02:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi Arabia defence ministry",
+          "quote": "intercepted and destroyed five"
         }
       ]
     },
@@ -6764,6 +6786,17 @@
           "intercepted": 12,
           "countFrom": "UAE Ministry of Defence",
           "quote": "UAE air defences intercept 12 ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/war-and-conflicts/military/uae-intercepts-132-ballistic-missiles-195-drones-in-iranian-attack/ar-AA1XreO3",
+          "posted": "2026-03-03T05:01:38.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 132,
+          "countFrom": "UAE government",
+          "quote": "UAE intercepts 132 ballistic missiles, 195 drones in Iranian attack"
         }
       ]
     },
@@ -6797,6 +6830,17 @@
           "intercepted": 123,
           "countFrom": "UAE Ministry of Defence",
           "quote": "123 drones"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-xl/war-and-conflicts/military/uae-intercepts-132-ballistic-missiles-195-drones-in-iranian-attack/ar-AA1XreO3",
+          "posted": "2026-03-03T05:01:38.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 195,
+          "countFrom": "UAE government",
+          "quote": "UAE intercepts 132 ballistic missiles, 195 drones in Iranian attack"
         }
       ]
     },
@@ -7191,6 +7235,48 @@
           "intercepted": 1748,
           "countFrom": "UAE",
           "quote": "UAE says 341 ballistic missiles and 1,748 drones intercepted since start of attacks"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-12-gulf-bahrain-drone",
+      "asOf": "2026-03-12",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "drone",
+      "since": "the start of the Iranian attack",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/13/bahrain-114-missiles-190-drones-intercepted-destroyed-since-start-of-iranian-attack",
+          "posted": "2026-03-12T20:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 190,
+          "countFrom": "Bahrain announcement",
+          "quote": "intercepted and destroyed 114 missiles and 190 drones"
+        }
+      ]
+    },
+    {
+      "id": "total-2026-03-12-gulf-bahrain-unknown",
+      "asOf": "2026-03-12",
+      "theater": "gulf",
+      "defender": "Bahrain",
+      "threat": "unknown",
+      "since": "the start of the Iranian attack",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "qna.org.qa",
+          "url": "https://qna.org.qa/en/News-Area/News/2026-3/13/bahrain-114-missiles-190-drones-intercepted-destroyed-since-start-of-iranian-attack",
+          "posted": "2026-03-12T20:59:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 114,
+          "countFrom": "Bahrain announcement",
+          "quote": "intercepted and destroyed 114 missiles and 190 drones"
         }
       ]
     },
