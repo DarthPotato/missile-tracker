@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { locate, mapData } from "../src/lib/places";
-import { getDrones, getLive } from "../src/lib/data";
+import { locate, mapData, placeCounts, since } from "../src/lib/places";
+import { getDroneClaims, getDrones, getLive } from "../src/lib/data";
 import type { LiveEvent } from "../src/lib/live";
 import type { DroneClaim } from "../src/lib/drones";
 
@@ -91,5 +91,27 @@ describe("mapData", () => {
 
   it("runs on the real data", () => {
     expect(() => mapData(getLive().events, jets, [])).not.toThrow();
+  });
+
+  it("keeps only what happened on or after the first day of a window", () => {
+    const events = [ev({ date: "2026-11-12" }, "over Bahrain"), ev({ date: "2026-11-13" }, "over Kuwait")];
+    const claims = getDroneClaims().claims;
+    const [e, j, c] = since("2026-11-13", events, jets, claims);
+    expect(e.map((x) => x.date)).toEqual(["2026-11-13"]);
+    expect(j.losses.every((x) => x.date >= "2026-11-13")).toBe(true);
+    expect(c.every((x) => x.date >= "2026-11-13")).toBe(true);
+    expect(since("", events, jets, claims)).toEqual([events, jets, claims]);
+  });
+
+  it("adds up every kind of report at a place, most first", () => {
+    const { marks } = mapData(
+      [ev({}, "over Kuwait"), ev({}, "over Kuwait"), ev({}, "over Bahrain")],
+      { ...jets, losses: [] },
+      [],
+    );
+    expect(placeCounts([...marks, { ...marks[0], kind: "claim", events: 3 }])).toEqual([
+      { place: "Kuwait", events: 5 },
+      { place: "Bahrain", events: 1 },
+    ]);
   });
 });
