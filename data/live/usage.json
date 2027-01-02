@@ -1,6 +1,27 @@
 {
-  "updated": "2027-01-02T07:21:04.010Z",
+  "updated": "2027-01-02T08:18:13.248Z",
   "entries": [
+    {
+      "id": "2027-01-02-tomahawk-united-states-day",
+      "date": "2027-01-02",
+      "munition": "tomahawk",
+      "label": "Tomahawk",
+      "role": "strike",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/39114",
+          "posted": "2027-01-02T07:54:49+00:00",
+          "count": 2,
+          "qualifier": "exact",
+          "quote": "The United States launched two Tomahawk missiles at the ruins of the Minab elementary school"
+        }
+      ]
+    },
     {
       "id": "2026-09-16-patriot-united-states-day",
       "date": "2026-09-16",

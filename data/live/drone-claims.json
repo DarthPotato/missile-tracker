@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T07:21:03.182Z",
+  "updated": "2027-01-02T08:18:11.422Z",
   "claims": [
     {
       "id": "mq9-tally-61",
@@ -473,6 +473,13 @@
           "url": "https://www.dawn.com/news/2050789/iranian-air-defence-shoots-down-us-mq-9-drone",
           "posted": "2026-12-12T10:16:00.000Z",
           "quote": "Iranian air defence shoots down US MQ-9 drone"
+        },
+        {
+          "kind": "news",
+          "name": "en.irna.ir",
+          "url": "https://en.irna.ir/news/86348210/IRGC-downs-59th-US-MQ-9-drone-over-southern-Iran",
+          "posted": "2026-12-13T01:43:00.000Z",
+          "quote": "IRGC downs 59th US MQ-9 drone over southern Iran"
         }
       ]
     },
