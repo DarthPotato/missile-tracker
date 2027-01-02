@@ -44,6 +44,7 @@ const liveRange = (c: { low: number; high: number }) =>
       <span class="pulse" aria-hidden="true"></span> Tracking · last source {formatDate(lastUpdate)}
     </div>
     <h1>{SITE.tagline}</h1>
+    <p class="byline">Independent tracker by {SITE.author.name}. Not run by or affiliated with CSIS.</p>
     <p class="lede">
       The 2026 Iran war burned through U.S. missiles faster than factories can make them. The real numbers are
       classified. These are the best public estimates, each one linked to the document it came from.
@@ -226,6 +227,11 @@ const liveRange = (c: { low: number; high: number }) =>
     letter-spacing: -0.025em;
     margin: 14px 0 12px;
     max-width: 16ch;
+  }
+  .byline {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin: 0 0 14px;
   }
   .lede {
     font-size: 18px;
