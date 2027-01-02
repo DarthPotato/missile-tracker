@@ -41,6 +41,17 @@ describe("parseChannelPage", () => {
     expect(p.text).toContain("збито/подавлено 71 ворожий БпЛА");
     expect(posts[0].text).toContain("& техніка");
   });
+  it("reads a reply's own words, not the snippet of the post it answers", () => {
+    const reply = `<div class="tgme_widget_message_wrap"><div data-post="chan/7">
+      <a class="tgme_widget_message_reply" href="https://t.me/chan/5"><div class="tgme_widget_message_author">Chan</div>
+      <div class="tgme_widget_message_text js-message_reply_text" dir="auto">US used a MOAB</div></a>
+      <div class="tgme_widget_message_text js-message_text" dir="auto">Saudi Arabia intercepted five missiles</div>
+      <time datetime="2027-01-02T01:14:13+00:00"></time></div></div>`;
+    expect(parseChannelPage(reply, "chan")[0].text).toBe("Saudi Arabia intercepted five missiles");
+    // A photo posted as a reply has no words of its own.
+    const photo = reply.replace(/<div class="tgme_widget_message_text js-message_text"[\s\S]*?<\/div>/, "");
+    expect(parseChannelPage(photo, "chan")).toEqual([]);
+  });
 });
 
 describe("looksLikeIntercept", () => {

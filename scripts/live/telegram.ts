@@ -25,7 +25,12 @@ function scanChannelPage(html: string, handle: string): Post[] {
     if (!post || post[1].toLowerCase() !== handle.toLowerCase()) continue;
     const time = chunk.match(/<time[^>]*datetime="([^"]+)"/);
     if (!time) continue;
-    const body = chunk.match(/<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/);
+    // A reply shows a snippet of the post it answers first, in the same kind of box. That text
+    // belongs to the other post, so skip it and read this post's own.
+    const own = chunk.replace(/<a class="tgme_widget_message_reply[\s\S]*?<\/a>/, "");
+    const body = own.match(
+      /<div class="tgme_widget_message_text(?![^"]*js-message_reply_text)[^"]*"[^>]*>([\s\S]*?)<\/div>/,
+    );
     const text = body ? htmlToText(body[1]) : "";
     const id = Number(post[2]);
     const video = /tgme_widget_message_(video|roundvideo)/.test(chunk);

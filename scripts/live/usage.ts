@@ -237,7 +237,7 @@ export async function extractUsage(items: Item[], client = new Anthropic()): Pro
     .join("\n\n");
   const response = await client.messages.create({
     model: MODEL,
-    max_tokens: 4000,
+    max_tokens: 8000,
     output_config: { format: { type: "json_schema", schema: SCHEMA } },
     system: SYSTEM,
     messages: [{ role: "user", content: body }],
