@@ -154,11 +154,11 @@ const dataset = datasetLd(
 
     <h2 id="live">The live intercept log</h2>
     <p>
-      The <a href={href("/live/")}>live log</a> is the one exception, and it's kept apart on purpose. Every six hours a
-      job reads a short list of public Telegram channels (Ukraine's Air Force, plus an OSINT aggregator for the Gulf and
-      Israel) and news headlines about intercepts. Claude Haiku logs each reported count of drones or missiles launched
-      and shot down, with the exact words it came from; a script throws out any count whose quote isn't in the post word
-      for word. It's then published without a human review, so it stays current.
+      The <a href={href("/live/")}>live log</a> is the one exception, and it's kept apart on purpose. Several times a
+      day a job reads a short list of public Telegram channels (Ukraine's Air Force, plus an OSINT aggregator for the
+      Gulf and Israel) and news headlines about intercepts. Claude Haiku logs each reported count of drones or missiles
+      launched and shot down, with the exact words it came from; a script throws out any count whose quote isn't in the
+      post word for word. It's then published without a human review, so it stays current.
     </p>
     <p>
       That makes it fast and rough. Each entry says whether it comes from an <strong>official channel</strong> (the

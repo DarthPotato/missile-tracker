@@ -277,7 +277,8 @@ const An = (name: string) => withArticle(name).replace(/^a/, "A");
         </h3>
         {dlog.length === 0 ? (
           <p class="empty small muted">
-            None logged yet. The feed reads new posts every 6 hours and adds each new {DRONE_SHORT[d.id]} claim here.
+            None logged yet. The feed reads new posts several times a day and adds each new {DRONE_SHORT[d.id]} claim
+            here.
           </p>
         ) : (
           <ul class="figs">
@@ -398,7 +399,7 @@ const An = (name: string) => withArticle(name).replace(/^a/, "A");
     <h3>Jet claims logged</h3>
     {jetLog.length === 0 ? (
       <p class="empty small muted">
-        None logged yet. The feed reads new posts every 6 hours and adds each claim of a U.S. jet shot down here.
+        None logged yet. The feed reads new posts several times a day and adds each claim of a U.S. jet shot down here.
       </p>
     ) : (
       <ul class="figs">
