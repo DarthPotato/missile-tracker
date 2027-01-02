@@ -240,3 +240,6 @@ export async function nyt(apiKey: string | undefined): Promise<FeedItem[]> {
     return [];
   }
 }
+
+/** Older than the live feed looks back: history comes from the archive search, not a normal run. */
+export const isOldNews = (pubDate: string, now = Date.now()): boolean => now - Date.parse(pubDate) > 14 * 86_400_000;
