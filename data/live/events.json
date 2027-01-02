@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T09:18:28.309Z",
+  "updated": "2027-01-02T10:19:04.078Z",
   "events": [
     {
       "id": "2027-01-02-gulf-iran-drone",
@@ -181,6 +181,28 @@
           "intercepted": 5,
           "countFrom": "Saudi Arabia's defence ministry",
           "quote": "five ballistic missiles launched from Iran"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-ae/news/other/saudi-arabia-7-ballistic-missiles-launched-from-iran-toward-al-kharj-governorate-intercepted-and-destroyed/ar-AA2kN8vi",
+          "posted": "2027-01-02T00:02:07.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "countFrom": "Coalition spokesperson Turki Al-Malki",
+          "quote": "air defenses intercepted and destroyed seven ballistic missiles"
+        },
+        {
+          "kind": "news",
+          "name": "miamiherald.com",
+          "url": "https://www.miamiherald.com/news/nation-world/world/article318833619.html",
+          "posted": "2027-01-01T14:16:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 5,
+          "countFrom": "Saudi defence ministry",
+          "quote": "intercepted and destroyed five ballistic missiles launched from Iran"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T09:52:57.395Z",
+  "updated": "2027-01-02T10:19:04.078Z",
   "entries": [
     {
       "id": "2027-01-02-bomb-moab-gbu-43-united-states-day",
@@ -127,6 +127,45 @@
           "count": null,
           "qualifier": "unstated",
           "quote": "destroyers launching Tomahawk Land Attack Missiles"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-bomb-moab-gbu-43-united-states-day",
+      "date": "2027-01-01",
+      "munition": "bomb",
+      "label": "MOAB (GBU-43)",
+      "role": "strike",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "indicator.gr",
+          "url": "https://indicator.gr/us-drops-8220-mother-of-all-bombs-8221-on-iran-what-is-the-1",
+          "posted": "2027-01-01T23:55:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "US drops “Mother of All Bombs” on Iran"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/us-drops-mother-of-all-bombs-on-iran-how-powerful-is-americas-biggest-non-nuclear-weapon/ar-AA2kMb4q",
+          "posted": "2027-01-01T19:31:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "US Drops 'Mother Of All Bombs' On Iran"
+        },
+        {
+          "kind": "news",
+          "name": "en.tempo.co",
+          "url": "https://en.tempo.co/read/2126747/us-drops-mother-of-all-bombs-on-iran-what-is-the-moab",
+          "posted": "2027-01-01T15:04:00.000Z",
+          "count": 1,
+          "qualifier": "exact",
+          "quote": "The US dropped a GBU-43 \"Mother of All Bombs\" on an Iranian island"
         }
       ]
     },
