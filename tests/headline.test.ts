@@ -55,6 +55,13 @@ describe("latestHeadline", () => {
     const one = event({ threat: "cruise", sources: [{ ...event().sources[0], intercepted: 1 }] });
     expect(latestHeadline([one], [], "2027-01-02T00:00:00Z")?.text).toBe("Israel reports 1 cruise missile shot down");
   });
+  it("keeps to the round the banner is about", () => {
+    const from = "2027-01-01T23:15:00Z";
+    expect(latestHeadline([event()], [claim()], "2027-01-02T00:00:00Z", from)?.text).toMatch(/^Israel/);
+    expect(latestHeadline([], [claim()], "2027-01-02T00:00:00Z", from)).toBeUndefined();
+    const oldStory = event({ date: "2026-04-01" });
+    expect(latestHeadline([oldStory], [], "2027-01-02T00:00:00Z", from)).toBeUndefined();
+  });
   it("leaves out Ukraine and anything older than three days", () => {
     expect(
       latestHeadline([event({ theater: "ukraine", defender: "Ukraine" })], [], "2027-01-02T00:00:00Z"),

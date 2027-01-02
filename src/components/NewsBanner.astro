@@ -13,10 +13,12 @@ const b = banner as {
   link?: { label: string; href: string };
   /** Show the newest item the live feed logged under the notice. */
   liveHeadline?: boolean;
+  /** When the round of fighting the notice is about began (ISO); the headline only shows items since. */
+  since?: string;
 };
 const live = getLive();
 const latest =
-  b.active && b.liveHeadline ? latestHeadline(live.events, getDroneClaims().claims, live.updated) : undefined;
+  b.active && b.liveHeadline ? latestHeadline(live.events, getDroneClaims().claims, live.updated, b.since) : undefined;
 ---
 
 {b.active && (
