@@ -565,3 +565,88 @@ describe("one story counted once", () => {
     ]);
   });
 });
+
+describe("one attack counted once", () => {
+  const news = (name: string, intercepted: number, quote: string) =>
+    src({
+      kind: "news",
+      name,
+      url: `https://${name}/${intercepted}`,
+      official: false,
+      launched: null,
+      intercepted,
+      quote,
+    });
+  const saudi = { theater: "gulf" as const, defender: "Saudi Arabia", threat: "ballistic" as const };
+  const coalition = { ...saudi, defender: "Saudi-led coalition" };
+  const five = "intercepted and destroyed five ballistic missiles launched from Iran";
+
+  it("joins an attack dated on two days, on the day a quote names", () => {
+    const merged = mergeEvents(
+      [ev({ ...saudi, date: "2027-01-01", sources: [news("dawn.com", 5, five)] })],
+      [ev({ ...saudi, date: "2027-01-02", sources: [news("newsobserver.com", 5, `said on Saturday it ${five}`)] })],
+    );
+    expect(merged.map((e) => [e.date, e.id, e.sources.length])).toEqual([
+      ["2027-01-02", "2027-01-02-gulf-saudi-arabia-ballistic", 2],
+    ]);
+    expect(totals(merged).intercepted).toEqual({ low: 5, high: 5 });
+    expect(mergeEvents(merged, [])).toEqual(merged);
+  });
+  it("keeps the earlier day when no quote names one", () => {
+    const merged = mergeEvents(
+      [ev({ ...saudi, date: "2026-03-12", sources: [news("qna.org.qa", 10, "intercepted 10 ballistic missiles")] })],
+      [
+        ev({
+          ...saudi,
+          date: "2026-03-13",
+          sources: [news("english.news.cn", 10, "intercepts 10 ballistic missiles")],
+        }),
+      ],
+    );
+    expect(merged.map((e) => e.date)).toEqual(["2026-03-12"]);
+  });
+  it("keeps next-day attacks apart when the counts differ, are one, or each quote names its day", () => {
+    const pair = (a: number, qa: string, b: number, qb: string) =>
+      mergeEvents(
+        [ev({ ...saudi, date: "2027-01-01", sources: [news("a.com", a, qa)] })],
+        [ev({ ...saudi, date: "2027-01-02", sources: [news("b.com", b, qb)] })],
+      );
+    expect(pair(5, five, 4, "intercepted four ballistic missiles")).toHaveLength(2);
+    expect(pair(1, "intercepted a ballistic missile", 1, "intercepted a ballistic missile")).toHaveLength(2);
+    expect(pair(5, `on Friday ${five}`, 5, `on Saturday ${five}`)).toHaveLength(2);
+  });
+  it("joins the Saudi-led coalition's count to Saudi Arabia's, and plain missiles to their type", () => {
+    const merged = mergeEvents(
+      [
+        ev({ ...saudi, date: "2026-10-25", sources: [news("a.com", 10, "10 ballistic missiles intercepted")] }),
+        ev({ ...coalition, date: "2026-10-25", sources: [news("b.com", 10, "destruction of 10 ballistic missiles")] }),
+        ev({ ...saudi, threat: "unknown", date: "2026-10-25", sources: [news("c.com", 10, "intercepts 10 missiles")] }),
+      ],
+      [],
+    );
+    expect(merged.map((e) => [e.defender, e.threat, e.sources.length])).toEqual([["Saudi Arabia", "ballistic", 3]]);
+  });
+  it("never joins drones to missiles, or an official channel's separate waves", () => {
+    const day = "2026-12-18";
+    expect(
+      mergeEvents(
+        [
+          ev({ ...saudi, threat: "unknown", date: day, sources: [news("a.com", 2, "intercept two missiles")] }),
+          ev({ ...saudi, threat: "drone", date: day, sources: [news("a.com", 2, "intercept two drones")] }),
+        ],
+        [],
+      ),
+    ).toHaveLength(2);
+    const idf = (date: string, id: number) =>
+      ev({
+        ...saudi,
+        theater: "israel",
+        defender: "Israel",
+        date,
+        sources: [
+          src({ name: "Israel Defense Forces", url: `https://t.me/idfofficial/${id}`, launched: null, intercepted: 3 }),
+        ],
+      });
+    expect(mergeEvents([idf("2027-01-01", 1)], [idf("2027-01-02", 2)])).toHaveLength(2);
+  });
+});

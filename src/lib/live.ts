@@ -194,7 +194,7 @@ export function mergeEvents(existing: LiveEvent[], incoming: LiveEvent[]): LiveE
     cur.systems = [...new Set([...cur.systems, ...e.systems])];
     cur.usInvolved ||= e.usInvolved;
   }
-  return withoutRepeats([...byKey.values()])
+  return attacksOnce(withoutRepeats([...byKey.values()]).filter((e) => e.sources.length > 0))
     .map((e) => ({ ...e, sources: e.sources.filter((s) => !atSea(s)) }))
     .filter((e) => e.sources.length > 0)
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
@@ -224,6 +224,71 @@ function withoutRepeats(events: LiveEvent[]): LiveEvent[] {
     ...e,
     sources: e.sources.filter((s) => first.get([s.url, e.theater, e.defender, e.threat].join("|")) === e.date),
   }));
+}
+
+/** The Saudi-led coalition's shoot-downs over Saudi Arabia are the ones Saudi Arabia reports. */
+const force = (e: LiveEvent) => (e.defender === "Saudi-led coalition" ? "Saudi Arabia" : e.defender);
+const dayNumber = (date: string) => Date.parse(`${date}T00:00:00Z`) / 86_400_000;
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+/** A quote that names the weekday of `date`: "said on Saturday it intercepted five ballistic missiles". */
+const namesDay = (e: LiveEvent, date: string) => {
+  const day = new RegExp(`\\b${WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()]}\\b`, "i");
+  return e.sources.some((s) => day.test(s.quote));
+};
+
+/**
+ * Whether two entries are one attack that outlets worded or dated differently. They must
+ * give the same count, and either:
+ *  - share a day, with one naming the missile type and the other only "missiles", or one
+ *    crediting Saudi Arabia and the other the Saudi-led coalition; or
+ *  - sit one day apart. An attack after midnight in the Gulf is still the day before in
+ *    UTC and in the U.S., so one attack gets both dates. A count of one is too common to
+ *    go by, so those stay apart, as do entries whose quotes each name their own weekday.
+ * Official channels are left alone: each of their posts is its own wave.
+ */
+function sameAttack(a: LiveEvent, b: LiveEvent): boolean {
+  if (a.theater === "ukraine" || a.theater !== b.theater || force(a) !== force(b)) return false;
+  if ([...a.sources, ...b.sources].some((s) => s.official)) return false;
+  const counts = new Set(a.sources.flatMap((s) => s.intercepted ?? []));
+  const shared = b.sources.flatMap((s) => s.intercepted ?? []).filter((n) => n > 0 && counts.has(n));
+  if (!shared.length) return false;
+  const missiles = [a.threat, b.threat].every((t) => t === "unknown" || t === "ballistic" || t === "cruise");
+  if (a.threat !== b.threat && !(missiles && (a.threat === "unknown" || b.threat === "unknown"))) return false;
+  const apart = Math.abs(dayNumber(a.date) - dayNumber(b.date));
+  if (apart === 0) return true;
+  return (
+    apart === 1 && a.threat === b.threat && Math.max(...shared) > 1 && !(namesDay(a, a.date) && namesDay(b, b.date))
+  );
+}
+
+/** One attack counted once: entries for the same attack become one, with every source kept. */
+function attacksOnce(events: LiveEvent[]): LiveEvent[] {
+  const out: LiveEvent[] = [];
+  for (const e0 of [...events].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))) {
+    let e = e0;
+    for (let i = out.findIndex((x) => sameAttack(x, e)); i >= 0; i = out.findIndex((x) => sameAttack(x, e))) {
+      const [x] = out.splice(i, 1);
+      const [first, last] = x.date <= e.date ? [x, e] : [e, x];
+      // The day a quote names wins; otherwise the earlier one, as for a story read twice.
+      const date = [x, e].some((y) => namesDay(y, last.date)) ? last.date : first.date;
+      const defender = x.defender === e.defender ? x.defender : force(x);
+      const threat = x.threat === "unknown" ? e.threat : x.threat;
+      const known = new Set(x.sources.map((s) => s.url));
+      e = {
+        ...x,
+        id: eventId({ date, theater: x.theater, defender, threat }),
+        date,
+        defender,
+        threat,
+        systems: [...new Set([...x.systems, ...e.systems])],
+        usInvolved: x.usInvolved || e.usInvolved,
+        sources: [...x.sources, ...e.sources.filter((s) => !known.has(s.url))],
+      };
+    }
+    out.push(e);
+  }
+  return out;
 }
 
 /** Ties running totals reported by different outlets together. */

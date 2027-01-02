@@ -92,6 +92,14 @@ describe("munitions fired this round", () => {
     expect(interceptorsAtLeast([], round)).toBe(30);
     const thaad = entry({ munition: "thaad", label: "THAAD", role: "intercept" }, { count: 45 });
     expect(interceptorsAtLeast(roundUsage([thaad], FROM), round)).toBe(45);
+
+    // News times run hours off, so a later day counts as this round whatever its time. Jordan is
+    // under the same fire; Iran shooting down a drone isn't an intercept of Iran's fire.
+    const late = { ...ev("ballistic", 5), date: "2027-01-02" };
+    late.sources = [{ ...late.sources[0], posted: "2027-01-01T14:16:00Z" }];
+    const jordan = { ...ev("ballistic", 7), theater: "other" as const, defender: "Jordan" };
+    const iran = { ...ev("drone", 1), theater: "gulf" as const, defender: "Iran" };
+    expect(roundIntercepts([late, jordan, iran], FROM).intercepted).toEqual({ low: 12, high: 12 });
   });
 });
 
