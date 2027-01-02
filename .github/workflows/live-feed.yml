@@ -110,7 +110,7 @@ jobs:
       - name: Commit
         id: commit
         run: |
-          files="data/live/events.json data/live/state.json data/live/drone-claims.json"
+          files="data/live/events.json data/live/state.json data/live/drone-claims.json data/live/usage.json"
           mkdir -p "$RUNNER_TEMP/live" && cp $files "$RUNNER_TEMP/live/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -3,8 +3,10 @@
 import banner from "../../data/banner.json";
 import { href } from "../lib/site";
 import { formatDate } from "../lib/format";
-import { getDroneClaims, getLive } from "../lib/data";
+import { getDroneClaims, getLive, getUsage } from "../lib/data";
 import { latestHeadline } from "../lib/headline";
+import { interceptorsAtLeast, roundIntercepts, roundUsage } from "../lib/usage";
+import { fmt } from "../lib/format";
 
 const b = banner as {
   active: boolean;
@@ -19,6 +21,19 @@ const b = banner as {
 const live = getLive();
 const latest =
   b.active && b.liveHeadline ? latestHeadline(live.events, getDroneClaims().claims, live.updated, b.since) : undefined;
+// "So far" figures for the round, when the notice says when it began and the feed has counts.
+const lines = b.active && b.since ? roundUsage(getUsage().entries, b.since) : [];
+const round = b.active && b.since ? roundIntercepts(live.events, b.since) : undefined;
+const used = round ? interceptorsAtLeast(lines, round) : 0;
+const soFar = round
+  ? [
+      ...lines
+        .filter((l) => l.role === "strike" && l.count.low > 0)
+        .map((l) => `${fmt(l.count.low)}+ ${l.count.low === 1 || /s$/.test(l.label) ? l.label : `${l.label}s`} fired`),
+      ...(round.intercepted.low ? [`${fmt(round.intercepted.low)}+ drones and missiles shot down`] : []),
+      ...(used ? [`at least ${fmt(used)} interceptors used`] : []),
+    ]
+  : [];
 ---
 
 {b.active && (
@@ -29,6 +44,13 @@ const latest =
       {b.link && <a href={href(b.link.href)}>{b.link.label}</a>}
       <span class="small">Updated {formatDate(b.updated.slice(0, 10))}</span>
     </div>
+    {soFar.length > 0 && (
+      <div class="wrap latest">
+        <strong>So far, reported</strong>
+        <a href={href("/live/#round")}>{soFar.join(" · ")}</a>
+        <span class="small">unverified</span>
+      </div>
+    )}
     {latest && (
       <div class="wrap latest">
         <strong>Latest logged</strong>
