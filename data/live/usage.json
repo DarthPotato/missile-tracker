@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T10:19:04.078Z",
+  "updated": "2027-01-02T11:18:53.144Z",
   "entries": [
     {
       "id": "2027-01-02-bomb-moab-gbu-43-united-states-day",
@@ -166,6 +166,100 @@
           "count": 1,
           "qualifier": "exact",
           "quote": "The US dropped a GBU-43 \"Mother of All Bombs\" on an Iranian island"
+        },
+        {
+          "kind": "news",
+          "name": "dynamitenews.com",
+          "url": "https://www.dynamitenews.com/international/us-israel-iran-conflict-explained-weapons-used-targets-hit-and-damage-so-far",
+          "posted": "2027-01-01T20:59:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "which weapons including the MOAB bomb were used"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/video-shows-us-mother-of-all-bombs-strike-on-iran-what-is-the-gbu-43/ar-AA2kM3UN",
+          "posted": "2027-01-01T20:35:53.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "Video shows U.S. \"Mother of all Bombs\" strike on Iran"
+        },
+        {
+          "kind": "news",
+          "name": "newsbytesapp.com",
+          "url": "https://www.newsbytesapp.com/news/world/us-and-israel-launch-strikes-on-iran/story",
+          "posted": "2027-01-01T15:18:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "using weapons like the 'Mother of All Bombs' and Tomahawks"
+        },
+        {
+          "kind": "news",
+          "name": "theaviationist.com",
+          "url": "https://theaviationist.com/2027/01/02/footage-moab-drop-epic-fury/",
+          "posted": "2027-01-01T19:14:00.000Z",
+          "count": 1,
+          "qualifier": "exact",
+          "quote": "A GBU-43/B Massive Ordnance Air Blast (MOAB) bomb was dropped"
+        },
+        {
+          "kind": "news",
+          "name": "moneycontrol.com",
+          "url": "https://www.moneycontrol.com/world/see-you-soon-iran-s-father-of-missiles-warning-after-us-drops-mother-of-all-bombs-article-14115318.html",
+          "posted": "2027-01-02T00:44:00.000Z",
+          "count": 1,
+          "qualifier": "exact",
+          "countFrom": "US Central Command",
+          "quote": "American forces dropped a GBU-43 Massive Ordnance Air Blast bomb"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-tomahawk-united-states-day",
+      "date": "2027-01-01",
+      "munition": "tomahawk",
+      "label": "Tomahawk",
+      "role": "strike",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/us-fires-tomahawk-missiles-at-iran-centcom-releases-strike-video/vi-AA2kNQAy",
+          "posted": "2027-01-02T02:40:36.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "US fires Tomahawk missiles at Iran"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/other/us-navy-releases-video-of-tomahawk-missile-launches-during-fresh-iran-strikes/vi-AA2kMBzw",
+          "posted": "2027-01-01T21:24:33.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "US Navy destroyers launching Tomahawk land-attack cruise missiles"
+        },
+        {
+          "kind": "news",
+          "name": "newsbytesapp.com",
+          "url": "https://www.newsbytesapp.com/news/world/us-and-israel-launch-strikes-on-iran/story",
+          "posted": "2027-01-01T15:18:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "using weapons like the 'Mother of All Bombs' and Tomahawks"
+        },
+        {
+          "kind": "news",
+          "name": "manilatimes.net",
+          "url": "https://www.manilatimes.net/2027/01/02/videos/watch-us-releases-footage-of-carrier-strike-groups-launching-strikes-against-iran/2499954",
+          "posted": "2027-01-01T23:45:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "carrier strike groups launching fighter jets and Tomahawk"
         }
       ]
     },
@@ -230,6 +324,27 @@
           "qualifier": "at-least",
           "countFrom": "Washington Post",
           "quote": "US reportedly fired 850+ Tomahawk missiles on Iran"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-01-tomahawk-united-states-day",
+      "date": "2026-03-01",
+      "munition": "tomahawk",
+      "label": "Tomahawk",
+      "role": "strike",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "businessinsider.com",
+          "url": "https://www.businessinsider.com/us-burned-through-more-tomahawks-iran-may-need-for-china-2026-3",
+          "posted": "2026-03-01T02:09:00.000Z",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "burned through more of its limited Tomahawk stockpile in strikes on Iran"
         }
       ]
     }
