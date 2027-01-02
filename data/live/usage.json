@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T09:49:34.755Z",
+  "updated": "2027-01-02T09:52:57.395Z",
   "entries": [
     {
       "id": "2027-01-02-bomb-moab-gbu-43-united-states-day",
@@ -60,6 +60,42 @@
           "qualifier": "exact",
           "countFrom": "CENTCOM",
           "quote": "U.S. forces dropped a MOAB on Iranian territory"
+        },
+        {
+          "kind": "telegram",
+          "name": "OSINTdefender",
+          "url": "https://t.me/OSINTdefender/21046",
+          "posted": "2027-01-02T08:53:14+00:00",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "GBU-43/B MOAB strike"
+        },
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/38996",
+          "posted": "2027-01-02T00:57:59+00:00",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "America used the ‘MOAB’"
+        },
+        {
+          "kind": "telegram",
+          "name": "Middle East Spectator",
+          "url": "https://t.me/Middle_East_Spectator/39038",
+          "posted": "2027-01-02T02:36:20+00:00",
+          "count": null,
+          "qualifier": "unstated",
+          "quote": "MOAB on an island in the Strait of Hormuz, which they dropped out the back"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25372",
+          "posted": "2027-01-02T01:02:18+00:00",
+          "count": 1,
+          "qualifier": "exact",
+          "quote": "the United States uses a \"mother of all bombs\" against Iran"
         }
       ]
     },
