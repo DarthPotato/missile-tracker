@@ -82,10 +82,10 @@ export const MUNITION_LABEL: Record<(typeof MUNITION_IDS)[number], string> = {
 
 /** Bombs rare and large enough to log by name. Ordinary bombs are dropped by the hundred and aren't logged. */
 export const BIG_BOMBS: readonly { label: string; named: RegExp }[] = [
-  { label: "MOAB (GBU-43)", named: /gbu[\s\u2011-]?43|\bmoabs?\b|massive ordnance air blast|mother of all bombs/i },
-  { label: "MOP (GBU-57)", named: /gbu[\s\u2011-]?57|massive ordnance penetrator|\bMOPs?\b/ },
-  { label: "GBU-72", named: /gbu[\s\u2011-]?72/i },
-  { label: "GBU-28", named: /gbu[\s\u2011-]?28/i },
+  { label: "MOAB (GBU-43)", named: /gbu[\s\u2011/-]?43|\bmoabs?\b|massive ordnance air blast|mother of all bombs/i },
+  { label: "MOP (GBU-57)", named: /gbu[\s\u2011/-]?57|massive ordnance penetrator|\bMOPs?\b/ },
+  { label: "GBU-72", named: /gbu[\s\u2011/-]?72/i },
+  { label: "GBU-28", named: /gbu[\s\u2011/-]?28/i },
 ];
 
 /** The tracked missiles that are interceptors; the rest are strike weapons. */

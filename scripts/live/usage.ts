@@ -66,7 +66,7 @@ Log one entry per (item, weapon, side, day) where the item states a NUMBER of mi
 - interceptors fired at incoming missiles or drones: SM-3, SM-6, SM-2, THAAD, Patriot, Arrow, David's Sling, Iron Dome.
 
 Also log, with or without a number:
-- the named big bombs, when dropped: GBU-43 (MOAB, "mother of all bombs"), GBU-57 (MOP, Massive Ordnance Penetrator), GBU-72, GBU-28. One entry per bomb type and day. No other bombs.
+- the named big bombs, when dropped: GBU-43 (MOAB, "mother of all bombs"), GBU-57 (MOP, Massive Ordnance Penetrator), GBU-72, GBU-28. Log each item that reports the drop, even when other items report the same one. No other bombs.
 - Tomahawk, JASSM and PrSM, when the item says they were fired in this fighting but gives no number ("launched several Tomahawks"). Set count to null. Do this only when the item gives no number for that weapon.
 
 Skip: missiles Iran or its allies fired (those are logged elsewhere); counts of missiles shot down that don't say how many interceptors were fired; all other bombs, sorties, aircraft and targets hit ("struck 100 targets" is not a missile count); weapons that could be, will be or were not used; background on earlier strikes, such as the June 2025 bombing of Fordow or Afghanistan in 2017; stockpile, production, order and budget figures; missiles fired in Ukraine or by Russia; anything else with no number.
@@ -148,10 +148,10 @@ const SAYS_NUMBER = new RegExp(`\\b(${Object.keys(NUMBER_WORDS).join("|")})\\b`,
 
 /** Weapon and aircraft names hold digits that count nothing: GBU-43, SM-3, Arrow 3, B-2. */
 const withoutNames = (text: string) =>
-  text.replace(/\b(?:[a-z]{1,4}[\u2011-]?|(?:arrow|pac|sm|gbu)\s)\d+[a-z]?(?:\/[a-z])?\b/gi, " ");
+  text.replace(/\b(?:[a-z]{1,4}[\u2011-]?|(?:arrow|pac|sm|gbu)\s|gbu\/)\d+[a-z]?(?:\/[a-z])?\b/gi, " ");
 
 const A_BOMB =
-  /\b(?:an?|one|single)\s+(?:[\w,.-]+\s+){0,3}?["'“‘]?(?:gbu[\s\u2011-]?\d+|moab|mop|massive ordnance|mother of all bombs)(?!["'”’]?\s+(?:strikes?|attack|bombing|campaign))/i;
+  /\b(?:an?|one|single)\s+(?:[\w,.-]+\s+){0,3}?["'“‘]?(?:gbu[\s\u2011/-]?\d+|moab|mop|massive ordnance|mother of all bombs)(?!["'”’]?\s+(?:strikes?|attack|bombing|campaign))/i;
 
 /** A post worth sending to the usage extractor: a missile or interceptor with a number, or a strike missile or big bomb used. */
 export function mentionsMunitionsFired(text: string): boolean {
@@ -178,28 +178,30 @@ export function validateUsage(raw: Raw, items: Item[]): UsageEntry | string {
   const bomb = munition === "bomb" ? BIG_BOMBS.find((b) => b.named.test(raw.quote)) : undefined;
   if (munition === "bomb" && !bomb) return "quote doesn't name one of the big bombs";
   if (!bomb && !WEAPON_WORDS.test(raw.quote) && munition !== "other") return "quote doesn't name the weapon";
-  if (raw.count === null) {
+  // A big bomb was dropped, but the quote doesn't show it was one: log the drop with no number.
+  const count = bomb && raw.count === 1 && !quoteHasCount(raw.quote, 1) && !A_BOMB.test(raw.quote) ? null : raw.count;
+  if (count === null) {
     if (!bomb && !STRIKE_MISSILES[munition]?.test(raw.quote)) return "no number, and not a weapon logged without one";
     if (!USED_WORDS.test(raw.quote)) return "no number, and the quote doesn't say it was used";
   } else {
-    if (!quoteHasCount(raw.quote, raw.count) && !(bomb && raw.count === 1 && A_BOMB.test(raw.quote)))
-      return `quote doesn't hold the count ${raw.count}`;
-    if (!(raw.count >= 1 && raw.count <= 5000)) return `count ${raw.count} out of range`;
+    if (!quoteHasCount(raw.quote, count) && !(bomb && count === 1 && A_BOMB.test(raw.quote)))
+      return `quote doesn't hold the count ${count}`;
+    if (!(count >= 1 && count <= 5000)) return `count ${count} out of range`;
   }
   const posted = item.posted.slice(0, 10);
   const gap = (Date.parse(posted) - Date.parse(raw.date)) / 86_400_000;
   if (!(gap >= -1 && gap <= 3)) return `date ${raw.date} doesn't fit a post from ${posted}`;
   // The word for how many has to be in the quote too; otherwise the entry just says "no number".
-  const amount = raw.count === null ? raw.quote.match(AMOUNT_WORDS)?.[0].toLowerCase() : undefined;
+  const amount = count === null ? raw.quote.match(AMOUNT_WORDS)?.[0].toLowerCase() : undefined;
   const source: UsageSource = {
     kind: item.kind,
     name: item.name,
     url: item.url,
     posted: item.posted,
-    count: raw.count,
-    ...(raw.count !== null && raw.part ? { part: true as const } : {}),
+    count,
+    ...(count !== null && raw.part ? { part: true as const } : {}),
     ...(amount ? { amount } : {}),
-    qualifier: raw.count === null ? "unstated" : raw.qualifier === "unstated" ? "exact" : raw.qualifier,
+    qualifier: count === null ? "unstated" : raw.qualifier === "unstated" ? "exact" : raw.qualifier,
     ...(raw.countFrom?.trim() ? { countFrom: raw.countFrom.trim().slice(0, 80) } : {}),
     quote: raw.quote,
   };
