@@ -1,4 +1,69 @@
 {
-  "updated": null,
-  "entries": []
+  "updated": "2027-01-02T00:21:05.211Z",
+  "entries": [
+    {
+      "id": "2026-09-16-patriot-united-states-day",
+      "date": "2026-09-16",
+      "munition": "patriot",
+      "label": "Patriot",
+      "role": "intercept",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "outlookindia.com",
+          "url": "https://www.outlookindia.com/international/iran-missile-attack-us-fired-up-to-70-patriot-interceptors-in-jordan-report-says",
+          "posted": "2026-09-16T00:58:00.000Z",
+          "count": 70,
+          "qualifier": "at-most",
+          "quote": "US Fired Up To 70 Patriot Interceptors"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-16-thaad-united-states-day",
+      "date": "2026-09-16",
+      "munition": "thaad",
+      "label": "Thaad",
+      "role": "intercept",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "outlookindia.com",
+          "url": "https://www.outlookindia.com/international/iran-missile-attack-us-fired-up-to-70-patriot-interceptors-in-jordan-report-says",
+          "posted": "2026-09-16T00:58:00.000Z",
+          "count": 12,
+          "qualifier": "at-least",
+          "quote": "more than a dozen Thaad interceptors"
+        }
+      ]
+    },
+    {
+      "id": "2026-03-27-tomahawk-united-states-total",
+      "date": "2026-03-27",
+      "munition": "tomahawk",
+      "label": "Tomahawk",
+      "role": "strike",
+      "firedBy": "United States",
+      "cumulative": true,
+      "from": "2026-02-28",
+      "sources": [
+        {
+          "kind": "news",
+          "name": "trtworld.com",
+          "url": "https://www.trtworld.com/article/e84baa928b08",
+          "posted": "2026-03-27T13:10:00.000Z",
+          "count": 850,
+          "qualifier": "at-least",
+          "countFrom": "Washington Post",
+          "quote": "US reportedly fired 850+ Tomahawk missiles on Iran"
+        }
+      ]
+    }
+  ]
 }
