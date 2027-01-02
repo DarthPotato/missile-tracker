@@ -1,15 +1,9 @@
 ---
-// A static map of the Middle East: where intercepts were reported, where U.S.
-// jets were lost, and where Iran and the Houthis claim shoot-downs. Drawn at
-// build time from the same data as the Live and Losses pages; no map tiles,
-// no scripts, no tracking.
+// The map on its own page, with every report behind it listed underneath.
 import Base from "../layouts/Base.astro";
-import { geoMercator, geoPath, geoBounds } from "d3-geo";
-import { feature } from "topojson-client";
-import type { Topology, GeometryCollection } from "topojson-specification";
-import world from "world-atlas/countries-50m.json";
+import EventMap from "../components/EventMap.astro";
 import { getDroneClaims, getDrones, getLive } from "../lib/data";
-import { mapData, type Mark, type MarkKind } from "../lib/places";
+import { MARK_KINDS, MARK_LABEL, mapData } from "../lib/places";
 import { formatDate } from "../lib/format";
 import { href } from "../lib/site";
 
@@ -17,52 +11,7 @@ const live = getLive();
 const { jets } = getDrones();
 const { marks, unplaced } = mapData(live.events, jets, getDroneClaims().claims);
 
-const W = 760;
-const H = 620;
-// The region: the eastern Mediterranean to the Gulf of Oman, Turkey's south coast to Yemen.
-const WEST = 31,
-  EAST = 62,
-  SOUTH = 11,
-  NORTH = 39;
-// Fit the corners, not a polygon: d3 reads a polygon's winding as which side is inside.
-const projection = geoMercator().fitExtent(
-  [
-    [0, 0],
-    [W, H],
-  ],
-  {
-    type: "MultiPoint",
-    coordinates: [
-      [WEST, SOUTH],
-      [EAST, NORTH],
-    ],
-  },
-);
-const path = geoPath(projection).digits(1);
-const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
-const countries = feature(topo, topo.objects.countries).features.filter((f) => {
-  const [[w, s], [e, n]] = geoBounds(f);
-  return e > WEST - 5 && w < EAST + 5 && n > SOUTH - 5 && s < NORTH + 5;
-});
-const LABELS: [string, [number, number]][] = [
-  ["IRAN", [57.2, 31.2]],
-  ["IRAQ", [43.0, 33.4]],
-  ["SAUDI ARABIA", [43.8, 21.6]],
-  ["YEMEN", [47.0, 15.9]],
-  ["OMAN", [56.5, 20.5]],
-  ["SYRIA", [38.6, 35.2]],
-  ["JORDAN", [36.8, 30.6]],
-  ["EGYPT", [32.6, 26.0]],
-];
-
-const KIND: Record<MarkKind, { label: string; cls: string }> = {
-  intercept: { label: "Intercepts reported", cls: "m-int" },
-  "jet-lost": { label: "U.S. jets lost, confirmed", cls: "m-lost" },
-  claim: { label: "Shoot-downs claimed by Iran or the Houthis", cls: "m-claim" },
-};
-const radius = (m: Mark) => 5 + Math.sqrt(Math.max(1, m.count)) * 3;
-const order: MarkKind[] = ["intercept", "claim", "jet-lost"];
-const sorted = [...marks].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || b.count - a.count);
+const sorted = [...marks].sort((a, b) => b.count - a.count);
 ---
 
 <Base
@@ -84,50 +33,14 @@ const sorted = [...marks].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b
     </p>
   </header>
 
-  <figure class="card map">
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      role="img"
-      aria-label="Map of the Middle East with reported intercepts and aircraft losses"
-    >
-      <rect width={W} height={H} class="sea" />
-      {countries.map((f) => (
-        <path d={path(f) ?? ""} class="land" />
-      ))}
-      {LABELS.map(([name, at]) => {
-        const [x, y] = projection(at)!;
-        return (
-          <text x={x} y={y} text-anchor="middle" class="clabel">
-            {name}
-          </text>
-        );
-      })}
-      {sorted.map((m) => {
-        const [x, y] = projection(m.at)!;
-        return (
-          <g class={`mark ${KIND[m.kind].cls}`}>
-            <circle cx={x} cy={y} r={radius(m)} />
-            <title>{`${m.place}\n${m.lines.join("\n")}`}</title>
-          </g>
-        );
-      })}
-    </svg>
-    <figcaption class="legend small">
-      {order.map((k) => (
-        <span>
-          <i class={`sw ${KIND[k].cls}`} /> {KIND[k].label}
-        </span>
-      ))}
-      <span class="muted">Bigger circle, more aircraft or intercepts.</span>
-    </figcaption>
-  </figure>
+  <EventMap />
 
-  {order.map((k) => {
+  {MARK_KINDS.map((k) => {
     const list = sorted.filter((m) => m.kind === k);
     return (
       <section class="list">
         <h2>
-          <i class={`sw ${KIND[k].cls}`} /> {KIND[k].label}
+          <i class={`sw m-${k}`} /> {MARK_LABEL[k]}
         </h2>
         {list.length === 0 ? (
           <p class="small muted">
@@ -186,53 +99,6 @@ const sorted = [...marks].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b
     max-width: 62ch;
     margin: 0 0 8px;
   }
-  .map {
-    padding: 10px;
-    margin: 18px 0;
-  }
-  .map svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: var(--radius);
-  }
-  .sea {
-    fill: var(--wash);
-  }
-  .land {
-    fill: var(--surface);
-    stroke: var(--border);
-    stroke-width: 0.8;
-  }
-  .clabel {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    fill: var(--ink-3);
-    pointer-events: none;
-  }
-  .mark circle {
-    fill-opacity: 0.55;
-    stroke-width: 1.5;
-  }
-  .m-int circle {
-    fill: var(--series-1);
-    stroke: var(--series-1);
-  }
-  .m-lost circle {
-    fill: var(--critical);
-    stroke: var(--critical);
-  }
-  .m-claim circle {
-    fill: var(--warning);
-    stroke: var(--warning);
-    stroke-dasharray: 3 2;
-  }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    padding: 8px 4px 2px;
-  }
   .sw {
     display: inline-block;
     width: 11px;
@@ -240,10 +106,10 @@ const sorted = [...marks].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b
     border-radius: 50%;
     vertical-align: -1px;
   }
-  .sw.m-int {
+  .sw.m-intercept {
     background: var(--series-1);
   }
-  .sw.m-lost {
+  .sw.m-jet-lost {
     background: var(--critical);
   }
   .sw.m-claim {

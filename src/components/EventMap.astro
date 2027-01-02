@@ -1,0 +1,274 @@
+---
+// The Middle East map, with a choice of how far back to look: where intercepts
+// were reported, where U.S. jets were lost, and where Iran and the Houthis claim
+// shoot-downs. Drawn at build time and switched with plain radio buttons: no map
+// tiles, no scripts, no tracking. Used on the Live and Map pages.
+import { geoMercator, geoPath, geoBounds } from "d3-geo";
+import { feature } from "topojson-client";
+import type { Topology, GeometryCollection } from "topojson-specification";
+import world from "world-atlas/countries-50m.json";
+import { getDroneClaims, getDrones, getLive } from "../lib/data";
+import { MARK_KINDS, MARK_LABEL, mapData, placeCounts, since, type Mark } from "../lib/places";
+import { daysAgo } from "../lib/live";
+import { BUILD_DATE } from "../lib/scenario";
+
+interface Props {
+  /** The stretch shown first. */
+  show?: "d7" | "d30" | "all";
+}
+const { show = "all" } = Astro.props;
+
+const W = 760;
+const H = 620;
+// The region: the eastern Mediterranean to the Gulf of Oman, Turkey's south coast to Yemen.
+const WEST = 31,
+  EAST = 62,
+  SOUTH = 11,
+  NORTH = 39;
+// Fit the corners, not a polygon: d3 reads a polygon's winding as which side is inside.
+const projection = geoMercator().fitExtent(
+  [
+    [0, 0],
+    [W, H],
+  ],
+  {
+    type: "MultiPoint",
+    coordinates: [
+      [WEST, SOUTH],
+      [EAST, NORTH],
+    ],
+  },
+);
+const path = geoPath(projection).digits(1);
+const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
+const countries = feature(topo, topo.objects.countries).features.filter((f) => {
+  const [[w, s], [e, n]] = geoBounds(f);
+  return e > WEST - 5 && w < EAST + 5 && n > SOUTH - 5 && s < NORTH + 5;
+});
+const LABELS: [string, [number, number]][] = [
+  ["IRAN", [57.2, 31.2]],
+  ["IRAQ", [43.0, 33.4]],
+  ["SAUDI ARABIA", [43.8, 21.6]],
+  ["YEMEN", [47.0, 15.9]],
+  ["OMAN", [56.5, 20.5]],
+  ["SYRIA", [38.6, 35.2]],
+  ["JORDAN", [36.8, 30.6]],
+  ["EGYPT", [32.6, 26.0]],
+];
+
+const WINDOWS = [
+  { id: "d7", label: "7 days", said: "In the last 7 days", from: daysAgo(BUILD_DATE, 6) },
+  { id: "d30", label: "30 days", said: "In the last 30 days", from: daysAgo(BUILD_DATE, 29) },
+  { id: "all", label: "All", said: "Since the log began", from: "" },
+] as const;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const views = WINDOWS.map((w) => {
+  const { marks, unplaced } = mapData(...since(w.from, getLive().events, getDrones().jets, getDroneClaims().claims));
+  const sorted = [...marks].sort(
+    (a, b) => MARK_KINDS.indexOf(a.kind) - MARK_KINDS.indexOf(b.kind) || b.count - a.count,
+  );
+  const of = (kind: Mark["kind"], what: "events" | "count") =>
+    marks.filter((x) => x.kind === kind).reduce((n, x) => n + x[what], 0);
+  return {
+    ...w,
+    sorted,
+    places: placeCounts(marks),
+    summary: `${w.said}: ${plural(of("intercept", "events"), "intercept report", "intercept reports")}, ${plural(of("claim", "events"), "shoot-down claim", "shoot-down claims")} by Iran or the Houthis and ${plural(of("jet-lost", "count"), "confirmed U.S. jet loss", "confirmed U.S. jet losses")} on the map${unplaced.length ? `, plus ${unplaced.length} with no place given` : ""}.`,
+  };
+});
+const radius = (x: Mark) => 5 + Math.sqrt(Math.max(1, x.count)) * 3;
+---
+
+<figure class="card map">
+  {views.map((v) => (
+    <input class={`pick r-${v.id}`} type="radio" name="map-window" id={`map-${v.id}`} checked={v.id === show} />
+  ))}
+  <div class="picker small" role="group" aria-label="How far back the map looks">
+    {views.map((v) => (
+      <label class={`l-${v.id}`} for={`map-${v.id}`}>
+        {v.label}
+      </label>
+    ))}
+  </div>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label="Map of the Middle East with reported intercepts and aircraft losses"
+  >
+    <rect width={W} height={H} class="sea"></rect>
+    {countries.map((f) => (
+      <path d={path(f) ?? ""} class="land" />
+    ))}
+    {LABELS.map(([name, at]) => {
+      const [x, y] = projection(at)!;
+      return (
+        <text x={x} y={y} text-anchor="middle" class="clabel">
+          {name}
+        </text>
+      );
+    })}
+    {views.map((v) => (
+      <g class={`view v-${v.id}`}>
+        {v.sorted.map((x) => {
+          const [cx, cy] = projection(x.at)!;
+          return (
+            <g class={`mark m-${x.kind}`}>
+              <circle cx={cx} cy={cy} r={radius(x)} />
+              <title>{`${x.place}\n${x.lines.join("\n")}`}</title>
+            </g>
+          );
+        })}
+      </g>
+    ))}
+  </svg>
+  <figcaption class="small">
+    <div class="legend">
+      {MARK_KINDS.map((k) => (
+        <span>
+          <i class={`sw m-${k}`} /> {MARK_LABEL[k]}
+        </span>
+      ))}
+      <span class="muted">Bigger circle, more aircraft or intercepts.</span>
+    </div>
+    {views.map((v) => (
+      <div class={`view v-${v.id}`}>
+        <p>{v.summary}</p>
+        {v.places.length > 0 && (
+          <ul class="places" aria-label="Reports by place">
+            {v.places.map((p) => (
+              <li>
+                {p.place} <strong>{p.events}</strong>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))}
+  </figcaption>
+</figure>
+
+<style>
+  .map {
+    position: relative;
+    padding: 10px;
+    margin: 18px 0;
+  }
+  .pick {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .picker {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .picker label {
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .r-d7:checked ~ .picker .l-d7,
+  .r-d30:checked ~ .picker .l-d30,
+  .r-all:checked ~ .picker .l-all {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--page);
+    font-weight: 600;
+  }
+  .r-d7:focus-visible ~ .picker .l-d7,
+  .r-d30:focus-visible ~ .picker .l-d30,
+  .r-all:focus-visible ~ .picker .l-all {
+    outline: 2px solid var(--series-1);
+    outline-offset: 2px;
+  }
+  .view {
+    display: none;
+  }
+  .r-d7:checked ~ * .v-d7,
+  .r-d30:checked ~ * .v-d30,
+  .r-all:checked ~ * .v-all {
+    display: block;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+  }
+  .sea {
+    fill: var(--wash);
+  }
+  .land {
+    fill: var(--surface);
+    stroke: var(--border);
+    stroke-width: 0.8;
+  }
+  .clabel {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    fill: var(--ink-3);
+    pointer-events: none;
+  }
+  .mark circle {
+    fill-opacity: 0.55;
+    stroke-width: 1.5;
+  }
+  .m-intercept circle {
+    fill: var(--series-1);
+    stroke: var(--series-1);
+  }
+  .m-jet-lost circle {
+    fill: var(--critical);
+    stroke: var(--critical);
+  }
+  .m-claim circle {
+    fill: var(--warning);
+    stroke: var(--warning);
+    stroke-dasharray: 3 2;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 8px 4px 2px;
+  }
+  figcaption p {
+    margin: 10px 4px 0;
+  }
+  .places {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 4px 4px;
+    padding: 0;
+  }
+  .places li {
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--ink-2);
+  }
+  .places strong {
+    color: var(--ink);
+  }
+  .sw {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    vertical-align: -1px;
+  }
+  .sw.m-intercept {
+    background: var(--series-1);
+  }
+  .sw.m-jet-lost {
+    background: var(--critical);
+  }
+  .sw.m-claim {
+    background: var(--warning);
+  }
+</style>

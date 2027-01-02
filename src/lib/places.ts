@@ -67,7 +67,15 @@ export function locate(text: string | undefined): { name: string; at: LonLat } |
   return undefined;
 }
 
-export type MarkKind = "intercept" | "jet-lost" | "claim";
+/** In the order the legend and the lists give them. */
+export const MARK_KINDS = ["intercept", "claim", "jet-lost"] as const;
+export type MarkKind = (typeof MARK_KINDS)[number];
+
+export const MARK_LABEL: Record<MarkKind, string> = {
+  intercept: "Intercepts reported",
+  "jet-lost": "U.S. jets lost, confirmed",
+  claim: "Shoot-downs claimed by Iran or the Houthis",
+};
 
 export interface Mark {
   kind: MarkKind;
@@ -142,4 +150,24 @@ export function mapData(events: LiveEvent[], jets: DronesFile["jets"], claims: D
     else unplaced.push(line);
   }
   return { marks: [...marks.values()], unplaced };
+}
+
+/** What happened on or after `from` (YYYY-MM-DD; "" for everything), ready for mapData. */
+export function since(
+  from: string,
+  events: LiveEvent[],
+  jets: DronesFile["jets"],
+  claims: DroneClaim[],
+): Parameters<typeof mapData> {
+  const recent = <T extends { date: string }>(list: T[]) => list.filter((x) => x.date >= from);
+  return [recent(events), { ...jets, losses: recent(jets.losses) }, recent(claims)];
+}
+
+/** How many reports of any kind each place has, most first. */
+export function placeCounts(marks: Mark[]): { place: string; events: number }[] {
+  const n = new Map<string, number>();
+  for (const m of marks) n.set(m.place, (n.get(m.place) ?? 0) + m.events);
+  return [...n]
+    .map(([place, events]) => ({ place, events }))
+    .sort((a, b) => b.events - a.events || a.place.localeCompare(b.place));
 }

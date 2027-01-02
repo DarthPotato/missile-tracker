@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import LiveChart from "../components/LiveChart.astro";
 import LiveEventCard from "../components/LiveEventCard.astro";
+import EventMap from "../components/EventMap.astro";
 import RoundEstimate from "../components/RoundEstimate.astro";
 import { getLive } from "../lib/data";
 import {
@@ -51,13 +52,13 @@ const range = (c?: CountRange) =>
 ---
 
 <Base
-  title="Live missile and drone intercept log"
+  title="Live Iran war missile map and intercept log"
   crumbs={[{ name: "Live intercept log", path: "/live/" }]}
-  description="Missiles and drones reported shot down over the Gulf, Israel, the Red Sea and Ukraine, from Telegram channels and news, updated several times a day. Unverified."
+  description="Map and log of missiles and drones reported shot down in the Iran war, across the Gulf, Israel and the Red Sea, plus Ukraine. Read from Telegram and news several times a day. Unverified."
 >
   <header class="lhead">
     <div class="label warn">Unverified · updated every 6 hours</div>
-    <h1>Live missile and drone intercept log</h1>
+    <h1>Live missile map and intercept log</h1>
     <p class="lede">
       Drones and missiles reported shot down, read automatically from public Telegram channels and news headlines. It's
       current, but it isn't checked by a person, and early counts are often wrong. None of it feeds the stockpile
@@ -66,7 +67,11 @@ const range = (c?: CountRange) =>
     <p class="small muted">
       {live.updated ? (
         <>
-          Last read {formatDate(live.updated.slice(0, 10))}, {live.updated.slice(11, 16)} UTC.
+          Last read{" "}
+          <time datetime={live.updated} data-ago>
+            {formatDate(live.updated.slice(0, 10))}, {live.updated.slice(11, 16)} UTC
+          </time>
+          .
         </>
       ) : (
         "Not run yet."
@@ -74,9 +79,21 @@ const range = (c?: CountRange) =>
       <a href={href("/methodology/#live")}>How this works</a> · U.S. drones shot down are on the{" "}
       <a href={href("/losses/")}>aircraft losses page</a>
     </p>
+    <p class="small muted">This runs hours behind events. For warnings, follow your local official alerts.</p>
   </header>
 
   <RoundEstimate />
+
+  <section id="map">
+    <div class="section-head">
+      <h2>Where it's happening</h2>
+    </div>
+    <p class="muted small">
+      Only reports that give a count are logged, so a quiet map doesn't mean a quiet night. Intercepts sit on the
+      country that reported them. <a href={href("/map/")}>Every report behind the map</a>
+    </p>
+    <EventMap show="d30" />
+  </section>
 
   {groups.map((g) => {
     const e30 = filterEvents(g.events, since30);
