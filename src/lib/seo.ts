@@ -38,7 +38,12 @@ export interface Crumb {
 /** Turns a site-relative path into a full address. */
 type Absolute = (path: string) => string;
 
-export const person = { "@type": "Person", name: SITE.author.name, url: SITE.author.url };
+export const person = {
+  "@type": "Person",
+  "@id": `${SITE.author.url}#person`,
+  name: SITE.author.name,
+  url: SITE.author.url,
+};
 
 /** Home > … > this page, so a result shows where the page sits instead of a bare address. */
 export const breadcrumbLd = (crumbs: Crumb[], abs: Absolute) => ({

@@ -1,0 +1,103 @@
+---
+// A site-wide notice for breaking events, set in data/banner.json. Turn it off with "active": false.
+import banner from "../../data/banner.json";
+import { href } from "../lib/site";
+import { formatDate } from "../lib/format";
+import { getDroneClaims, getLive, getUsage } from "../lib/data";
+import { latestHeadline } from "../lib/headline";
+import { interceptorsAtLeast, roundIntercepts, roundUsage } from "../lib/usage";
+import { fmt } from "../lib/format";
+
+const b = banner as {
+  active: boolean;
+  updated: string;
+  text: string;
+  link?: { label: string; href: string };
+  /** Show the newest item the live feed logged under the notice. */
+  liveHeadline?: boolean;
+  /** When the round of fighting the notice is about began (ISO); the headline only shows items since. */
+  since?: string;
+};
+const live = getLive();
+const latest =
+  b.active && b.liveHeadline ? latestHeadline(live.events, getDroneClaims().claims, live.updated, b.since) : undefined;
+// "So far" figures for the round, when the notice says when it began and the feed has counts.
+const lines = b.active && b.since ? roundUsage(getUsage().entries, b.since) : [];
+const round = b.active && b.since ? roundIntercepts(live.events, b.since) : undefined;
+const used = round ? interceptorsAtLeast(lines, round) : 0;
+const soFar = round
+  ? [
+      ...lines
+        .filter((l) => l.role === "strike" && l.count.low > 0)
+        .map((l) => `${fmt(l.count.low)}+ ${l.count.low === 1 || /s$/.test(l.label) ? l.label : `${l.label}s`} fired`),
+      ...(round.intercepted.low ? [`${fmt(round.intercepted.low)}+ drones and missiles shot down`] : []),
+      ...(used ? [`at least ${fmt(used)} interceptors used`] : []),
+    ]
+  : [];
+---
+
+{b.active && (
+  <div class="news-banner" role="status">
+    <div class="wrap">
+      <strong>Breaking</strong>
+      <span>{b.text}</span>
+      {b.link && <a href={href(b.link.href)}>{b.link.label}</a>}
+      <span class="small">Updated {formatDate(b.updated.slice(0, 10))}</span>
+    </div>
+    {soFar.length > 0 && (
+      <div class="wrap latest">
+        <strong>So far, reported</strong>
+        <a href={href("/live/#round")}>{soFar.join(" · ")}</a>
+        <span class="small">unverified</span>
+      </div>
+    )}
+    {latest && (
+      <div class="wrap latest">
+        <strong>Latest logged</strong>
+        <a href={href("/live/")}>{latest.text}</a>
+        <span class="small">
+          <time datetime={latest.at} data-ago>
+            {new Date(latest.at).toISOString().slice(0, 16).replace("T", " ")} UTC
+          </time>{" "}
+          · unverified
+        </span>
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  // "20 minutes ago" from the post's time; the UTC time stays if this doesn't run.
+  for (const t of document.querySelectorAll<HTMLTimeElement>("time[data-ago]")) {
+    const mins = Math.round((Date.now() - Date.parse(t.dateTime)) / 60_000);
+    if (!Number.isFinite(mins) || mins < 0 || mins >= 2880) continue;
+    t.textContent = mins < 60 ? `${mins} minute${mins === 1 ? "" : "s"} ago` : `${Math.round(mins / 60)} hours ago`;
+  }
+</script>
+
+<style>
+  .news-banner .latest {
+    padding-top: 0;
+  }
+  .news-banner {
+    background: color-mix(in srgb, var(--critical) 12%, var(--page));
+    border-bottom: 1px solid color-mix(in srgb, var(--critical) 40%, transparent);
+    font-size: 0.9rem;
+  }
+  .news-banner .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    align-items: baseline;
+    padding-block: 0.55rem;
+  }
+  .news-banner strong {
+    color: var(--critical);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+  }
+  .news-banner .small {
+    color: var(--ink-3);
+  }
+</style>

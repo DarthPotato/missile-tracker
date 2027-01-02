@@ -25,7 +25,8 @@ const STOCK_WORDS =
   /\b(stockpile|stockpiles|inventor(y|ies)|interceptors?|munitions?|expended|depleted|shortfall|replenish|winchester)\b/i;
 
 export function looksRelevant(text: string): boolean {
-  return MUNITION_WORDS.test(text) && STOCK_WORDS.test(text);
+  // A first report of strikes on Cuba ("U.S. fires Tomahawks at Cuba") rarely says "stockpile", but it's U.S. use.
+  return MUNITION_WORDS.test(text) && (STOCK_WORDS.test(text) || /\bcuba\b/i.test(text));
 }
 
 /** CSIS titles rarely name a missile ("Munitions Shortages After Epic Fury"), so a looser topic match lets the article decide. */
@@ -120,6 +121,9 @@ export async function bing(): Promise<FeedItem[]> {
     "SM-6 SM-3 interceptors Navy",
     "JASSM stockpile",
     "munitions stockpile Iran war",
+    // The U.S. has threatened strikes on Cuba since December 2026; catch first reports of missiles used there.
+    "Tomahawk Cuba strike",
+    "US missile strikes Cuba",
     // CSIS publishes the main estimates but blocks GitHub's servers; search for its new pieces.
     "site:csis.org munitions",
     "site:csis.org interceptors",
@@ -169,6 +173,7 @@ export async function gdelt(): Promise<FeedItem[]> {
     '(Tomahawk OR JASSM OR "Precision Strike Missile") (stockpile OR inventory OR expended)',
     '("SM-3" OR "SM-6" OR "Standard Missile") (stockpile OR inventory OR interceptors)',
     '"munitions stockpile" Iran',
+    '(Tomahawk OR JASSM OR "cruise missiles") Cuba (strike OR strikes OR fired)',
   ];
   const out: FeedItem[] = [];
   for (const q of queries) {

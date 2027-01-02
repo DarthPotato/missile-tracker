@@ -65,7 +65,9 @@ export function claimKey(c: Pick<DroneClaim, "date" | "aircraft" | "tally" | "mo
 /** "F-35A Lightning II", "f35", "F 35" -> "f-35": enough to tell one claimed jet type from another. */
 export function jetModel(model: string | undefined): string {
   const m = (model ?? "").toLowerCase().match(/\b(f\/a|[fab])[\s-]?(\d{1,2})/);
-  return m ? `${m[1]}-${m[2]}` : "jet";
+  if (!m) return "jet";
+  // The Navy's F/A-18 often goes by "F-18" in reports: the same jet.
+  return m[1] === "f" && m[2] === "18" ? "f/a-18" : `${m[1]}-${m[2]}`;
 }
 
 /** Who reports a U.S. loss rather than claiming one: U.S. officials, allies and the U.S. press. */
@@ -123,7 +125,12 @@ export function mergeClaims(existing: DroneClaim[], incoming: DroneClaim[]): Dro
   for (const c of incoming) {
     // A report with a running total and one without, on the same day, are the same claim.
     const cur =
-      out.find((x) => claimKey(x) === claimKey(c)) ??
+      // The same running total is the same claim, unless the two are days apart: then a relay miscounted.
+      out.find(
+        (x) =>
+          claimKey(x) === claimKey(c) &&
+          (c.tally === null || Math.abs(Date.parse(x.date) - Date.parse(c.date)) <= 3 * DAY_MS),
+      ) ??
       (c.aircraft === "jet"
         ? undefined
         : out.find((x) => x.aircraft === c.aircraft && x.date === c.date && (x.tally === null || c.tally === null))) ??
@@ -165,8 +172,11 @@ export interface Tally {
 
 /**
  * The claimed running total: start from the sourced baseline, then walk the
- * log forward. A claim that states its running total resets the count to it
- * (never down); one that doesn't adds its count.
+ * log forward. A claim that states the claimant's running total sets the count
+ * to it, even below the running sum: Iran's own count already includes claims
+ * that reached the log without a number, so adding those on top would count them
+ * twice. It never goes below an earlier stated count, so a stale number reported
+ * late can't pull it down. A claim without a number adds its count.
  */
 export function claimedTotal(
   base: DroneFigure | undefined,
@@ -174,12 +184,14 @@ export function claimedTotal(
   aircraft: DroneId,
 ): Tally | undefined {
   let total = base?.value ?? 0;
+  let lastTally = total;
   let asOf = base?.asOf ?? "";
   const after = claims
     .filter((c) => c.aircraft === aircraft && (!base || c.date > base.asOf))
     .sort((a, b) => a.date.localeCompare(b.date));
   for (const c of after) {
-    total = c.tally !== null ? Math.max(total, c.tally) : total + c.count;
+    if (c.tally !== null) total = lastTally = Math.max(c.tally, lastTally);
+    else total += c.count;
     asOf = c.date;
   }
   return base || after.length ? { value: total, asOf } : undefined;
@@ -292,10 +304,12 @@ export function lossSeries(d: Drone, claims: DroneClaim[]): { us: SeriesPoint[];
   const base = lossesBy(d, "adversary").at(-1);
   if (base) claimed.push({ date: base.asOf, value: base.value, label: base.by });
   let total = base?.value ?? 0;
+  let lastTally = total;
   for (const c of claims
     .filter((c) => c.aircraft === d.id && (!base || c.date > base.asOf))
     .sort((a, b) => a.date.localeCompare(b.date))) {
-    total = c.tally !== null ? Math.max(total, c.tally) : total + c.count;
+    if (c.tally !== null) total = lastTally = Math.max(c.tally, lastTally);
+    else total += c.count;
     claimed.push({ date: c.date, value: total, label: c.claimant });
   }
   return { us, claimed };

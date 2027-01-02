@@ -7,6 +7,9 @@ import aircraftPhotosJson from "../../data/aircraft-photos.json";
 import liveJson from "../../data/live/events.json";
 import dronesJson from "../../data/drones.json";
 import droneClaimsJson from "../../data/live/drone-claims.json";
+import usageJson from "../../data/live/usage.json";
+import bannerJson from "../../data/banner.json";
+import { UsageFile, mergeUsage } from "./usage";
 import { LiveFile, mergeEvents } from "./live";
 import { DroneClaimsFile, isAdversaryClaim, mergeClaims } from "./drones";
 import type { ImageMetadata } from "astro";
@@ -104,4 +107,21 @@ export function getAircraftPhoto(id: AircraftId | undefined): { photo: Photo; im
 
 export function getAllAircraftPhotos(): [AircraftId, Photo][] {
   return Object.entries(aircraftPhotos) as [AircraftId, Photo][];
+}
+
+let usage: UsageFile | undefined;
+
+/** Munitions reported fired, from the live feed (data/live/usage.json). Unverified. */
+export function getUsage(): UsageFile {
+  if (!usage) {
+    const file = UsageFile.parse(usageJson);
+    usage = { ...file, entries: mergeUsage(file.entries, []) };
+  }
+  return usage;
+}
+
+/** When the round of fighting the site-wide notice is about began, if the notice is up and says. */
+export function getRoundStart(): string | undefined {
+  const b = bannerJson as { active: boolean; since?: string };
+  return b.active && b.since ? b.since : undefined;
 }

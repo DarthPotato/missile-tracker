@@ -2,7 +2,9 @@
 // queries in data/live/sources.json, have Claude Haiku log intercept counts,
 // throw out anything not quoted verbatim, merge into data/live/events.json.
 // Posts that name a U.S. MQ-9 or MQ-1 also go through a second pass that logs
-// shoot-down claims into data/live/drone-claims.json.
+// shoot-down claims into data/live/drone-claims.json, and posts that name a
+// missile or interceptor with a number go through a third that logs munitions
+// fired into data/live/usage.json.
 //
 // Unlike the stockpile watch, this publishes without a review step: the site
 // labels every figure as unverified and keeps it out of the vetted numbers.
@@ -30,11 +32,14 @@ import { extractEvents, type Item } from "./extract.ts";
 import { extractClaims, mentionsUsAircraft } from "./losses.ts";
 import { archiveNews } from "./news-archive.ts";
 import { DroneClaimsFile, isAdversaryClaim, mergeClaims } from "../../src/lib/drones.ts";
+import { extractUsage, mentionsMunitionsFired } from "./usage.ts";
+import { UsageFile, mergeUsage } from "../../src/lib/usage.ts";
 
 const DIR = path.join(ROOT, "data", "live");
 const EVENTS = path.join(DIR, "events.json");
 const CLAIMS = path.join(DIR, "drone-claims.json");
 const STATE = path.join(DIR, "state.json");
+const USAGE = path.join(DIR, "usage.json");
 const OUT = path.join(ROOT, "pipeline-out");
 // The log keeps everything: it's the history. No rolling window.
 const BATCH = 15;
@@ -55,6 +60,8 @@ interface Sources {
   droneQueries?: string[];
   /** Searches of the GDELT news archive, for a news backfill: launch counts governments gave. */
   archiveQueries?: string[];
+  /** Searches for munitions fired (Tomahawks, interceptors); only headlines naming one with a number are kept. */
+  usageQueries?: string[];
 }
 interface State {
   lastPost: Record<string, number>;
@@ -111,6 +118,8 @@ async function main() {
   const log = LiveFile.parse(read(EVENTS, { updated: null, events: [] }));
   const claimLog = DroneClaimsFile.parse(read(CLAIMS, { updated: null, claims: [] }));
   const droneItems: Item[] = [];
+  const usageLog = UsageFile.parse(read(USAGE, { updated: null, entries: [] }));
+  const usageItems: Item[] = [];
   const lines: string[] = [];
 
   const items: Item[] = [];
@@ -177,6 +186,17 @@ async function main() {
           text: p.text,
           video: p.video,
         });
+      // A claims-only backfill looks for nothing else.
+      if (!claimsOnlyHere)
+        for (const p of posts.filter((p) => mentionsMunitionsFired(p.text)))
+          usageItems.push({
+            kind: "telegram",
+            name: ch.name,
+            url: p.url,
+            posted: p.posted,
+            official: ch.official,
+            text: p.text,
+          });
       for (const p of kept)
         items.push({
           kind: "telegram",
@@ -209,6 +229,14 @@ async function main() {
   // Intercept headlines that name a Reaper count too.
   droneItems.push(...droneNews, ...newsItems.filter((n) => mentionsUsAircraft(n.text)));
   lines.push(`- News: ${droneNews.length} new headlines naming an MQ-9, MQ-1 or U.S. jet`);
+  const usageNews = claimsOnly
+    ? []
+    : (await news(sources.usageQueries ?? [], seenNews, mentionsMunitionsFired)).filter(
+        (u) => !newsItems.some((n) => n.url === u.url) && !droneNews.some((d) => d.url === u.url),
+      );
+  // Headlines already fetched for intercepts or drones that name munitions fired too.
+  usageItems.push(...usageNews, ...[...newsItems, ...droneNews].filter((n) => mentionsMunitionsFired(n.text)));
+  if (!claimsOnly) lines.push(`- News: ${usageNews.length} new headlines naming missiles or interceptors fired`);
   const archived: Item[] = [];
   if (newsOnly && since) {
     const known = new Set([...seenNews, ...items.map((i) => i.url), ...droneNews.map((d) => d.url)]);
@@ -227,6 +255,8 @@ async function main() {
     console.log(lines.join("\n"));
     for (const it of items)
       console.log(`  ${it.kind} ${it.name} ${it.posted} ${it.text.slice(0, 100).replace(/\n/g, " ")}`);
+    for (const it of usageItems)
+      console.log(`  munitions ${it.kind} ${it.name} ${it.posted} ${it.text.slice(0, 100).replace(/\n/g, " ")}`);
     for (const it of droneItems)
       console.log(`  drone ${it.kind} ${it.name} ${it.posted} ${it.text.slice(0, 100).replace(/\n/g, " ")}`);
     return;
@@ -298,6 +328,30 @@ async function main() {
       JSON.stringify(DroneClaimsFile.parse({ updated: new Date().toISOString(), claims }), null, 2) + "\n",
     );
 
+  let usage = mergeUsage(usageLog.entries, []);
+  let used = 0;
+  for (let i = 0; i < usageItems.length; i += BATCH) {
+    const batch = usageItems.slice(i, i + BATCH);
+    try {
+      const res = await extractUsage(batch);
+      const before = usage.length;
+      usage = mergeUsage(usage, res.entries);
+      used += res.entries.length;
+      lines.push(
+        `- Munitions batch ${i / BATCH + 1}: ${res.entries.length} counts of missiles fired (${usage.length - before} new, rest merged as extra sources)`,
+      );
+      dropped.push(...res.dropped.map((d) => `  - ${d.item}: ${d.reason}`));
+    } catch (e) {
+      lines.push(`- Munitions batch ${i / BATCH + 1}: extraction failed (${(e as Error).message})`);
+      for (const it of batch) failed.add(it.url);
+    }
+  }
+  if (usageItems.length || !usageLog.updated)
+    writeFileSync(
+      USAGE,
+      JSON.stringify(UsageFile.parse({ updated: new Date().toISOString(), entries: usage }), null, 2) + "\n",
+    );
+
   writeFileSync(
     EVENTS,
     JSON.stringify(LiveFile.parse({ updated: new Date().toISOString(), events, totals: runningTotals }), null, 2) +
@@ -318,7 +372,8 @@ async function main() {
     lines.push(
       `- Failed batches: ${retry.length} items will be read again next run${failed.size > retry.length ? `, ${failed.size - retry.length} given up on after a second failure` : ""}`,
     );
-  for (const it of [...newsItems, ...droneNews, ...archived]) if (!retry.includes(it.url)) seenNews.add(it.url);
+  for (const it of [...newsItems, ...droneNews, ...usageNews, ...archived])
+    if (!retry.includes(it.url)) seenNews.add(it.url);
   writeFileSync(
     STATE,
     JSON.stringify({ lastPost: newLast, seenNews: [...seenNews].slice(-500), retry }, null, 2) + "\n",
@@ -326,7 +381,7 @@ async function main() {
 
   mkdirSync(OUT, { recursive: true });
   const summary = [
-    `Live feed run ${new Date().toISOString()}: ${added} events logged, ${claimed} drone shoot-down claims`,
+    `Live feed run ${new Date().toISOString()}: ${added} events logged, ${claimed} drone shoot-down claims, ${used} counts of missiles fired`,
     "",
     ...lines,
     ...(dropped.length ? ["", "Thrown out:", ...dropped] : []),

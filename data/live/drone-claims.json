@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-27T23:15:11.974Z",
+  "updated": "2027-01-02T01:38:54.913Z",
   "claims": [
     {
-      "id": "mq9-2026-12-24",
+      "id": "mq9-tally-61",
       "date": "2026-12-24",
       "aircraft": "mq9",
       "claimant": "IRGC",
       "place": "Persian Gulf",
       "count": 1,
-      "tally": null,
+      "tally": 61,
       "video": true,
       "usConfirmed": false,
       "sources": [
@@ -25,13 +25,6 @@
           "url": "https://www.msn.com/en-in/news/other/on-cam-4th-us-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/vi-AA2kh8tr",
           "posted": "2026-12-24T13:16:01.000Z",
           "quote": "shot down another American MQ-9 Reaper drone over southern Iran"
-        },
-        {
-          "kind": "news",
-          "name": "timesofislamabad.com",
-          "url": "https://timesofislamabad.com/25-12-2026/iran-aerospace-forces-reportedly-down-us-mq-9-drone-near-port-city-jask/",
-          "posted": "2026-12-24T16:00:00.000Z",
-          "quote": "The IRGC aerospace forces said they shot down a US MQ-9 Reaper drone near the Iranian port city of Jask on Dec 24, 2026."
         },
         {
           "kind": "news",
@@ -53,6 +46,13 @@
           "url": "https://economictimes.indiatimes.com/news/international/world-news/on-cam-4th-u-s-naval-drone-destroyed-iran-announces-another-mq-9-shootdown-near-strait-of-hormuz/videoshow/137021050.cms",
           "posted": "2026-12-24T07:46:00.000Z",
           "quote": "shot down another American MQ-9 Reaper drone over southern Iran"
+        },
+        {
+          "kind": "news",
+          "name": "anews.com.tr",
+          "url": "https://www.anews.com.tr/middle-east/2026/12/24/iran-says-electronic-warfare-operation-brought-down-us-drone-over-gulf",
+          "posted": "2026-12-24T15:24:00.000Z",
+          "quote": "it had brought down a US MQ-9 Reaper drone over the Gulf"
         }
       ]
     },
@@ -73,6 +73,54 @@
           "url": "https://ilkha.com/english/world/iran-says-it-shoots-down-us-mq-1-drone-over-strait-of-hormuz-584465",
           "posted": "2026-12-23T16:00:00.000Z",
           "quote": "have shot down a US MQ-1 drone over the eastern Strait of Hormuz"
+        }
+      ]
+    },
+    {
+      "id": "mq9-tally-60",
+      "date": "2026-12-23",
+      "aircraft": "mq9",
+      "claimant": "IRGC",
+      "place": "Jask",
+      "count": 1,
+      "tally": 60,
+      "video": false,
+      "usConfirmed": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "en.royanews.tv",
+          "url": "https://en.royanews.tv/news/77577/IRGC-says-it-shot-down-60th-US-MQ-9-drone-over-southern-Iran",
+          "posted": "2026-12-23T23:41:00.000Z",
+          "quote": "IRGC says it shot down 60th US MQ-9 drone over southern Iran"
+        },
+        {
+          "kind": "news",
+          "name": "en.apa.az",
+          "url": "https://en.apa.az/asia/irans-irgc-says-it-has-downed-60th-us-mq-9-drone-544136",
+          "posted": "2026-12-23T12:32:00.000Z",
+          "quote": "Iran's IRGC says it has downed 60th US MQ-9 drone"
+        },
+        {
+          "kind": "news",
+          "name": "en.irna.ir",
+          "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask",
+          "posted": "2026-12-24T03:39:00.000Z",
+          "quote": "IRGC downs 60th US MQ-9 drone near Jask"
+        },
+        {
+          "kind": "news",
+          "name": "timesofindia.indiatimes.com",
+          "url": "https://timesofindia.indiatimes.com/videos/international/iran-claims-60th-mq-9-drone-shot-down-in-stunning-new-strike/videoshow/137026707.cms",
+          "posted": "2026-12-24T22:30:00.000Z",
+          "quote": "announcing that its air defence forces shot down the 60th American MQ-9 Reaper drone near the strategic coastal city of Jask"
+        },
+        {
+          "kind": "news",
+          "name": "timesofislamabad.com",
+          "url": "https://timesofislamabad.com/25-12-2026/iran-aerospace-forces-reportedly-down-us-mq-9-drone-near-port-city-jask/",
+          "posted": "2026-12-24T16:00:00.000Z",
+          "quote": "The IRGC aerospace forces said they shot down a US MQ-9 Reaper drone near the Iranian port city of Jask on Dec 24, 2026."
         }
       ]
     },
@@ -335,6 +383,13 @@
           "url": "https://t.me/tabzlive/112899",
           "posted": "2026-12-13T09:19:54+00:00",
           "quote": "the U.S. military lost another MQ-9 reconnaissance and combat drone overnight"
+        },
+        {
+          "kind": "telegram",
+          "name": "Fotros Resistance",
+          "url": "https://t.me/FotrosResistancee/25012",
+          "posted": "2026-12-13T09:29:27+00:00",
+          "quote": "another MQ-9 drone was also shot down last night, marking the 60th MQ-9 drone kill"
         }
       ]
     },
@@ -418,54 +473,6 @@
           "url": "https://www.dawn.com/news/2050789/iranian-air-defence-shoots-down-us-mq-9-drone",
           "posted": "2026-12-12T10:16:00.000Z",
           "quote": "Iranian air defence shoots down US MQ-9 drone"
-        }
-      ]
-    },
-    {
-      "id": "mq9-tally-60",
-      "date": "2026-12-12",
-      "aircraft": "mq9",
-      "claimant": "Iran",
-      "place": "Jask",
-      "count": 1,
-      "tally": 60,
-      "video": false,
-      "usConfirmed": false,
-      "sources": [
-        {
-          "kind": "telegram",
-          "name": "Fotros Resistance",
-          "url": "https://t.me/FotrosResistancee/25012",
-          "posted": "2026-12-13T09:29:27+00:00",
-          "quote": "another MQ-9 drone was also shot down last night, marking the 60th MQ-9 drone kill"
-        },
-        {
-          "kind": "news",
-          "name": "en.royanews.tv",
-          "url": "https://en.royanews.tv/news/77577/IRGC-says-it-shot-down-60th-US-MQ-9-drone-over-southern-Iran",
-          "posted": "2026-12-23T23:41:00.000Z",
-          "quote": "IRGC says it shot down 60th US MQ-9 drone over southern Iran"
-        },
-        {
-          "kind": "news",
-          "name": "en.apa.az",
-          "url": "https://en.apa.az/asia/irans-irgc-says-it-has-downed-60th-us-mq-9-drone-544136",
-          "posted": "2026-12-23T12:32:00.000Z",
-          "quote": "Iran's IRGC says it has downed 60th US MQ-9 drone"
-        },
-        {
-          "kind": "news",
-          "name": "en.irna.ir",
-          "url": "https://en.irna.ir/news/86357968/IRGC-downs-60th-US-MQ-9-drone-near-Jask",
-          "posted": "2026-12-24T03:39:00.000Z",
-          "quote": "IRGC downs 60th US MQ-9 drone near Jask"
-        },
-        {
-          "kind": "news",
-          "name": "timesofindia.indiatimes.com",
-          "url": "https://timesofindia.indiatimes.com/videos/international/iran-claims-60th-mq-9-drone-shot-down-in-stunning-new-strike/videoshow/137026707.cms",
-          "posted": "2026-12-24T22:30:00.000Z",
-          "quote": "announcing that its air defence forces shot down the 60th American MQ-9 Reaper drone near the strategic coastal city of Jask"
         }
       ]
     },
@@ -839,6 +846,13 @@
           "url": "https://www.albawaba.com/news/video-iran-shoots-down-mq-9-mq-1-us-1641876",
           "posted": "2026-11-21T23:15:00.000Z",
           "quote": "Video: Iran shoots down MQ-9, MQ-1 US drones"
+        },
+        {
+          "kind": "news",
+          "name": "trend.az",
+          "url": "https://www.trend.az/iran/4249206.html",
+          "posted": "2026-11-21T06:53:00.000Z",
+          "quote": "Iran's Islamic Revolutionary Guard Corps (IRGC) has said it shot down a US military MQ-1 unmanned aerial vehicle (UAV)"
         }
       ]
     },
@@ -1486,6 +1500,13 @@
           "url": "https://www.msn.com/en-xl/news/other/iran-says-it-shot-down-us-mq-1-drone-over-qeshm-islandpublished-on-november-7-2026-4-06-am/ar-AA2gVbZ7",
           "posted": "2026-11-06T20:36:00.000Z",
           "quote": "said Friday that it had intercepted and destroyed a US MQ-1 reconnaissance and combat drone"
+        },
+        {
+          "kind": "news",
+          "name": "dailytimes.com.pk",
+          "url": "https://dailytimes.com.pk/1577899/iran-says-it-shot-down-us-mq-1-drone-over-qeshm-island/",
+          "posted": "2026-11-06T15:07:00.000Z",
+          "quote": "Iran says it shot down US MQ-1 drone over Qeshm Island"
         }
       ]
     },
@@ -1929,6 +1950,13 @@
           "url": "https://www.jpost.com/middle-east/iran-news/article-908990",
           "posted": "2026-09-17T14:06:00.000Z",
           "quote": "claims by regime state broadcaster Islamic Republic of Iran Broadcasting (IRIB) on Tuesday that Iran shot down an MQ-1 drone over the Strait of Hormuz"
+        },
+        {
+          "kind": "news",
+          "name": "jpost.com",
+          "url": "https://www.jpost.com/middle-east/iran-news/article-908698",
+          "posted": "2026-09-15T12:20:00.000Z",
+          "quote": "Iran's air defense shot down a US military MQ-1"
         }
       ]
     },
@@ -2967,6 +2995,13 @@
           "url": "https://www.msn.com/en-in/news/world/iran-claims-to-have-shot-down-us-mq-9-drone-over-gulf-region-amid-peace-talks/ar-AA244Y97",
           "posted": "2026-05-26T07:54:00.000Z",
           "quote": "Iran claims to have shot down US MQ-9 drone over Gulf region"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-in/news/world/us-iran-war-latest-news-is-middle-east-heading-for-bigger-conflict-after-iran-claims-us-mq-9-reaper-drone-shot-down/ar-AA244TqD",
+          "posted": "2026-05-26T07:20:00.000Z",
+          "quote": "Iran claims US MQ-9 Reaper drone shot down"
         }
       ]
     },
@@ -3547,12 +3582,12 @@
       ]
     },
     {
-      "id": "jet-2026-03-25-f-18",
+      "id": "jet-2026-03-25-f-a-18",
       "date": "2026-03-25",
       "aircraft": "jet",
       "model": "F-18",
       "claimant": "IRGC",
-      "place": "",
+      "place": "Iran",
       "count": 1,
       "tally": null,
       "video": true,
@@ -3564,21 +3599,7 @@
           "url": "https://sundayguardianlive.com/world/fact-check-did-iran-shot-down-us-f18-fighter-jet-heres-what-centcom-fact-checks-of-viral-irgc-claims-watch-179233/",
           "posted": "2026-03-25T23:45:00.000Z",
           "quote": "Iran claims it shot down a US F‑18 fighter jet and shares video"
-        }
-      ]
-    },
-    {
-      "id": "jet-2026-03-25-f-a-18",
-      "date": "2026-03-25",
-      "aircraft": "jet",
-      "model": "F/A-18",
-      "claimant": "IRGC",
-      "place": "Iran",
-      "count": 1,
-      "tally": null,
-      "video": true,
-      "usConfirmed": false,
-      "sources": [
+        },
         {
           "kind": "telegram",
           "name": "Tabz Live News",

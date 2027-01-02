@@ -60,7 +60,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          MIN_GAP_MINUTES: 330
+          # Set the repository variable LIVE_FEED_GAP_MINUTES (say 55) to run about hourly while fighting is heavy.
+          MIN_GAP_MINUTES: ${{ vars.LIVE_FEED_GAP_MINUTES || 330 }}
         run: |
           if [ "$EVENT" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           updated=$(gh api "repos/${{ github.repository }}/contents/data/live/events.json?ref=main" \
@@ -109,7 +110,7 @@ jobs:
       - name: Commit
         id: commit
         run: |
-          files="data/live/events.json data/live/state.json data/live/drone-claims.json"
+          files="data/live/events.json data/live/state.json data/live/drone-claims.json data/live/usage.json"
           mkdir -p "$RUNNER_TEMP/live" && cp $files "$RUNNER_TEMP/live/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
