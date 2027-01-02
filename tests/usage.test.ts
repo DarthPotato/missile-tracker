@@ -99,7 +99,13 @@ describe("munitions fired this round", () => {
       );
     const list = mergeUsage(
       [moab("2027-01-01", "https://a.com/1", 1), moab("2027-01-02", "https://b.com/1", 1)],
-      [moab("2027-01-02", "https://c.com/1", null), moab("2027-01-03", "https://d.com/1", 1)],
+      [
+        moab("2027-01-02", "https://c.com/1", null),
+        moab("2027-01-03", "https://d.com/1", 1),
+        // Explainers keep coming, dated the day they ran.
+        moab("2027-01-04", "https://e.com/1", 1),
+        moab("2027-01-09", "https://f.com/1", 1),
+      ],
     );
     const lines = roundUsage(list, FROM);
     expect(lines).toHaveLength(1);
@@ -264,6 +270,7 @@ describe("re-reading a few hours for munitions used", () => {
     posted,
     text,
     video: false,
+    reply: false,
   });
   const posts = [
     post(1, "2027-01-01T21:00:00+00:00", "US launched nine Tomahawk missiles"),

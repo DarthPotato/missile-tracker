@@ -217,15 +217,17 @@ const nextDay = (d: string) => new Date(Date.parse(d) + 86_400_000).toISOString(
  * Add up one weapon's days, counting one strike once when outlets date it differently.
  * A round that opens late in the UTC day is already the next day in Iran, so reports
  * dated either day are of the same opening night: compared, not added. After that, a
- * count matching the day before's is that report carried over, for one day. A big bomb
- * dated on two days running is one drop, whatever the counts.
+ * count matching the day before's is that report carried over, for one day. Big bombs
+ * are never added up: stories about one drop run for days, each under its own date, so
+ * the count is the most any report gives.
  */
 function sumDays(list: UsageEntry[], from: string): CountRange {
   const opening = Number(from.slice(11, 13)) >= 12 ? from.slice(0, 10) : undefined;
   const days = list
-    .map((e) => ({ date: e.date, bomb: e.munition === "bomb", count: usageCount(e) }))
+    .map((e) => ({ date: e.date, count: usageCount(e) }))
     .filter((d) => d.count.high > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
+  if (list.every((e) => e.munition === "bomb")) return days.map((d) => d.count).reduce(max, { low: 0, high: 0 });
   const strikes: { last: string; counts: CountRange[]; carried: boolean }[] = [];
   for (const d of days) {
     const prev = strikes.at(-1);
@@ -233,7 +235,7 @@ function sumDays(list: UsageEntry[], from: string): CountRange {
     if (follows && prev.last === opening) {
       prev.counts.push(d.count);
       prev.last = d.date;
-    } else if (follows && !prev.carried && (d.bomb || prev.counts.some((c) => overlaps(c, d.count)))) {
+    } else if (follows && !prev.carried && prev.counts.some((c) => overlaps(c, d.count))) {
       prev.counts.push(d.count);
       prev.last = d.date;
       prev.carried = true;

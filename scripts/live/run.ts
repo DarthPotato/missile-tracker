@@ -242,6 +242,7 @@ async function main() {
             : ch.official
               ? `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} giving a number shot down (sent)`
               : `- Telegram ${ch.name}: ${posts.length} new posts, ${kept.length} about intercepts, ${tallies} giving a number shot down`,
+        ...(posts.some((p) => p.reply) ? [`  - ${posts.filter((p) => p.reply).length} of them replies`] : []),
         ...(aboutDrones.length ? [`  - ${aboutDrones.length} naming an MQ-9, MQ-1 or U.S. jet`] : []),
       );
     } catch (e) {
