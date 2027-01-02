@@ -9,8 +9,12 @@ import { IRAN_THEATERS, eventCount, type CountRange, type LiveEvent, type Threat
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected YYYY-MM-DD");
 
-/** The tracked missiles, or "other" for anything else named (Arrow 3, "cruise missiles"). */
-export const UsedMunition = z.enum([...MUNITION_IDS, "other"]);
+/**
+ * The tracked missiles, "bomb" for the few very large bombs in BIG_BOMBS, or "other"
+ * for anything else named (Arrow 3, "cruise missiles"). Bombs aren't missiles, so
+ * they have no stockpile figure on this site and never count as one.
+ */
+export const UsedMunition = z.enum([...MUNITION_IDS, "bomb", "other"]);
 export type UsedMunition = z.infer<typeof UsedMunition>;
 
 export const UsageSource = z
@@ -19,14 +23,24 @@ export const UsageSource = z
     name: z.string().min(2),
     url: z.url(),
     posted: z.string().min(10),
-    count: z.number().int().positive(),
-    /** "more than 40" is at-least, "about 40" about, "up to 40" at-most. */
-    qualifier: z.enum(["exact", "about", "at-least", "at-most"]),
+    /** Null when the item says the weapon was used but gives no number. Never guessed from "several". */
+    count: z.number().int().positive().nullable(),
+    /** The count covers only part of the day's firing: one target, one ship, one strike among many. */
+    part: z.literal(true).optional(),
+    /** The item's own word when it gives no number: "several", "dozens of". */
+    amount: z.string().min(2).max(30).optional(),
+    /** "more than 40" is at-least, "about 40" about, "up to 40" at-most; "unstated" goes with a null count. */
+    qualifier: z.enum(["exact", "about", "at-least", "at-most", "unstated"]),
     /** Who the item says the number comes from ("U.S. officials"), when it isn't the outlet's own. */
     countFrom: z.string().min(2).max(80).optional(),
     quote: z.string().min(8),
   })
-  .strict();
+  .strict()
+  .refine(
+    (s) => (s.count === null) === (s.qualifier === "unstated"),
+    "a null count goes with unstated, and only with it",
+  )
+  .refine((s) => s.count === null || s.amount === undefined, "amount is only for items with no number");
 export type UsageSource = z.infer<typeof UsageSource>;
 
 export const UsageEntry = z
@@ -66,6 +80,14 @@ export const MUNITION_LABEL: Record<(typeof MUNITION_IDS)[number], string> = {
   patriot: "Patriot",
 };
 
+/** Bombs rare and large enough to log by name. Ordinary bombs are dropped by the hundred and aren't logged. */
+export const BIG_BOMBS: readonly { label: string; named: RegExp }[] = [
+  { label: "MOAB (GBU-43)", named: /gbu[\s\u2011-]?43|\bmoabs?\b|massive ordnance air blast|mother of all bombs/i },
+  { label: "MOP (GBU-57)", named: /gbu[\s\u2011-]?57|massive ordnance penetrator|\bMOPs?\b/ },
+  { label: "GBU-72", named: /gbu[\s\u2011-]?72/i },
+  { label: "GBU-28", named: /gbu[\s\u2011-]?28/i },
+];
+
 /** The tracked missiles that are interceptors; the rest are strike weapons. */
 const INTERCEPTORS: readonly UsedMunition[] = ["sm3", "sm6", "thaad", "patriot"];
 export const roleOf = (m: UsedMunition, fallback: UsageEntry["role"]): UsageEntry["role"] =>
@@ -77,12 +99,17 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+const namedByLabel = (m: UsedMunition) => m === "other" || m === "bomb";
+
 /** What an entry counts: one weapon, fired by one side, for one day (or one running total). */
 export function usageKey(e: Pick<UsageEntry, "date" | "munition" | "label" | "firedBy" | "cumulative">): string {
-  const what = e.munition === "other" ? `other-${slug(e.label)}` : e.munition;
+  const what = namedByLabel(e.munition) ? `${e.munition}-${slug(e.label)}` : e.munition;
   return [e.date, what, slug(e.firedBy), e.cumulative ? "total" : "day"].join("|");
 }
 export const usageId = (e: Parameters<typeof usageKey>[0]) => slug(usageKey(e).replace(/\|/g, "-"));
+
+/** A weapon with no number can be in every story of the day; a few sources are enough to show it. */
+const UNSTATED_SOURCES = 5;
 
 /**
  * Merge new entries into the log. Reports of the same weapon, side and day are one
@@ -98,14 +125,19 @@ export function mergeUsage(existing: UsageEntry[], incoming: UsageEntry[]): Usag
       byKey.set(k, structuredClone(e));
       continue;
     }
-    for (const s of e.sources) if (!cur.sources.some((x) => x.url === s.url)) cur.sources.push(s);
+    for (const s of e.sources) {
+      const at = cur.sources.findIndex((x) => x.url === s.url);
+      if (at < 0) cur.sources.push(s);
+      // The same item read twice: keep the reading that has a number.
+      else if (cur.sources[at].count === null && s.count !== null) cur.sources[at] = s;
+    }
     cur.from ??= e.from;
   }
   const seen = new Map<string, string>();
   const list = [...byKey.values()].sort((a, b) => a.date.localeCompare(b.date));
   for (const e of list)
     e.sources = e.sources.filter((s) => {
-      const k = [s.url, e.munition, e.munition === "other" ? slug(e.label) : "", slug(e.firedBy), e.cumulative].join(
+      const k = [s.url, e.munition, namedByLabel(e.munition) ? slug(e.label) : "", slug(e.firedBy), e.cumulative].join(
         "|",
       );
       const first = seen.get(k);
@@ -113,16 +145,30 @@ export function mergeUsage(existing: UsageEntry[], incoming: UsageEntry[]): Usag
       seen.set(k, e.date);
       return true;
     });
+  for (const e of list) {
+    let unstated = 0;
+    e.sources = e.sources.filter((s) => s.count !== null || ++unstated <= UNSTATED_SOURCES);
+  }
   return list
     .filter((e) => e.sources.length > 0)
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
-/** An entry's count across its sources, as a range. "At most 40" sets no floor. */
+/**
+ * An entry's count across its sources, as a range. "At most 40" sets no floor, and a
+ * source with no number adds nothing. A count for one target or one ship is only a
+ * floor under the fuller counts, never added to them.
+ */
 export function usageCount(e: UsageEntry): CountRange {
-  const lows = e.sources.filter((s) => s.qualifier !== "at-most").map((s) => s.count);
-  const all = e.sources.map((s) => s.count);
-  return { low: lows.length ? Math.min(...lows) : 0, high: Math.max(...all) };
+  const counted = e.sources.flatMap((s) => (s.count === null ? [] : [{ ...s, count: s.count }]));
+  if (!counted.length) return { low: 0, high: 0 };
+  const floors = counted.filter((s) => s.qualifier !== "at-most");
+  const whole = floors.filter((s) => !s.part).map((s) => s.count);
+  const part = floors.filter((s) => s.part).map((s) => s.count);
+  return {
+    low: Math.max(whole.length ? Math.min(...whole) : 0, ...part),
+    high: Math.max(...counted.map((s) => s.count)),
+  };
 }
 
 export interface RoundLine {
@@ -130,11 +176,16 @@ export interface RoundLine {
   label: string;
   role: UsageEntry["role"];
   firedBy: string;
+  /** 0 to 0 when nobody has given a number. */
   count: CountRange;
   /** The low end comes from a "more than" or "at least" report. */
   orMore: boolean;
-  /** More than one source reports it. */
+  /** More than one source gives a number. */
   corroborated: boolean;
+  /** The only numbers reported cover part of the firing, or come from a single report: a minimum, not a total. */
+  partial: boolean;
+  /** Reported used with no number: the words reports use ("several"), empty when they use none. Undefined when every report has a number. */
+  unstated?: string[];
   entries: UsageEntry[];
 }
 
@@ -159,9 +210,41 @@ const IRAN_SIDE = /^(iran|houthis?|yemen(i armed forces)?|hezbollah)$/i;
 const ofIransFire = (e: LiveEvent) =>
   (IRAN_THEATERS.includes(e.theater) || e.defender === "Jordan") && !IRAN_SIDE.test(e.defender);
 
+const overlaps = (a: CountRange, b: CountRange) => a.low <= b.high && b.low <= a.high;
+const nextDay = (d: string) => new Date(Date.parse(d) + 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * Add up one weapon's days, counting one strike once when outlets date it differently.
+ * A round that opens late in the UTC day is already the next day in Iran, so reports
+ * dated either day are of the same opening night: compared, not added. After that, a
+ * count matching the day before's is that report carried over, for one day. A big bomb
+ * dated on two days running is one drop, whatever the counts.
+ */
+function sumDays(list: UsageEntry[], from: string): CountRange {
+  const opening = Number(from.slice(11, 13)) >= 12 ? from.slice(0, 10) : undefined;
+  const days = list
+    .map((e) => ({ date: e.date, bomb: e.munition === "bomb", count: usageCount(e) }))
+    .filter((d) => d.count.high > 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const strikes: { last: string; counts: CountRange[]; carried: boolean }[] = [];
+  for (const d of days) {
+    const prev = strikes.at(-1);
+    const follows = prev !== undefined && nextDay(prev.last) === d.date;
+    if (follows && prev.last === opening) {
+      prev.counts.push(d.count);
+      prev.last = d.date;
+    } else if (follows && !prev.carried && (d.bomb || prev.counts.some((c) => overlaps(c, d.count)))) {
+      prev.counts.push(d.count);
+      prev.last = d.date;
+      prev.carried = true;
+    } else strikes.push({ last: d.date, counts: [d.count], carried: false });
+  }
+  return strikes.map((s) => s.counts.reduce(max)).reduce(add, { low: 0, high: 0 });
+}
+
 /**
  * Munitions reported fired since `from` (ISO), one line per weapon and side.
- * Each day's reports add up across days; a running total for the round replaces the
+ * Each day's reports add up across days (see sumDays); a running total for the round replaces the
  * sum when it's higher, and is never added to it, so nothing is counted twice.
  */
 export function roundUsage(entries: UsageEntry[], from: string): RoundLine[] {
@@ -173,17 +256,27 @@ export function roundUsage(entries: UsageEntry[], from: string): RoundLine[] {
     groups.set(k, [...(groups.get(k) ?? []), e]);
   }
   const lines = [...groups.values()].map((list): RoundLine => {
-    const days = list.filter((e) => !e.cumulative).reduce((acc, e) => add(acc, usageCount(e)), { low: 0, high: 0 });
+    const days = sumDays(
+      list.filter((e) => !e.cumulative),
+      from,
+    );
     const total = list.filter((e) => e.cumulative).reduce((acc, e) => max(acc, usageCount(e)), { low: 0, high: 0 });
     const e0 = list[0];
+    const sources = list.flatMap((e) => e.sources);
+    const numbered = sources.filter((s) => s.count !== null);
+    const unstated = sources.filter((s) => s.count === null);
+    const counted = new Set(numbered.map((s) => s.name));
     return {
       munition: e0.munition,
-      label: e0.munition === "other" ? e0.label : MUNITION_LABEL[e0.munition],
+      label: e0.munition === "other" || e0.munition === "bomb" ? e0.label : MUNITION_LABEL[e0.munition],
       role: e0.role,
       firedBy: e0.firedBy,
       count: max(days, total),
       orMore: list.some((e) => e.sources.some((s) => s.qualifier === "at-least" && s.count === usageCount(e).low)),
-      corroborated: new Set(list.flatMap((e) => e.sources.map((s) => s.name))).size > 1,
+      corroborated: counted.size > 1,
+      partial:
+        numbered.length > 0 && !list.some((e) => e.cumulative) && (counted.size === 1 || numbered.every((s) => s.part)),
+      ...(unstated.length ? { unstated: [...new Set(unstated.flatMap((s) => s.amount ?? []))] } : {}),
       entries: list,
     };
   });

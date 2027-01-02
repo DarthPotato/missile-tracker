@@ -27,9 +27,14 @@ const round = b.active && b.since ? roundIntercepts(live.events, b.since) : unde
 const used = round ? interceptorsAtLeast(lines, round) : 0;
 const soFar = round
   ? [
+      // A count from one report or one target is no total, so here it's only the weapon's name.
       ...lines
-        .filter((l) => l.role === "strike" && l.count.low > 0)
-        .map((l) => `${fmt(l.count.low)}+ ${l.count.low === 1 || /s$/.test(l.label) ? l.label : `${l.label}s`} fired`),
+        .filter((l) => l.role === "strike" && l.munition !== "bomb" && (l.count.low > 0 || l.unstated))
+        .map((l) => {
+          const name = l.count.low === 1 || /s$/.test(l.label) ? l.label : `${l.label}s`;
+          return l.count.low > 0 && !l.partial ? `${fmt(l.count.low)}+ ${name} fired` : `${name} fired, no total given`;
+        }),
+      ...lines.filter((l) => l.munition === "bomb").map((l) => `${l.label} dropped`),
       ...(round.intercepted.low ? [`${fmt(round.intercepted.low)}+ drones and missiles shot down`] : []),
       ...(used ? [`at least ${fmt(used)} interceptors used`] : []),
     ]

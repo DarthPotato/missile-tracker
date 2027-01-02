@@ -44,6 +44,13 @@
       "name": "Press TV",
       "official": false,
       "note": "Iranian state broadcaster's English channel. Carries IRGC and army statements, including claims of intercepts and of U.S. aircraft shot down. One-sided; not official for anyone's intercepts."
+    },
+    {
+      "handle": "ClashReport",
+      "name": "Clash Report",
+      "official": false,
+      "usedOnly": true,
+      "note": "Busy English conflict-news channel that relays U.S. and Israeli strike announcements. Unverified. Read for missiles and big bombs used only, never for intercepts or shoot-down claims."
     }
   ],
   "newsQueries": [
@@ -79,6 +86,9 @@
     "US fired cruise missiles Iran",
     "interceptors fired Iranian missiles",
     "THAAD interceptors fired",
-    "SM-3 interceptors fired Iran"
+    "SM-3 interceptors fired Iran",
+    "CENTCOM Tomahawk Iran strikes",
+    "CENTCOM MOAB GBU-43 Iran",
+    "GBU-57 bunker buster dropped Iran"
   ]
 }
