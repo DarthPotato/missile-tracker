@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T11:18:53.144Z",
+  "updated": "2027-01-02T12:18:12.863Z",
   "events": [
     {
       "id": "2027-01-02-gulf-iran-drone",
@@ -225,6 +225,27 @@
           "intercepted": 5,
           "countFrom": "Saudi Arabia defence ministry",
           "quote": "intercepted and destroyed five"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-other-jordan-unknown",
+      "date": "2027-01-02",
+      "theater": "other",
+      "defender": "Jordan",
+      "threat": "unknown",
+      "systems": [],
+      "usInvolved": false,
+      "sources": [
+        {
+          "kind": "news",
+          "name": "ynetnews.com",
+          "url": "https://www.ynetnews.com/article/syk1tiuzqg",
+          "posted": "2027-01-02T03:25:00.000Z",
+          "official": false,
+          "launched": null,
+          "intercepted": 7,
+          "quote": "Jordan intercepts seven missiles"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T11:18:53.144Z",
+  "updated": "2027-01-02T12:18:12.862Z",
   "entries": [
     {
       "id": "2027-01-02-bomb-moab-gbu-43-united-states-day",
@@ -212,6 +212,15 @@
           "qualifier": "exact",
           "countFrom": "US Central Command",
           "quote": "American forces dropped a GBU-43 Massive Ordnance Air Blast bomb"
+        },
+        {
+          "kind": "news",
+          "name": "msn.com",
+          "url": "https://www.msn.com/en-us/news/other/footage-released-of-first-moab-drop-in-a-decade-as-us-iran-war-resumes/ar-AA2kNGEM",
+          "posted": "2027-01-01T23:14:48.000Z",
+          "count": 1,
+          "qualifier": "exact",
+          "quote": "A GBU-43/B Massive Ordnance Air Blast (MOAB) bomb was dropped"
         }
       ]
     },
