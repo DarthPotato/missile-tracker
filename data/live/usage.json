@@ -1,6 +1,68 @@
 {
-  "updated": "2027-01-02T09:40:19.711Z",
+  "updated": "2027-01-02T09:49:34.755Z",
   "entries": [
+    {
+      "id": "2027-01-02-bomb-moab-gbu-43-united-states-day",
+      "date": "2027-01-02",
+      "munition": "bomb",
+      "label": "MOAB (GBU-43)",
+      "role": "strike",
+      "firedBy": "United States",
+      "cumulative": false,
+      "from": null,
+      "sources": [
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/113927",
+          "posted": "2027-01-02T01:07:32+00:00",
+          "count": 1,
+          "qualifier": "exact",
+          "countFrom": "U.S. official",
+          "quote": "dropped a GBU/43 MOAB"
+        },
+        {
+          "kind": "telegram",
+          "name": "Tabz Live News",
+          "url": "https://t.me/tabzlive/113960",
+          "posted": "2027-01-02T02:39:01+00:00",
+          "count": 1,
+          "qualifier": "exact",
+          "countFrom": "CENTCOM",
+          "quote": "a GBU-43/B MOAB strike"
+        },
+        {
+          "kind": "telegram",
+          "name": "Clash Report",
+          "url": "https://t.me/ClashReport/112601",
+          "posted": "2027-01-02T00:58:39+00:00",
+          "count": null,
+          "qualifier": "unstated",
+          "countFrom": "U.S. official",
+          "quote": "has reportedly used the “Mother of All Bombs” (MOAB) against Iran"
+        },
+        {
+          "kind": "telegram",
+          "name": "Clash Report",
+          "url": "https://t.me/ClashReport/112606",
+          "posted": "2027-01-02T01:14:13+00:00",
+          "count": null,
+          "qualifier": "unstated",
+          "countFrom": "U.S. official",
+          "quote": "has reportedly used the “Mother of All Bombs” (MOAB) against Iran"
+        },
+        {
+          "kind": "telegram",
+          "name": "Clash Report",
+          "url": "https://t.me/ClashReport/112636",
+          "posted": "2027-01-02T02:33:04+00:00",
+          "count": 1,
+          "qualifier": "exact",
+          "countFrom": "CENTCOM",
+          "quote": "U.S. forces dropped a MOAB on Iranian territory"
+        }
+      ]
+    },
     {
       "id": "2027-01-02-tomahawk-united-states-day",
       "date": "2027-01-02",
